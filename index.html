@@ -453,13 +453,37 @@
       padding: 0 4px;
     }
 
-  @media (max-width: 720px) {
+    @media (max-width: 720px) {
       .hero-section {
         grid-template-columns: 1fr;
       }
       .product-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 10px;
+      }
+      .desc-group {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .desc-group.expanded {
+        -webkit-line-clamp: unset;
+        overflow: visible;
+      }
+      .desc-group p {
+        margin: 0 0 4px 0;
+      }
+      .see-more-btn {
+        background: none;
+        border: none;
+        padding: 0;
+        color: #7a1c32;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        display: inline-block;
+        margin-bottom: 6px;
       }
     }
   </style>
@@ -521,7 +545,10 @@
             <span class="old-price">ယခင်ဈေး 20,000 MMK</span>
             <span class="new-price">ယခုဈေး 18,000 MMK</span>
           </div>
-          <p>မျက်နှာအသားအရေကို ကြည်လင်စေတယ်၊ ချွေးပေါက်တွေကို သန့်စင်ပေးတယ်</p>
+          <div class="desc-group">
+            <p>မျက်နှာအသားအရေကို ကြည်လင်စေတယ်၊ ချွေးပေါက်တွေကို သန့်စင်ပေးတယ်</p>
+          </div>
+          <button type="button" class="see-more-btn">See more…</button>
         </div>
         <button type="button" class="add-to-cart">Add to Cart</button>
       </div>
@@ -534,7 +561,10 @@
             <span class="old-price">ယခင်ဈေး 17,500 MMK</span>
             <span class="new-price">ယခုဈေး 15,500 MMK</span>
           </div>
-          <p>နှုတ်ခမ်းသားကို စိုပြည်လှပစေပြီး အရောင်စွဲမြဲစေပါတယ်</p>
+          <div class="desc-group">
+            <p>နှုတ်ခမ်းသားကို စိုပြည်လှပစေပြီး အရောင်စွဲမြဲစေပါတယ်</p>
+          </div>
+          <button type="button" class="see-more-btn">See more…</button>
         </div>
         <button type="button" class="add-to-cart">Add to Cart</button>
       </div>
@@ -547,8 +577,11 @@
             <span class="old-price">ယခင်ဈေး 28,000 MMK</span>
             <span class="new-price">ယခုဈေး 25,000 MMK</span>
           </div>
-          <p>အသားအရည်ကို ချောမွေ့ညီညာစေပြီး တစ်နေကုန် စွဲမြဲစေပါတယ်</p>
-          <p>Foundation နဲ့ Compact Powder တွဲဖက်ပါဝင်ပြီး အသုံးပြုရ လွယ်ကူပါတယ်</p>
+          <div class="desc-group">
+            <p>အသားအရည်ကို ချောမွေ့ညီညာစေပြီး တစ်နေကုန် စွဲမြဲစေပါတယ်</p>
+            <p>Foundation နဲ့ Compact Powder တွဲဖက်ပါဝင်ပြီး အသုံးပြုရ လွယ်ကူပါတယ်</p>
+          </div>
+          <button type="button" class="see-more-btn">See more…</button>
         </div>
         <button type="button" class="add-to-cart">Add to Cart</button>
       </div>
@@ -561,8 +594,11 @@
             <span class="old-price">ယခင်ဈေး 28,000 MMK</span>
             <span class="new-price">ယခုဈေး 25,000 MMK</span>
           </div>
-          <p>ဆံသားကို အာဟာရဖြည့်ပေးပြီး နူးညံ့စိုပြည်စေပါတယ်</p>
-          <p>Argan Oil နဲ့ Rosemary ပါဝင်ပြီး ဆံပင်ကျွတ်သက်သာစေပါတယ်</p>
+          <div class="desc-group">
+            <p>ဆံသားကို အာဟာရဖြည့်ပေးပြီး နူးညံ့စိုပြည်စေပါတယ်</p>
+            <p>Argan Oil နဲ့ Rosemary ပါဝင်ပြီး ဆံပင်ကျွတ်သက်သာစေပါတယ်</p>
+          </div>
+          <button type="button" class="see-more-btn">See more…</button>
         </div>
         <button type="button" class="add-to-cart">Add to Cart</button>
       </div>
@@ -576,8 +612,11 @@
             <span class="old-price">ယခင်ဈေး 1,800 MMK</span>
             <span class="new-price">ယခုဈေး 1,500 MMK</span>
           </div>
-          <p>အားကစားသမားများနှင့်အလုပ်ဖိစီးမှုများပင်ပန်းနွမ်းနယ်နေတဲ့သူများအတွက်</p>
-          <p>အအေးခံပြီး သောက်သုံးရင် ပိုပြီး လန်းဆန်းစေပါတယ်</p>
+          <div class="desc-group">
+            <p>အားကစားသမားများနှင့်အလုပ်ဖိစီးမှုများပင်ပန်းနွမ်းနယ်နေတဲ့သူများအတွက်</p>
+            <p>အအေးခံပြီး သောက်သုံးရင် ပိုပြီး လန်းဆန်းစေပါတယ်</p>
+          </div>
+          <button type="button" class="see-more-btn">See more…</button>
         </div>
         <button type="button" class="add-to-cart" disabled>ပစ္စည်းပြတ်လတ်နေပါသည်</button>
       </div>
@@ -589,8 +628,11 @@
           <div class="price-box">
             <span class="new-price"> 2,000 MMK</span>
           </div>
-          <p>နာနတ်သီးအစစ်အရသာနဲ့ လန်းဆန်းစေတဲ့ အချိုရည်</p>
-          <p>အအေးခံပြီး သောက်သုံးရင် ပိုပြီး လန်းဆန်းစေပါတယ်</p>
+          <div class="desc-group">
+            <p>နာနတ်သီးအစစ်အရသာနဲ့ လန်းဆန်းစေတဲ့ အချိုရည်</p>
+            <p>အအေးခံပြီး သောက်သုံးရင် ပိုပြီး လန်းဆန်းစေပါတယ်</p>
+          </div>
+          <button type="button" class="see-more-btn">See more…</button>
         </div>
         <button type="button" class="add-to-cart">Add to Cart</button>
       </div>
@@ -992,6 +1034,16 @@
         this.classList.add("clicked");
       });
     }
+
+    document.addEventListener("click", function (e) {
+      if (e.target.classList.contains("see-more-btn")) {
+        const desc = e.target.previousElementSibling;
+        if (desc && desc.classList.contains("desc-group")) {
+          const isExpanded = desc.classList.toggle("expanded");
+          e.target.textContent = isExpanded ? "See less" : "See more…";
+        }
+      }
+    });
   </script>
 </body>
 </html>
