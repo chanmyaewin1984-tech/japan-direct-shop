@@ -19,6 +19,10 @@
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
       font-family: sans-serif;
@@ -105,6 +109,18 @@
       cursor: pointer;
     }
 
+    .menu-toggle-btn {
+      background-color: #ffffff;
+      color: var(--maroon);
+      border: 1px solid var(--border-soft);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 18px;
+      line-height: 1;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     .container {
       max-width: 960px;
       margin: 20px auto;
@@ -173,6 +189,32 @@
       color: var(--text-muted);
     }
 
+    .category-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .active-cat-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--maroon);
+    }
+
+    .reset-cat-btn {
+      background-color: var(--accent-soft);
+      color: var(--maroon);
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
     .product-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -188,6 +230,10 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+    }
+
+    .product-card.hidden-category {
+      display: none;
     }
 
     .product-card img {
@@ -453,40 +499,88 @@
       padding: 0 4px;
     }
 
-    @media (max-width: 720px) {
-      .hero-section {
-        grid-template-columns: 1fr;
-      }
-      .product-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-      }
-      .desc-group {
-        display: -webkit-box;
-        -webkit-line-clamp: 2;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-      }
-      .desc-group.expanded {
-        -webkit-line-clamp: unset;
-        overflow: visible;
-      }
-      .desc-group p {
-        margin: 0 0 4px 0;
-      }
-      .see-more-btn {
-        background: none;
-        border: none;
-        padding: 0;
-        color: #7a1c32;
-        font-size: 12px;
-        font-weight: 600;
-        cursor: pointer;
-        display: inline-block;
-        margin-bottom: 6px;
-      }
+    /* Slide-out Category Drawer */
+    .cat-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: none;
+      z-index: 10001;
     }
-   @media (max-width: 720px) {
+
+    .cat-drawer-backdrop.open {
+      display: block;
+    }
+
+    .cat-drawer {
+      position: fixed;
+      top: 0;
+      left: -290px;
+      width: 280px;
+      max-width: 82vw;
+      height: 100vh;
+      background-color: #ffffff;
+      box-shadow: 4px 0 20px rgba(0, 0, 0, 0.18);
+      padding: 18px 16px;
+      z-index: 10002;
+      transition: left 0.25s ease;
+      overflow-y: auto;
+    }
+
+    .cat-drawer.open {
+      left: 0;
+    }
+
+    .cat-drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-soft);
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--maroon);
+    }
+
+    .cat-drawer-close {
+      background: transparent;
+      border: none;
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+      color: var(--text-dark);
+    }
+
+    .cat-option-btn {
+      width: 100%;
+      text-align: left;
+      background-color: var(--cream-bg);
+      color: var(--text-dark);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 11px 14px;
+      margin-bottom: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .cat-option-btn.active {
+      background-color: var(--maroon);
+      color: #ffffff;
+      border-color: var(--maroon);
+    }
+
+    /* Mobile Bottom Navigation Bar */
+    .bottom-nav {
+      display: none;
+    }
+
+    @media (max-width: 720px) {
+      body {
+        padding-bottom: 72px;
+      }
       .hero-section {
         grid-template-columns: 1fr;
       }
@@ -548,16 +642,53 @@
         padding: 6px 8px;
         font-size: 12px;
       }
+      .bottom-nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 58px;
+        background-color: #ffffff;
+        border-top: 1px solid var(--border-soft);
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        z-index: 9997;
+        box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.08);
+      }
+      .bottom-nav-btn {
+        background: transparent;
+        border: none;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--text-dark);
+        cursor: pointer;
+        padding: 4px 2px;
+      }
+      .bottom-nav-btn span.nav-icon {
+        font-size: 16px;
+        line-height: 1;
+      }
+      #cartDrawerBox {
+        bottom: 66px;
+        top: auto;
+        max-height: 60vh;
+      }
     }
   </style>
 </head>
-<body>
+<body id="topPage">
   <div class="announcement-bar">
     🇯🇵 • ဂျပန်တိုက်ရိုက် အလှကုန် နှင့် စားသောက်ကုန် • KBZPay / WavePay / AYA Pay / အိမ်အရောက်ငွေရှင်း (COD) ဖြင့် မှာယူနိုင်သည်
   </div>
 
   <header>
     <div class="header-brand">
+      <button type="button" class="menu-toggle-btn" id="openCatDrawerBtn" aria-label="အမျိုးအစားများ ဖွင့်ရန်">☰</button>
       <img src="japan_direct_logo2_cutout.png" alt="Japan Direct Logo" class="brand-logo" />
       <div>
         <h2>Japan direct Beauty &amp; food</h2>
@@ -599,8 +730,13 @@
       </div>
     </section>
 
-    <section class="product-grid">
-      <div class="product-card" data-name="မျက်နှာသစ်ဆေး" data-price="18000">
+    <div class="category-bar">
+      <div class="active-cat-label" id="activeCategoryLabel">အမျိုးအစား: အားလုံး</div>
+      <button type="button" class="reset-cat-btn" id="resetCategoryBtn">အားလုံး ပြန်ကြည့်မည်</button>
+    </div>
+
+    <section class="product-grid" id="productGridSection">
+      <div class="product-card" data-category="skincare" data-name="မျက်နှာသစ်ဆေး" data-price="18000">
         <div>
           <img src="မျက်နှာသစ်ဆေး.jpg" alt="မျက်နှာသစ်ဆေး" />
           <h3>မျက်နှာသစ်ဆေး</h3>
@@ -616,7 +752,7 @@
         <button type="button" class="add-to-cart">Add to Cart</button>
       </div>
 
-      <div class="product-card" data-name="နှုတ်ခမ်းနီ" data-price="15500">
+      <div class="product-card" data-category="skincare" data-name="နှုတ်ခမ်းနီ" data-price="15500">
         <div>
           <img src="နှုတ်ခမ်းနီ.jpg" alt="နှုတ်ခမ်းနီ" />
           <h3>နှုတ်ခမ်းနီ</h3>
@@ -632,7 +768,7 @@
         <button type="button" class="add-to-cart">Add to Cart</button>
       </div>
 
-      <div class="product-card" data-name="မိတ်ကပ်" data-price="25000">
+      <div class="product-card" data-category="skincare" data-name="မိတ်ကပ်" data-price="25000">
         <div>
           <img src="မိတ်ကပ်.jpg" alt="မိတ်ကပ်" />
           <h3>မိတ်ကပ်</h3>
@@ -649,7 +785,7 @@
         <button type="button" class="add-to-cart">Add to Cart</button>
       </div>
 
-      <div class="product-card" data-name="ခေါင်းလျှော်ရည်" data-price="25000">
+      <div class="product-card" data-category="skincare" data-name="ခေါင်းလျှော်ရည်" data-price="25000">
         <div>
           <img src="ခေါင်းလျှော်ရည်.jpg" alt="ခေါင်းလျှော်ရည်" />
           <h3>ခေါင်းလျှော်ရည်</h3>
@@ -666,7 +802,7 @@
         <button type="button" class="add-to-cart">Add to Cart</button>
       </div>
 
-      <div class="product-card out-of-stock" data-name="သံပုရာရည်အချိုရည်" data-price="1500">
+      <div class="product-card out-of-stock" data-category="food" data-name="သံပုရာရည်အချိုရည်" data-price="1500">
         <div>
           <img src="သံပုရာရည်အချိုရည်.png" alt="သံပုရာရည်အချိုရည်" />
           <span class="sold-out-badge">ပစ္စည်းကုန်နေပါပြီ</span>
@@ -684,7 +820,7 @@
         <button type="button" class="add-to-cart" disabled>ပစ္စည်းပြတ်လတ်နေပါသည်</button>
       </div>
 
-      <div class="product-card" data-name="နာနတ်သီးအချိုရည်" data-price="2000">
+      <div class="product-card" data-category="food" data-name="နာနတ်သီးအချိုရည်" data-price="2000">
         <div>
           <img src="နာနတ်သီးအချိုရည်.png" alt="နာနတ်သီးအချိုရည်" />
           <h3>နာနတ်သီးအချိုရည်</h3>
@@ -771,6 +907,20 @@
     <p id="statusMsg"></p>
   </main>
 
+  <!-- Category Slide-out Drawer -->
+  <div class="cat-drawer-backdrop" id="catDrawerBackdrop"></div>
+  <aside class="cat-drawer" id="catDrawer" aria-label="အမျိုးအစားများ">
+    <div class="cat-drawer-header">
+      <span>အမျိုးအစားများ</span>
+      <button type="button" class="cat-drawer-close" id="closeCatDrawerBtn" aria-label="ပိတ်ရန်">×</button>
+    </div>
+    <button type="button" class="cat-option-btn active" data-cat="all">အားလုံး</button>
+    <button type="button" class="cat-option-btn" data-cat="skincare">အလှကုန် / Skincare</button>
+    <button type="button" class="cat-option-btn" data-cat="food">စားသောက်ကုန်</button>
+    <button type="button" class="cat-option-btn" data-cat="clothing">အဝတ်အထည်</button>
+    <button type="button" class="cat-option-btn" data-cat="perfume">ရေမွှေး</button>
+  </aside>
+
   <button id="cartToggleBtn" type="button" aria-label="ဈေးခြင်းတောင်း ဖွင့်ရန်">
     🛒 <span id="cartCount">0</span>
   </button>
@@ -785,6 +935,26 @@
     </div>
   </div>
 
+  <!-- Mobile Bottom Bar -->
+  <nav class="bottom-nav" aria-label="အောက်ခြေ မီနူး">
+    <button type="button" class="bottom-nav-btn" id="navHomeBtn">
+      <span class="nav-icon">🏠</span>
+      <span>ပင်မ</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" id="navCatBtn">
+      <span class="nav-icon">🗂️</span>
+      <span>အမျိုးအစား</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" id="navCartBtn">
+      <span class="nav-icon">🛒</span>
+      <span>ဈေးဝယ်လှည်း (<span id="bottomCartCount">0</span>)</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" id="navOrderBtn">
+      <span class="nav-icon">👤</span>
+      <span>ဝင်ရောက်</span>
+    </button>
+  </nav>
+
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxEL2iMmlMksnoYv6lbHPjJ6n7d06CDrcdtK00IMHnH_NVQvAmtsssDjA0V3vPWDhxR/exec";
     const form = document.getElementById("orderForm");
@@ -794,6 +964,7 @@
     const totalEl = document.getElementById("total");
     const headerCartCountEl = document.getElementById("headerCartCount");
     const drawerCountEl = document.getElementById("cartCount");
+    const bottomCartCountEl = document.getElementById("bottomCartCount");
     const drawerItemsEl = document.getElementById("cartDrawerItems");
 
     const paymentSelect = document.getElementById("paymentMethod");
@@ -863,6 +1034,7 @@
         totalEl.value = 0;
         headerCartCountEl.textContent = 0;
         if (drawerCountEl) drawerCountEl.textContent = 0;
+        if (bottomCartCountEl) bottomCartCountEl.textContent = 0;
         if (drawerItemsEl) drawerItemsEl.innerHTML = "<p>ပစ္စည်း မရွေးရသေးပါ။</p>";
         return;
       }
@@ -897,6 +1069,7 @@
       totalEl.value = grandTotal;
       headerCartCountEl.textContent = totalQty;
       if (drawerCountEl) drawerCountEl.textContent = totalQty;
+      if (bottomCartCountEl) bottomCartCountEl.textContent = totalQty;
       if (drawerItemsEl) drawerItemsEl.innerHTML = drawerHtml;
     }
 
@@ -1107,6 +1280,101 @@
         }
       }
     });
+
+    // Category Drawer & Filtering
+    const catDrawer = document.getElementById("catDrawer");
+    const catDrawerBackdrop = document.getElementById("catDrawerBackdrop");
+    const openCatDrawerBtn = document.getElementById("openCatDrawerBtn");
+    const closeCatDrawerBtn = document.getElementById("closeCatDrawerBtn");
+    const activeCategoryLabel = document.getElementById("activeCategoryLabel");
+    const resetCategoryBtn = document.getElementById("resetCategoryBtn");
+    const productCards = Array.from(document.querySelectorAll(".product-card"));
+    const catOptionBtns = Array.from(document.querySelectorAll(".cat-option-btn"));
+
+    const categoryNames = {
+      all: "အားလုံး",
+      skincare: "အလှကုန် / Skincare",
+      food: "စားသောက်ကုန်",
+      clothing: "အဝတ်အထည်",
+      perfume: "ရေမွှေး"
+    };
+
+    function openCatDrawer() {
+      if (catDrawer) catDrawer.classList.add("open");
+      if (catDrawerBackdrop) catDrawerBackdrop.classList.add("open");
+    }
+
+    function closeCatDrawer() {
+      if (catDrawer) catDrawer.classList.remove("open");
+      if (catDrawerBackdrop) catDrawerBackdrop.classList.remove("open");
+    }
+
+    function filterByCategory(catKey) {
+      const selectedCat = categoryNames[catKey] ? catKey : "all";
+      productCards.forEach((card) => {
+        const cardCat = card.dataset.category || "";
+        if (selectedCat === "all" || cardCat === selectedCat) {
+          card.classList.remove("hidden-category");
+        } else {
+          card.classList.add("hidden-category");
+        }
+      });
+
+      if (activeCategoryLabel) {
+        activeCategoryLabel.textContent = `အမျိုးအစား: ${categoryNames[selectedCat]}`;
+      }
+
+      catOptionBtns.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.cat === selectedCat);
+      });
+
+      closeCatDrawer();
+    }
+
+    if (openCatDrawerBtn) openCatDrawerBtn.addEventListener("click", openCatDrawer);
+    if (closeCatDrawerBtn) closeCatDrawerBtn.addEventListener("click", closeCatDrawer);
+    if (catDrawerBackdrop) catDrawerBackdrop.addEventListener("click", closeCatDrawer);
+
+    catOptionBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterByCategory(btn.dataset.cat);
+        const gridEl = document.getElementById("productGridSection");
+        if (gridEl) gridEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    if (resetCategoryBtn) {
+      resetCategoryBtn.addEventListener("click", () => filterByCategory("all"));
+    }
+
+    // Mobile Bottom Bar Actions
+    const navHomeBtn = document.getElementById("navHomeBtn");
+    const navCatBtn = document.getElementById("navCatBtn");
+    const navCartBtn = document.getElementById("navCartBtn");
+    const navOrderBtn = document.getElementById("navOrderBtn");
+
+    if (navHomeBtn) {
+      navHomeBtn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    if (navCatBtn) {
+      navCatBtn.addEventListener("click", openCatDrawer);
+    }
+
+    if (navCartBtn) {
+      navCartBtn.addEventListener("click", toggleCartDrawer);
+    }
+
+    if (navOrderBtn) {
+      navOrderBtn.addEventListener("click", () => {
+        const orderFormEl = document.getElementById("orderForm");
+        if (orderFormEl) {
+          orderFormEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    }
   </script>
 </body>
 </html>
