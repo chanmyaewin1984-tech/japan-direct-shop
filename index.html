@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Japan direct Beauty &amp; food</title>
+  <style>
+    :root {
+      --maroon: #8b1e3f;
+      --cream-bg: #fbf5f2;
+      --card-bg: #ffffff;
+      --text-dark: #221b1d;
+      --text-muted: #6b5c61;
+      --border-soft: #eadce0;
+      --accent-soft: #f7e6eb;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: sans-serif;
+      background-color: var(--cream-bg);
+      color: var(--text-dark);
+    }
+
+    .announcement-bar {
+      background-color: var(--maroon);
+      color: #ffffff;
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .confirm-btn {
+      background-color: var(--maroon);
+      color: #ffffff;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+
+    .confirm-btn:active,
+    .confirm-btn.clicked {
+      background-color: #198754;
+      transform: scale(0.98);
+    }
+
+    header {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 16px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 52px;
+      height: 52px;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .header-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge-pill {
+      background-color: var(--accent-soft);
+      color: var(--maroon);
+      border: 1px solid var(--border-soft);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .cart-pill {
+      background-color: var(--maroon);
+      color: #ffffff;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 20px auto;
+      padding: 0 16px;
+    }
+
+    .hero-section {
+      background: linear-gradient(135deg, #fff8f6 0%, #f8e8ed 100%);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 20px;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background-color: #ffffff;
+      color: var(--maroon);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .hero-section h1,
+    .hero-section h2 {
+      margin: 0 0 10px;
+      font-size: 26px;
+      line-height: 1.35;
+    }
+
+    .hero-section p {
+      margin: 0;
+      color: var(--text-muted);
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    .hero-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .info-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .info-card strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--maroon);
+      font-size: 14px;
+    }
+
+    .info-card span {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .product-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .product-card h3 {
+      margin: 0 0 6px;
+      font-size: 18px;
+    }
+
+    .price-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 0 0 8px;
+    }
+
+    .old-price {
+      color: var(--text-muted);
+      text-decoration: line-through;
+      font-size: 13px;
+    }
+
+    .new-price {
+      color: var(--maroon);
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    .product-card p {
+      margin: 0 0 8px;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .add-to-cart {
+      margin-top: 8px;
+      background-color: var(--maroon);
+      color: #ffffff;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .add-to-cart.added {
+      background-color: #2e7d32;
+      color: #ffffff;
+    }
+
+    .product-card.out-of-stock {
+      opacity: 0.55;
+      filter: grayscale(45%);
+      position: relative;
+    }
+
+    .sold-out-badge {
+      display: inline-block;
+      background-color: #333333;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .product-card.out-of-stock .add-to-cart {
+      background-color: #777777;
+      cursor: not-allowed;
+    }
+
+    .flying-img {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      border-radius: 8px;
+      object-fit: cover;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+    }
+
+    .img-preview-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      padding: 16px;
+    }
+
+    .img-preview-backdrop.open {
+      display: flex;
+    }
+
+    .img-preview-card {
+      background: #ffffff;
+      border-radius: 14px;
+      max-width: 420px;
+      width: 100%;
+      padding: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .img-preview-card img {
+      width: 100%;
+      max-height: 300px;
+      object-fit: contain;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+
+    .img-preview-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0 0 6px;
+      color: #221b1d;
+    }
+
+    .img-preview-desc {
+      font-size: 14px;
+      color: #6b5c61;
+      margin: 0 0 8px;
+      line-height: 1.5;
+    }
+
+    .img-preview-hint {
+      font-size: 12px;
+      color: #8b1e3f;
+    }
+
+    #orderForm {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    #orderForm h3 {
+      margin-top: 0;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border-soft);
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+
+    .cart-controls button {
+      margin-left: 4px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border-soft);
+      background-color: var(--accent-soft);
+      color: var(--maroon);
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d5c5ca;
+      border-radius: 8px;
+      font-size: 14px;
+      background-color: #ffffff;
+    }
+
+    .submit-btn {
+      background-color: var(--maroon);
+      color: #ffffff;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    #statusMsg {
+      font-weight: 600;
+      color: var(--maroon);
+    }
+
+    #cartToggleBtn {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 9999;
+      background-color: #9e1b32;
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-size: 16px;
+      font-weight: bold;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      cursor: pointer;
+    }
+
+    #cartDrawerBox {
+      position: fixed;
+      top: 64px;
+      right: 14px;
+      width: 300px;
+      max-width: calc(100vw - 28px);
+      max-height: 70vh;
+      overflow-y: auto;
+      background-color: #fff8f6;
+      border: 1px solid #e5c9c4;
+      border-radius: 12px;
+      padding: 12px;
+      z-index: 9998;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+    }
+
+    .cart-drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    #cartCloseBtn {
+      background: transparent;
+      border: none;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      color: #333333;
+      padding: 0 4px;
+    }
+
+    @media (max-width: 720px) {
+      .hero-section,
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement-bar">
+    🇯🇵 • ဂျပန်တိုက်ရိုက် အလှကုန် နှင့် စားသောက်ကုန် • KBZPay / WavePay / AYA Pay / အိမ်အရောက်ငွေရှင်း (COD) ဖြင့် မှာယူနိုင်သည်
+  </div>
+
+  <header>
+    <div class="header-brand">
+      <img src="japan_direct_logo2_cutout.png" alt="Japan Direct Logo" class="brand-logo" />
+      <div>
+        <h2>Japan direct Beauty &amp; food</h2>
+        <p>ဂျပန်တိုက်ရိုက် အလှကုန်နှင့် စားသောက်ကုန်</p>
+      </div>
+    </div>
+    <div class="header-badges">
+      <span class="badge-pill">MMK</span>
+      <button type="button" class="cart-pill" id="headerCartBtn">
+        🛒 ဈေးဝယ်ခြင်း: <span id="headerCartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-section">
+      <div>
+        <span class="hero-tag">✨ Japan direct Beauty &amp; food • အလှကုန် ဦးစားပေး</span>
+        <h1>ဂျပန်တိုက်ရိုက် Skincare နှင့် စားသောက်ကုန်များကို လွယ်ကူစွာ မှာယူနိုင်သော အွန်လိုင်းစတိုး</h1>
+        <p>အသားအရည်ထိန်းသိမ်းမှု၊ ဆံသားစောင့်ရှောက်မှု နှင့် နေ့စဉ်သုံး ပစ္စည်းများကို Cart ထဲ ထည့်သွင်းပြီး လွယ်ကူစွာ မှာယူနိုင်ပါသည်။</p>
+      </div>
+
+      <div class="hero-cards">
+        <div class="info-card">
+          <strong>Skincare Primary</strong>
+          <span>ဂျပန်အလှကုန် ဦးစားပေး ရွေးချယ်မှုများ</span>
+        </div>
+        <div class="info-card">
+          <strong>KBZPay / WavePay / AYA Pay / COD</strong>
+          <span>လွယ်ကူစွာ ငွေပေးချေ မှာယူနိုင်မှု</span>
+        </div>
+        <a href="https://www.facebook.com/japan.direct.beauty.food" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; margin-top: 12px; background: #ffffff; border-radius: 12px; text-decoration: none; color: inherit; box-shadow: 0 1px 3px rgba(0,0,0,0.06);">
+          <img src="japan_direct_logo2_cutout.png" alt="Japan Direct Beauty & Food Logo" style="width: 46px; height: 46px; border-radius: 50%; object-fit: cover; flex-shrink: 0;">
+          <div>
+            <strong style="display: block; color: #7a1c3b; font-size: 15px;">Japan Direct Beauty &amp; Food Page</strong>
+            <span style="font-size: 13px; color: #555;">ဒီ Page မှာလည်း ဝယ်ယူအားပေးနိုင်ပါတယ် — နှိပ်ပြီး ကြည့်ရှုပါ</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="product-grid">
+      <div class="product-card" data-name="မျက်နှာသစ်ဆေး" data-price="18000">
+        <div>
+          <img src="မျက်နှာသစ်ဆေး.jpg" alt="မျက်နှာသစ်ဆေး" />
+          <h3>မျက်နှာသစ်ဆေး</h3>
+          <div class="price-box">
+            <span class="old-price">ယခင်ဈေး 20,000 MMK</span>
+            <span class="new-price">ယခုဈေး 18,000 MMK</span>
+          </div>
+          <p>မျက်နှာအသားအရေကို ကြည်လင်စေတယ်၊ ချွေးပေါက်တွေကို သန့်စင်ပေးတယ်</p>
+        </div>
+        <button type="button" class="add-to-cart">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-name="နှုတ်ခမ်းနီ" data-price="15500">
+        <div>
+          <img src="နှုတ်ခမ်းနီ.jpg" alt="နှုတ်ခမ်းနီ" />
+          <h3>နှုတ်ခမ်းနီ</h3>
+          <div class="price-box">
+            <span class="old-price">ယခင်ဈေး 17,500 MMK</span>
+            <span class="new-price">ယခုဈေး 15,500 MMK</span>
+          </div>
+          <p>နှုတ်ခမ်းသားကို စိုပြည်လှပစေပြီး အရောင်စွဲမြဲစေပါတယ်</p>
+        </div>
+        <button type="button" class="add-to-cart">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-name="မိတ်ကပ်" data-price="25000">
+        <div>
+          <img src="မိတ်ကပ်.jpg" alt="မိတ်ကပ်" />
+          <h3>မိတ်ကပ်</h3>
+          <div class="price-box">
+            <span class="old-price">ယခင်ဈေး 28,000 MMK</span>
+            <span class="new-price">ယခုဈေး 25,000 MMK</span>
+          </div>
+          <p>အသားအရည်ကို ချောမွေ့ညီညာစေပြီး တစ်နေကုန် စွဲမြဲစေပါတယ်</p>
+          <p>Foundation နဲ့ Compact Powder တွဲဖက်ပါဝင်ပြီး အသုံးပြုရ လွယ်ကူပါတယ်</p>
+        </div>
+        <button type="button" class="add-to-cart">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-name="ခေါင်းလျှော်ရည်" data-price="25000">
+        <div>
+          <img src="ခေါင်းလျှော်ရည်.jpg" alt="ခေါင်းလျှော်ရည်" />
+          <h3>ခေါင်းလျှော်ရည်</h3>
+          <div class="price-box">
+            <span class="old-price">ယခင်ဈေး 28,000 MMK</span>
+            <span class="new-price">ယခုဈေး 25,000 MMK</span>
+          </div>
+          <p>ဆံသားကို အာဟာရဖြည့်ပေးပြီး နူးညံ့စိုပြည်စေပါတယ်</p>
+          <p>Argan Oil နဲ့ Rosemary ပါဝင်ပြီး ဆံပင်ကျွတ်သက်သာစေပါတယ်</p>
+        </div>
+        <button type="button" class="add-to-cart">Add to Cart</button>
+      </div>
+
+      <div class="product-card out-of-stock" data-name="သံပုရာရည်အချိုရည်" data-price="1500">
+        <div>
+          <img src="သံပုရာရည်အချိုရည်.png" alt="သံပုရာရည်အချိုရည်" />
+          <span class="sold-out-badge">ပစ္စည်းကုန်နေပါပြီ</span>
+          <h3>သံပုရာရည်အချိုရည်</h3>
+          <div class="price-box">
+            <span class="old-price">ယခင်ဈေး 1,800 MMK</span>
+            <span class="new-price">ယခုဈေး 1,500 MMK</span>
+          </div>
+          <p>အားကစားသမားများနှင့်အလုပ်ဖိစီးမှုများပင်ပန်းနွမ်းနယ်နေတဲ့သူများအတွက်</p>
+          <p>အအေးခံပြီး သောက်သုံးရင် ပိုပြီး လန်းဆန်းစေပါတယ်</p>
+        </div>
+        <button type="button" class="add-to-cart" disabled>ပစ္စည်းပြတ်လတ်နေပါသည်</button>
+      </div>
+
+      <div class="product-card" data-name="နာနတ်သီးအချိုရည်" data-price="2000">
+        <div>
+          <img src="နာနတ်သီးအချိုရည်.png" alt="နာနတ်သီးအချိုရည်" />
+          <h3>နာနတ်သီးအချိုရည်</h3>
+          <div class="price-box">
+            <span class="new-price"> 2,000 MMK</span>
+          </div>
+          <p>နာနတ်သီးအစစ်အရသာနဲ့ လန်းဆန်းစေတဲ့ အချိုရည်</p>
+          <p>အအေးခံပြီး သောက်သုံးရင် ပိုပြီး လန်းဆန်းစေပါတယ်</p>
+        </div>
+        <button type="button" class="add-to-cart">Add to Cart</button>
+      </div>
+    </section>
+
+    <form id="orderForm">
+      <h3>📋 မှာယူမှု အချက်အလက် ဖြည့်သွင်းရန်</h3>
+
+      <div class="form-group">
+        <label for="name">အမည် (Customer Name):</label>
+        <input type="text" id="name" name="name" required />
+      </div>
+
+      <div class="form-group">
+        <label for="phone">ဖုန်းနံပါတ် (Phone):</label>
+        <input type="tel" id="phone" name="phone" required />
+      </div>
+
+      <div class="form-group">
+        <label for="address">လိပ်စာ (Address):</label>
+        <input type="text" id="address" name="address" required />
+      </div>
+
+      <div class="form-group">
+        <label for="productSummary">မှာယူမည့် ပစ္စည်းစာရင်း (Selected Items):</label>
+        <input type="text" name="product" id="productSummary" readonly required placeholder="Add to Cart နှိပ်ပါ" />
+      </div>
+
+      <div class="form-group">
+        <label for="totalQuantity">စုစုပေါင်း အရေအတွက် (Total Quantity):</label>
+        <input type="number" name="quantity" id="totalQuantity" readonly value="0" required />
+      </div>
+
+      <div class="form-group">
+        <label for="paymentMethod">ငွေပေးချေမှုနည်းလမ်း (Payment Method):</label>
+        <select id="paymentMethod" name="paymentMethod">
+          <option value="KBZPay">KBZPay</option>
+          <option value="WavePay">WavePay</option>
+          <option value="AYA Pay">AYA Pay</option>
+          <option value="အိမ်အရောက်ငွေရှင်း (COD)">အိမ်အရောက်ငွေရှင်း (COD)</option>
+        </select>
+      </div>
+
+      <div id="payDetailsBox" style="display: none; border: 1px solid #ccc; padding: 12px; margin: 10px 0; border-radius: 6px;">
+        <p><strong>ငွေပေးချေရန် အကောင့်နံပါတ်:</strong> 09 784 965236</p>
+        <p>KBZPay / WavePay / AYA Pay ဖြင့် လွှဲပြီးနောက် ငွေလွှဲ Screenshot ပုံကို ထည့်ပေးပါ။</p>
+        <p style="margin: 6px 0 10px; font-weight: 600;">* ကျသင့်မည့် Delivery ခကို ပစ္စည်းရောက်ရှိချိန်တွင် ရှင်းပေးပါရန်။</p>
+
+        <div class="form-group" style="margin-bottom: 0;">
+          <label for="paymentScreenshot">ငွေလွှဲ Screenshot ပုံ ထည့်ရန် *:</label>
+          <input type="file" id="paymentScreenshot" name="paymentScreenshot" accept="image/*" style="display: none;" />
+
+          <div id="screenshotDropBox" style="display: flex; align-items: center; gap: 12px; padding: 12px; border: 1.5px dashed #8b1e3f; border-radius: 10px; background-color: #fff8f6; cursor: pointer;">
+            <div style="width: 44px; height: 44px; border-radius: 10px; background-color: #f7e6eb; color: #8b1e3f; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0;">
+              🖼️
+            </div>
+            <div style="flex: 1; min-width: 0;">
+              <div style="font-size: 13px; font-weight: 700; color: #8b1e3f;">📷 Screenshot ပုံ ရွေးရန်</div>
+              <div id="screenshotFileName" style="font-size: 13px; color: #6b5c61; word-break: break-all; margin-top: 2px;">ပုံ မရွေးရသေးပါ</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="total">စုစုပေါင်းငွေ (Total MMK):</label>
+        <input type="number" name="total" id="total" value="0" readonly required />
+      </div>
+
+      <button type="submit" id="confirmBtn" class="submit-btn confirm-btn">မှာယူမှု အတည်ပြုမည်</button>
+    </form>
+
+    <p id="statusMsg"></p>
+  </main>
+
+  <button id="cartToggleBtn" type="button" aria-label="ဈေးခြင်းတောင်း ဖွင့်ရန်">
+    🛒 <span id="cartCount">0</span>
+  </button>
+
+  <div id="cartDrawerBox" style="display: none;">
+    <div class="cart-drawer-header">
+      <span>🛒 ရွေးချယ်ထားသော ပစ္စည်းများ</span>
+      <button id="cartCloseBtn" type="button" aria-label="ပိတ်ရန်">×</button>
+    </div>
+    <div id="cartDrawerItems">
+      <p>ပစ္စည်း မရွေးရသေးပါ။</p>
+    </div>
+  </div>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxEL2iMmlMksnoYv6lbHPjJ6n7d06CDrcdtK00IMHnH_NVQvAmtsssDjA0V3vPWDhxR/exec";
+    const form = document.getElementById("orderForm");
+    const statusMsg = document.getElementById("statusMsg");
+    const productSummaryEl = document.getElementById("productSummary");
+    const totalQuantityEl = document.getElementById("totalQuantity");
+    const totalEl = document.getElementById("total");
+    const headerCartCountEl = document.getElementById("headerCartCount");
+    const drawerCountEl = document.getElementById("cartCount");
+    const drawerItemsEl = document.getElementById("cartDrawerItems");
+
+    const paymentSelect = document.getElementById("paymentMethod");
+    const payDetailsBox = document.getElementById("payDetailsBox");
+    const screenshotInput = document.getElementById("paymentScreenshot");
+    const screenshotDropBox = document.getElementById("screenshotDropBox");
+    const screenshotFileName = document.getElementById("screenshotFileName");
+
+    let cart = [];
+
+    function updatePaymentRequirement() {
+      if (!paymentSelect || !payDetailsBox) return;
+      const isCOD = paymentSelect.value.includes("COD");
+
+      if (isCOD) {
+        payDetailsBox.style.display = "none";
+        if (screenshotInput) {
+          screenshotInput.required = false;
+          screenshotInput.value = "";
+        }
+      } else {
+        payDetailsBox.style.display = "block";
+        if (screenshotInput) {
+          screenshotInput.required = true;
+        }
+      }
+    }
+
+    if (paymentSelect) {
+      paymentSelect.addEventListener("change", updatePaymentRequirement);
+      updatePaymentRequirement();
+    }
+
+    if (screenshotDropBox && screenshotInput) {
+      screenshotDropBox.addEventListener("click", () => {
+        screenshotInput.click();
+      });
+    }
+
+    if (screenshotInput && screenshotFileName) {
+      screenshotInput.addEventListener("change", () => {
+        if (screenshotInput.files && screenshotInput.files.length > 0) {
+          screenshotFileName.textContent = `ရွေးချယ်ထားသောပုံ: ${screenshotInput.files[0].name}`;
+        } else {
+          screenshotFileName.textContent = "ပုံ မရွေးရသေးပါ";
+        }
+      });
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const result = String(reader.result || "");
+          const commaIndex = result.indexOf(",");
+          resolve(commaIndex >= 0 ? result.slice(commaIndex + 1) : result);
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderCart() {
+      if (cart.length === 0) {
+        productSummaryEl.value = "";
+        totalQuantityEl.value = 0;
+        totalEl.value = 0;
+        headerCartCountEl.textContent = 0;
+        if (drawerCountEl) drawerCountEl.textContent = 0;
+        if (drawerItemsEl) drawerItemsEl.innerHTML = "<p>ပစ္စည်း မရွေးရသေးပါ။</p>";
+        return;
+      }
+
+      let grandTotal = 0;
+      let totalQty = 0;
+      let summaryParts = [];
+      let drawerHtml = "";
+
+      cart.forEach((item, index) => {
+        const itemTotal = item.price * item.qty;
+        grandTotal += itemTotal;
+        totalQty += item.qty;
+        summaryParts.push(`${item.name} x${item.qty}`);
+
+        drawerHtml += `
+          <div class="cart-item">
+            <div>
+              <strong>${item.name}</strong> — ${item.price.toLocaleString()} MMK × ${item.qty} = <strong>${itemTotal.toLocaleString()} MMK</strong>
+            </div>
+            <div class="cart-controls">
+              <button type="button" onclick="changeQty(${index}, -1)">-</button>
+              <button type="button" onclick="changeQty(${index}, 1)">+</button>
+              <button type="button" onclick="removeItem(${index})">ဖယ်ရှားမည်</button>
+            </div>
+          </div>
+        `;
+      });
+
+      productSummaryEl.value = summaryParts.join(", ");
+      totalQuantityEl.value = totalQty;
+      totalEl.value = grandTotal;
+      headerCartCountEl.textContent = totalQty;
+      if (drawerCountEl) drawerCountEl.textContent = totalQty;
+      if (drawerItemsEl) drawerItemsEl.innerHTML = drawerHtml;
+    }
+
+    function addToCart(name, price) {
+      const existing = cart.find((item) => item.name === name);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ name, price, qty: 1 });
+      }
+      renderCart();
+    }
+
+    window.changeQty = function (index, delta) {
+      if (!cart[index]) return;
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      renderCart();
+    };
+
+    window.removeItem = function (index) {
+      cart.splice(index, 1);
+      renderCart();
+    };
+
+    document.querySelectorAll(".add-to-cart").forEach((btn) => {
+      if (btn.disabled) return;
+      btn.addEventListener("click", () => {
+        const card = btn.closest(".product-card");
+        const name = card.dataset.name;
+        const price = Number(card.dataset.price);
+        addToCart(name, price);
+
+        const originalText = btn.textContent;
+        btn.textContent = "ထည့်ပြီးပြီ ✓";
+        btn.classList.add("added");
+
+        const img = card ? card.querySelector("img") : null;
+        const targetBtn = document.getElementById("cartToggleBtn");
+
+        if (img && targetBtn) {
+          const imgRect = img.getBoundingClientRect();
+          const cartRect = targetBtn.getBoundingClientRect();
+
+          const flyer = img.cloneNode(true);
+          flyer.classList.add("flying-img");
+          flyer.style.left = `${imgRect.left}px`;
+          flyer.style.top = `${imgRect.top}px`;
+          flyer.style.width = `${imgRect.width}px`;
+          flyer.style.height = `${imgRect.height}px`;
+          document.body.appendChild(flyer);
+
+          const moveX = (cartRect.left + cartRect.width / 2) - (imgRect.left + imgRect.width / 2);
+          const moveY = (cartRect.top + cartRect.height / 2) - (imgRect.top + imgRect.height / 2);
+
+          requestAnimationFrame(() => {
+            flyer.style.transform = `translate(${moveX}px, ${moveY}px) scale(0.18)`;
+            flyer.style.opacity = "0.25";
+          });
+
+          flyer.addEventListener("transitionend", () => {
+            flyer.remove();
+          }, { once: true });
+        }
+
+        setTimeout(() => {
+          btn.textContent = originalText;
+          btn.classList.remove("added");
+        }, 1000);
+      });
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (cart.length === 0) {
+        statusMsg.textContent = "ကျေးဇူးပြု၍ ပစ္စည်းအနည်းဆုံး တစ်ခု ရွေးချယ်ပါ။";
+        return;
+      }
+
+      const isCOD = paymentSelect && paymentSelect.value.includes("COD");
+      if (!isCOD && screenshotInput && screenshotInput.files.length === 0) {
+        statusMsg.textContent = "KBZPay / WavePay / AYA Pay ဖြင့် ရှင်းပါက ငွေလွှဲ Screenshot ပုံ ထည့်ပေးပါ။";
+        if (screenshotDropBox) screenshotDropBox.focus();
+        return;
+      }
+
+      statusMsg.textContent = "ပို့နေပါသည်...";
+
+      const payload = new URLSearchParams();
+      new FormData(form).forEach((value, key) => {
+        if (typeof value === "string") {
+          payload.append(key, value);
+        }
+      });
+
+      if (screenshotInput && screenshotInput.files && screenshotInput.files.length > 0) {
+        const file = screenshotInput.files[0];
+        const base64Data = await fileToBase64(file);
+        payload.append("screenshotBase64", base64Data);
+        payload.append("screenshotName", file.name);
+        payload.append("screenshotMimeType", file.type || "image/png");
+      }
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          body: payload
+        });
+        statusMsg.textContent = "မှာယူမှု အောင်မြင်ပါပြီ။";
+        cart = [];
+        form.reset();
+        if (screenshotFileName) screenshotFileName.textContent = "ပုံ မရွေးရသေးပါ";
+        updatePaymentRequirement();
+        renderCart();
+      } catch (err) {
+        statusMsg.textContent = "ပို့၍မရပါ၊ ပြန်ကြိုးစားကြည့်ပါ။";
+      }
+    });
+
+    const previewBackdrop = document.createElement("div");
+    previewBackdrop.className = "img-preview-backdrop";
+    previewBackdrop.innerHTML = `
+      <div class="img-preview-card">
+        <img src="" alt="" />
+        <h4 class="img-preview-title"></h4>
+        <p class="img-preview-desc"></p>
+        <div class="img-preview-hint">ပြန်ထောက်လိုက်ရင် ပိတ်သွားပါမယ်</div>
+      </div>
+    `;
+    document.body.appendChild(previewBackdrop);
+
+    const previewCard = previewBackdrop.querySelector(".img-preview-card");
+    const previewImg = previewCard.querySelector("img");
+    const previewTitle = previewCard.querySelector(".img-preview-title");
+    const previewDesc = previewCard.querySelector(".img-preview-desc");
+
+    document.querySelectorAll(".product-card img").forEach((img) => {
+      img.style.cursor = "zoom-in";
+      img.addEventListener("click", () => {
+        const card = img.closest(".product-card");
+        const titleText = card ? card.querySelector("h3")?.textContent.trim() : "";
+        const descTexts = card
+          ? Array.from(card.querySelectorAll("p")).map((p) => p.textContent.trim()).filter(Boolean)
+          : [];
+
+        previewImg.src = img.src;
+        previewImg.alt = img.alt || titleText;
+        previewTitle.textContent = titleText;
+        previewDesc.textContent = descTexts.join(" • ");
+        previewBackdrop.classList.add("open");
+      });
+    });
+
+    previewCard.addEventListener("click", () => {
+      previewBackdrop.classList.remove("open");
+    });
+
+    previewBackdrop.addEventListener("click", (e) => {
+      if (e.target === previewBackdrop) {
+        previewBackdrop.classList.remove("open");
+      }
+    });
+
+    const cartToggleBtn = document.getElementById("cartToggleBtn");
+    const cartDrawerBox = document.getElementById("cartDrawerBox");
+    const cartCloseBtn = document.getElementById("cartCloseBtn");
+    const headerCartBtn = document.getElementById("headerCartBtn");
+
+    function toggleCartDrawer() {
+      if (!cartDrawerBox) return;
+      if (cartDrawerBox.style.display === "none" || cartDrawerBox.style.display === "") {
+        cartDrawerBox.style.display = "block";
+      } else {
+        cartDrawerBox.style.display = "none";
+      }
+    }
+
+    if (cartToggleBtn) {
+      cartToggleBtn.addEventListener("click", toggleCartDrawer);
+    }
+
+    if (headerCartBtn) {
+      headerCartBtn.addEventListener("click", toggleCartDrawer);
+    }
+
+    if (cartCloseBtn && cartDrawerBox) {
+      cartCloseBtn.addEventListener("click", function () {
+        cartDrawerBox.style.display = "none";
+      });
+    }
+
+    const confirmBtn = document.getElementById("confirmBtn");
+    if (confirmBtn) {
+      confirmBtn.addEventListener("click", function () {
+        this.classList.add("clicked");
+      });
+    }
+  </script>
+</body>
+</html>
