@@ -1052,6 +1052,7 @@
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxEL2iMmlMksnoYv6lbHPjJ6n7d06CDrcdtK00IMHnH_NVQvAmtsssDjA0V3vPWDhxR/exec";
+    const CART_STORAGE_KEY = "japan_direct_cart_v1";
     const form = document.getElementById("orderForm");
     const statusMsg = document.getElementById("statusMsg");
     const productSummaryEl = document.getElementById("productSummary");
@@ -1068,30 +1069,29 @@
     const screenshotDropBox = document.getElementById("screenshotDropBox");
     const screenshotFileName = document.getElementById("screenshotFileName");
 
-   const CART_STORAGE_KEY = "japan_direct_cart_v1";
-let cart = [];
+    let cart = [];
 
-function loadCartFromStorage() {
-  try {
-    const saved = localStorage.getItem(CART_STORAGE_KEY);
-    if (saved) {
-      const parsed = JSON.parse(saved);
-      if (Array.isArray(parsed)) {
-        cart = parsed;
+    function loadCartFromStorage() {
+      try {
+        const saved = localStorage.getItem(CART_STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) {
+            cart = parsed;
+          }
+        }
+      } catch (err) {
+        cart = [];
       }
     }
-  } catch (err) {
-    cart = [];
-  }
-}
 
-function saveCartToStorage() {
-  try {
-    localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
-  } catch (err) {
-    // Storage quota or private mode fallback
-  }
-}
+    function saveCartToStorage() {
+      try {
+        localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+      } catch (err) {
+        // Storage unavailable fallback
+      }
+    }
 
     function updatePaymentRequirement() {
       if (!paymentSelect || !payDetailsBox) return;
@@ -1146,6 +1146,8 @@ function saveCartToStorage() {
     }
 
     function renderCart() {
+      saveCartToStorage();
+
       if (cart.length === 0) {
         productSummaryEl.value = "";
         totalQuantityEl.value = 0;
@@ -1301,6 +1303,7 @@ function saveCartToStorage() {
         });
         statusMsg.textContent = "မှာယူမှု အောင်မြင်ပါပြီ။";
         cart = [];
+        localStorage.removeItem(CART_STORAGE_KEY);
         form.reset();
         if (screenshotFileName) screenshotFileName.textContent = "ပုံ မရွေးရသေးပါ";
         updatePaymentRequirement();
@@ -1505,6 +1508,10 @@ function saveCartToStorage() {
         }
       });
     }
+
+    // Load saved cart on startup
+    loadCartFromStorage();
+    renderCart();
   </script>
 </body>
 </html>
