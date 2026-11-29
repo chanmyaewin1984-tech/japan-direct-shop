@@ -515,7 +515,33 @@
       font-weight: 700;
       text-decoration: underline;
     }
+.contact-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 14px;
+      line-height: 1.55;
+    }
 
+    .contact-phone-link {
+      color: #ffdbe4;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    .contact-messenger-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: #0084ff;
+      color: #ffffff;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+    }
     #cartToggleBtn {
       position: fixed;
       top: 52px;
@@ -989,7 +1015,7 @@
 
     <p id="statusMsg"></p>
 
-    <footer class="contact-section" id="contactSection">
+  <footer class="contact-section" id="contactSection">
       <h3>ဆက်သွယ်ရန်</h3>
       <div class="contact-row">
         <span>📍</span>
@@ -998,6 +1024,12 @@
       <div class="contact-row">
         <span>📞</span>
         <span>ဖုန်း — <a href="tel:09784965236" class="contact-phone-link">09784965236</a></span>
+      </div>
+      <div class="contact-row">
+        <span>💬</span>
+        <a href="https://m.me/japan.direct.beauty.food" target="_blank" rel="noopener noreferrer" class="contact-messenger-btn">
+          Messenger မှ တိုက်ရိုက် စာပို့ရန်
+        </a>
       </div>
     </footer>
   </main>
