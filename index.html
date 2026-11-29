@@ -164,6 +164,43 @@
       font-size: 14px;
     }
 
+    .hero-slideshow {
+      position: relative;
+      width: 100%;
+      height: 195px;
+      margin-top: 14px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+      background-color: #ffffff;
+    }
+
+    .hero-slide-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 0.65s ease;
+    }
+
+    .hero-slide-img.active {
+      opacity: 1;
+    }
+
+    .hero-slide-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 6px 12px;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.72));
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
     .hero-cards {
       display: flex;
       flex-direction: column;
@@ -185,8 +222,17 @@
     }
 
     .info-card span {
+      display: block;
       font-size: 13px;
       color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .guarantee-text {
+      margin-top: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--maroon);
     }
 
     .category-bar {
@@ -194,7 +240,7 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 16px;
     }
 
@@ -209,10 +255,12 @@
       color: var(--maroon);
       border: 1px solid var(--border-soft);
       border-radius: 999px;
-      padding: 5px 12px;
+      padding: 6px 12px;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .product-grid {
@@ -449,17 +497,48 @@
       color: var(--maroon);
     }
 
+    .contact-section {
+      background-color: #24151a;
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 20px 18px;
+      margin-top: 24px;
+      margin-bottom: 24px;
+      border: 1px solid #3c232b;
+    }
+
+    .contact-section h3 {
+      margin: 0 0 12px;
+      font-size: 18px;
+      color: #ffdbe4;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .contact-phone-link {
+      color: #ffdbe4;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
     #cartToggleBtn {
       position: fixed;
-      top: 14px;
-      right: 14px;
+      top: 52px;
+      right: 12px;
       z-index: 9999;
       background-color: #9e1b32;
       color: #ffffff;
       border: none;
       border-radius: 999px;
-      padding: 10px 14px;
-      font-size: 16px;
+      padding: 8px 12px;
+      font-size: 14px;
       font-weight: bold;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
       cursor: pointer;
@@ -467,7 +546,7 @@
 
     #cartDrawerBox {
       position: fixed;
-      top: 64px;
+      top: 96px;
       right: 14px;
       width: 300px;
       max-width: calc(100vw - 28px);
@@ -499,7 +578,6 @@
       padding: 0 4px;
     }
 
-    /* Slide-out Category Drawer */
     .cat-drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -572,17 +650,24 @@
       border-color: var(--maroon);
     }
 
-    /* Mobile Bottom Navigation Bar */
     .bottom-nav {
       display: none;
     }
 
     @media (max-width: 720px) {
       body {
-        padding-bottom: 72px;
+        padding-bottom: 76px;
       }
       .hero-section {
         grid-template-columns: 1fr;
+        padding: 18px 14px;
+      }
+      .hero-section h1,
+      .hero-section h2 {
+        font-size: 21px;
+      }
+      .hero-slideshow {
+        height: 175px;
       }
       .product-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -709,12 +794,23 @@
         <span class="hero-tag">✨ Japan direct Beauty &amp; food • အလှကုန် ဦးစားပေး</span>
         <h1>ဂျပန်တိုက်ရိုက် Skincare နှင့် စားသောက်ကုန်များကို လွယ်ကူစွာ မှာယူနိုင်သော အွန်လိုင်းစတိုး</h1>
         <p>အသားအရည်ထိန်းသိမ်းမှု၊ ဆံသားစောင့်ရှောက်မှု နှင့် နေ့စဉ်သုံး ပစ္စည်းများကို Cart ထဲ ထည့်သွင်းပြီး လွယ်ကူစွာ မှာယူနိုင်ပါသည်။</p>
+
+        <div class="hero-slideshow" id="heroSlideshow">
+          <img src="slide1.jpg_2.jpg" alt="ညစ်နွမ်းနေသော မျက်နှာပုံ" class="hero-slide-img active" />
+          <img src="slide2_2.jpg" alt="မျက်နှာသစ်နေသော အမျိုးသမီးပုံ" class="hero-slide-img" />
+          <img src="slide3_3.jpg" alt="ကြည်လင်ဖြူဖွေးလာသော မျက်နှာပုံ" class="hero-slide-img" />
+          <img src="slide4_2.jpg" alt="မိတ်ကပ်လူးနေသော အမျိုးသမီးပုံ" class="hero-slide-img" />
+          <img src="slide5_2.jpg" alt="ဂျပန်အလှကုန်ပစ္စည်းများပုံ" class="hero-slide-img" />
+          <img src="slide6_3.jpg" alt="ချယ်ရီပန်းလမ်းတွင် လမ်းလျှောက်နေသောပုံ" class="hero-slide-img" />
+          <div class="hero-slide-caption" id="heroSlideCaption">၁/၆ • မျက်နှာအသားအရည် ထိန်းသိမ်းမှု အစ</div>
+        </div>
       </div>
 
       <div class="hero-cards">
         <div class="info-card">
           <strong>Skincare Primary</strong>
           <span>ဂျပန်အလှကုန် ဦးစားပေး ရွေးချယ်မှုများ</span>
+          <div class="guarantee-text">ဂျပန်ပစ္စည်းမှန်ကန်ကြောင်း 100% အာမခံသည်။</div>
         </div>
         <div class="info-card">
           <strong>KBZPay / WavePay / AYA Pay / COD</strong>
@@ -876,7 +972,7 @@
       </div>
 
       <div id="payDetailsBox" style="display: none; border: 1px solid #ccc; padding: 12px; margin: 10px 0; border-radius: 6px;">
-        <p><strong>ငွေပေးချေရန် အကောင့်နံပါတ်:</strong> 09 784 965236</p>
+        <p><strong>ငွေပေးချေရန် အကောင့်နံပါတ်:</strong> <a href="tel:09784965236">09784965236</a></p>
         <p>KBZPay / WavePay / AYA Pay ဖြင့် လွှဲပြီးနောက် ငွေလွှဲ Screenshot ပုံကို ထည့်ပေးပါ။</p>
         <p style="margin: 6px 0 10px; font-weight: 600;">* ကျသင့်မည့် Delivery ခကို ပစ္စည်းရောက်ရှိချိန်တွင် ရှင်းပေးပါရန်။</p>
 
@@ -905,6 +1001,18 @@
     </form>
 
     <p id="statusMsg"></p>
+
+    <footer class="contact-section" id="contactSection">
+      <h3>ဆက်သွယ်ရန်</h3>
+      <div class="contact-row">
+        <span>📍</span>
+        <span>တိုက်(၇)၊ အခန်း(၀၀၁)၊ ဒီဇင်ဘာအိမ်ယာ၊ ဒဂုံမြို့သစ်တောင်ပိုင်း၊ ရန်ကုန်မြို့။</span>
+      </div>
+      <div class="contact-row">
+        <span>📞</span>
+        <span>ဖုန်း — <a href="tel:09784965236" class="contact-phone-link">09784965236</a></span>
+      </div>
+    </footer>
   </main>
 
   <!-- Category Slide-out Drawer -->
@@ -1280,6 +1388,30 @@
         }
       }
     });
+
+    // Hero Slideshow
+    const heroSlides = Array.from(document.querySelectorAll("#heroSlideshow .hero-slide-img"));
+    const heroSlideCaption = document.getElementById("heroSlideCaption");
+    const heroCaptions = [
+      "၁/၆ • မျက်နှာအသားအရည် ထိန်းသိမ်းမှု အစ",
+      "၂/၆ • မျက်နှာသစ်ဆေးဖြင့် သန့်စင်ခြင်း",
+      "၃/၆ • ကြည်လင်ဖြူဖွေးလာသော အသားအရည်",
+      "၄/၆ • မိတ်ကပ်လူးခြယ်ပြီး စတိုင်ကျလာခြင်း",
+      "၅/၆ • ဂျပန်တိုက်ရိုက် အလှကုန်ပစ္စည်းများ",
+      "၆/၆ • ချယ်ရီပန်းလမ်းတွင် စတိုင်ကျ လမ်းလျှောက်ခြင်း"
+    ];
+
+    if (heroSlides.length > 0) {
+      let currentSlide = 0;
+      setInterval(() => {
+        heroSlides[currentSlide].classList.remove("active");
+        currentSlide = (currentSlide + 1) % heroSlides.length;
+        heroSlides[currentSlide].classList.add("active");
+        if (heroSlideCaption) {
+          heroSlideCaption.textContent = heroCaptions[currentSlide] || "";
+        }
+      }, 2500);
+    }
 
     // Category Drawer & Filtering
     const catDrawer = document.getElementById("catDrawer");
