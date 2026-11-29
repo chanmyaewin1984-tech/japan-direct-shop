@@ -189,18 +189,6 @@
       opacity: 1;
     }
 
-    .hero-slide-caption {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      padding: 6px 12px;
-      background: linear-gradient(transparent, rgba(0, 0, 0, 0.72));
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 600;
-    }
-
     .hero-cards {
       display: flex;
       flex-direction: column;
@@ -796,13 +784,12 @@
         <p>အသားအရည်ထိန်းသိမ်းမှု၊ ဆံသားစောင့်ရှောက်မှု နှင့် နေ့စဉ်သုံး ပစ္စည်းများကို Cart ထဲ ထည့်သွင်းပြီး လွယ်ကူစွာ မှာယူနိုင်ပါသည်။</p>
 
         <div class="hero-slideshow" id="heroSlideshow">
-          <img src="slide1.jpg_2.jpg" alt="ညစ်နွမ်းနေသော မျက်နှာပုံ" class="hero-slide-img active" />
-          <img src="slide2_2.jpg" alt="မျက်နှာသစ်နေသော အမျိုးသမီးပုံ" class="hero-slide-img" />
-          <img src="slide3_3.jpg" alt="ကြည်လင်ဖြူဖွေးလာသော မျက်နှာပုံ" class="hero-slide-img" />
-          <img src="slide4_2.jpg" alt="မိတ်ကပ်လူးနေသော အမျိုးသမီးပုံ" class="hero-slide-img" />
-          <img src="slide5_2.jpg" alt="ဂျပန်အလှကုန်ပစ္စည်းများပုံ" class="hero-slide-img" />
-          <img src="slide6_3.jpg" alt="ချယ်ရီပန်းလမ်းတွင် လမ်းလျှောက်နေသောပုံ" class="hero-slide-img" />
-          <div class="hero-slide-caption" id="heroSlideCaption">၁/၆ • မျက်နှာအသားအရည် ထိန်းသိမ်းမှု အစ</div>
+          <img src="slide1.jpg_2.jpg" alt="" class="hero-slide-img active" />
+          <img src="slide2_2.jpg" alt="" class="hero-slide-img" />
+          <img src="slide3_3.jpg" alt="" class="hero-slide-img" />
+          <img src="slide4_2.jpg" alt="" class="hero-slide-img" />
+          <img src="slide5_2.jpg" alt="" class="hero-slide-img" />
+          <img src="slide6_3.jpg" alt="" class="hero-slide-img" />
         </div>
       </div>
 
@@ -1391,15 +1378,6 @@
 
     // Hero Slideshow
     const heroSlides = Array.from(document.querySelectorAll("#heroSlideshow .hero-slide-img"));
-    const heroSlideCaption = document.getElementById("heroSlideCaption");
-    const heroCaptions = [
-      "၁/၆ • မျက်နှာအသားအရည် ထိန်းသိမ်းမှု အစ",
-      "၂/၆ • မျက်နှာသစ်ဆေးဖြင့် သန့်စင်ခြင်း",
-      "၃/၆ • ကြည်လင်ဖြူဖွေးလာသော အသားအရည်",
-      "၄/၆ • မိတ်ကပ်လူးခြယ်ပြီး စတိုင်ကျလာခြင်း",
-      "၅/၆ • ဂျပန်တိုက်ရိုက် အလှကုန်ပစ္စည်းများ",
-      "၆/၆ • ချယ်ရီပန်းလမ်းတွင် စတိုင်ကျ လမ်းလျှောက်ခြင်း"
-    ];
 
     if (heroSlides.length > 0) {
       let currentSlide = 0;
@@ -1407,9 +1385,6 @@
         heroSlides[currentSlide].classList.remove("active");
         currentSlide = (currentSlide + 1) % heroSlides.length;
         heroSlides[currentSlide].classList.add("active");
-        if (heroSlideCaption) {
-          heroSlideCaption.textContent = heroCaptions[currentSlide] || "";
-        }
       }, 2500);
     }
 
