@@ -357,68 +357,6 @@
       cursor: not-allowed;
     }
 
-    .flying-img {
-      position: fixed;
-      z-index: 9999;
-      pointer-events: none;
-      border-radius: 8px;
-      object-fit: cover;
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
-    }
-
-    .img-preview-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.65);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 10000;
-      padding: 16px;
-    }
-
-    .img-preview-backdrop.open {
-      display: flex;
-    }
-
-    .img-preview-card {
-      background: #ffffff;
-      border-radius: 14px;
-      max-width: 420px;
-      width: 100%;
-      padding: 16px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
-      text-align: center;
-      cursor: pointer;
-    }
-
-    .img-preview-card img {
-      width: 100%;
-      max-height: 300px;
-      object-fit: contain;
-      border-radius: 10px;
-      margin-bottom: 12px;
-    }
-
-    .img-preview-title {
-      font-size: 18px;
-      font-weight: 700;
-      margin: 0 0 6px;
-      color: #221b1d;
-    }
-
-    .img-preview-desc {
-      font-size: 14px;
-      color: #6b5c61;
-      margin: 0 0 8px;
-      line-height: 1.5;
-    }
-
-    .img-preview-hint {
-      font-size: 12px;
-      color: #8b1e3f;
-    }
-
     #orderForm {
       background-color: var(--card-bg);
       border: 1px solid var(--border-soft);
@@ -771,7 +709,7 @@
       }
     }
   </style>
-</head>
+  </head>
 <body id="topPage">
   <div class="announcement-bar">
     🇯🇵 • ဂျပန်တိုက်ရိုက် အလှကုန် နှင့် စားသောက်ကုန် • KBZPay / WavePay / AYA Pay / အိမ်အရောက်ငွေရှင်း (COD) ဖြင့် မှာယူနိုင်သည်
@@ -1004,7 +942,6 @@
 
       <button type="submit" id="confirmBtn" class="submit-btn confirm-btn">မှာယူမှု အတည်ပြုမည်</button>
     </form>
-
     <p id="statusMsg"></p>
 
     <footer class="contact-section" id="contactSection">
@@ -1026,7 +963,6 @@
     </footer>
   </main>
 
-  <!-- Category Slide-out Drawer -->
   <div class="cat-drawer-backdrop" id="catDrawerBackdrop"></div>
   <aside class="cat-drawer" id="catDrawer" aria-label="အမျိုးအစားများ">
     <div class="cat-drawer-header">
@@ -1054,7 +990,6 @@
     </div>
   </div>
 
-  <!-- Mobile Bottom Bar -->
   <nav class="bottom-nav" aria-label="အောက်ခြေ မီနူး">
     <button type="button" class="bottom-nav-btn" id="navHomeBtn">
       <span class="nav-icon">🏠</span>
@@ -1118,38 +1053,29 @@
     function saveCartToStorage() {
       try {
         localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
-      } catch (err) {
-        // Storage unavailable fallback
-      }
+      } catch (err) {}
     }
 
     function updatePaymentRequirement() {
       if (!paymentSelect || !payDetailsBox) return;
       const isCod = paymentSelect.value === "အိမ်အရောက်ငွေရှင်း (COD)";
       payDetailsBox.style.display = isCod ? "none" : "block";
-      if (screenshotInput) {
-        screenshotInput.required = !isCod;
-      }
+      if (screenshotInput) screenshotInput.required = !isCod;
     }
 
     function renderCart() {
       saveCartToStorage();
-
       const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
       const totalAmount = cart.reduce((sum, item) => sum + item.qty * item.price, 0);
 
       if (headerCartCountEl) headerCartCountEl.textContent = totalQty;
       if (drawerCountEl) drawerCountEl.textContent = totalQty;
       if (bottomCartCountEl) bottomCartCountEl.textContent = totalQty;
-
       if (totalQuantityEl) totalQuantityEl.value = totalQty;
       if (totalEl) totalEl.value = totalAmount;
       if (productSummaryEl) {
-        productSummaryEl.value = cart
-          .map((item) => `${item.name} x${item.qty}`)
-          .join(", ");
+        productSummaryEl.value = cart.map((item) => `${item.name} x${item.qty}`).join(", ");
       }
-
       if (!drawerItemsEl) return;
 
       if (cart.length === 0) {
@@ -1157,9 +1083,10 @@
         return;
       }
 
-      drawerItemsEl.innerHTML = cart
-        .map(
-          (item, index) => `
+      drawerItemsEl.innerHTML =
+        cart
+          .map(
+            (item, index) => `
           <div class="cart-item">
             <div>
               <strong>${item.name}</strong><br />
@@ -1172,17 +1099,15 @@
             </div>
           </div>
         `
-        )
-        .join("") +
+          )
+          .join("") +
         `<div style="margin-top: 10px; font-weight: 700; color: #8b1e3f;">စုစုပေါင်း: ${totalAmount.toLocaleString()} MMK</div>`;
     }
 
     window.changeQty = function (index, delta) {
       if (!cart[index]) return;
       cart[index].qty += delta;
-      if (cart[index].qty <= 0) {
-        cart.splice(index, 1);
-      }
+      if (cart[index].qty <= 0) cart.splice(index, 1);
       renderCart();
     };
 
@@ -1206,8 +1131,7 @@
 
     function toggleCartDrawer() {
       if (!cartDrawerBox) return;
-      const isOpen = cartDrawerBox.style.display === "block";
-      cartDrawerBox.style.display = isOpen ? "none" : "block";
+      cartDrawerBox.style.display = cartDrawerBox.style.display === "block" ? "none" : "block";
     }
 
     document.querySelectorAll(".add-to-cart").forEach((btn) => {
@@ -1215,13 +1139,10 @@
         if (btn.disabled) return;
         const card = btn.closest(".product-card");
         if (!card || card.classList.contains("out-of-stock")) return;
-
         const name = card.dataset.name;
         const price = Number(card.dataset.price || 0);
         if (!name || !price) return;
-
         addToCart(name, price);
-
         btn.classList.add("added");
         const originalText = btn.textContent;
         btn.textContent = "ထည့်ပြီးပါပြီ ✓";
@@ -1241,7 +1162,6 @@
       });
     });
 
-    // Category Drawer
     const catDrawer = document.getElementById("catDrawer");
     const catDrawerBackdrop = document.getElementById("catDrawerBackdrop");
     const openCatDrawerBtn = document.getElementById("openCatDrawerBtn");
@@ -1264,21 +1184,10 @@
 
     function filterByCategory(cat, labelText) {
       productCards.forEach((card) => {
-        const cardCat = card.dataset.category;
-        if (cat === "all" || cardCat === cat) {
-          card.classList.remove("hidden-category");
-        } else {
-          card.classList.add("hidden-category");
-        }
+        card.classList.toggle("hidden-category", !(cat === "all" || card.dataset.category === cat));
       });
-
-      catOptionBtns.forEach((b) => {
-        b.classList.toggle("active", b.dataset.cat === cat);
-      });
-
-      if (activeCategoryLabel) {
-        activeCategoryLabel.textContent = `အမျိုးအစား: ${labelText}`;
-      }
+      catOptionBtns.forEach((b) => b.classList.toggle("active", b.dataset.cat === cat));
+      if (activeCategoryLabel) activeCategoryLabel.textContent = `အမျိုးအစား: ${labelText}`;
     }
 
     if (openCatDrawerBtn) openCatDrawerBtn.addEventListener("click", openCatDrawer);
@@ -1288,19 +1197,15 @@
 
     catOptionBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
-        const cat = btn.dataset.cat;
-        filterByCategory(cat, btn.textContent.trim());
+        filterByCategory(btn.dataset.cat, btn.textContent.trim());
         closeCatDrawer();
       });
     });
 
     if (resetCategoryBtn) {
-      resetCategoryBtn.addEventListener("click", () => {
-        filterByCategory("all", "အားလုံး");
-      });
+      resetCategoryBtn.addEventListener("click", () => filterByCategory("all", "အားလုံး"));
     }
 
-    // Cart & Bottom Nav Events
     if (cartToggleBtn) cartToggleBtn.addEventListener("click", toggleCartDrawer);
     if (cartCloseBtn) cartCloseBtn.addEventListener("click", closeCartDrawer);
     if (headerCartBtn) headerCartBtn.addEventListener("click", openCartDrawer);
@@ -1308,60 +1213,35 @@
 
     const navHomeBtn = document.getElementById("navHomeBtn");
     const navOrderBtn = document.getElementById("navOrderBtn");
-    if (navHomeBtn) {
-      navHomeBtn.addEventListener("click", () => {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      });
-    }
-    if (navOrderBtn) {
-      navOrderBtn.addEventListener("click", () => {
-        if (form) form.scrollIntoView({ behavior: "smooth" });
-      });
-    }
+    if (navHomeBtn) navHomeBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    if (navOrderBtn) navOrderBtn.addEventListener("click", () => { if (form) form.scrollIntoView({ behavior: "smooth" }); });
 
-    // Payment & Screenshot Upload
-    if (paymentSelect) {
-      paymentSelect.addEventListener("change", updatePaymentRequirement);
-    }
-
+    if (paymentSelect) paymentSelect.addEventListener("change", updatePaymentRequirement);
     if (screenshotDropBox && screenshotInput) {
-      screenshotDropBox.addEventListener("click", () => {
-        screenshotInput.click();
-      });
-
+      screenshotDropBox.addEventListener("click", () => screenshotInput.click());
       screenshotInput.addEventListener("change", () => {
         const file = screenshotInput.files && screenshotInput.files[0];
-        if (screenshotFileName) {
-          screenshotFileName.textContent = file ? file.name : "ပုံ မရွေးရသေးပါ";
-        }
+        if (screenshotFileName) screenshotFileName.textContent = file ? file.name : "ပုံ မရွေးရသေးပါ";
       });
     }
 
-    // Order Submit
     if (form) {
       form.addEventListener("submit", async (e) => {
         e.preventDefault();
-
         if (cart.length === 0) {
           if (statusMsg) statusMsg.textContent = "ကျေးဇူးပြု၍ မှာယူမည့် ပစ္စည်းကို Cart ထဲ အရင်ထည့်ပါ။";
           return;
         }
-
         const isCod = paymentSelect && paymentSelect.value === "အိမ်အရောက်ငွေရှင်း (COD)";
         const file = screenshotInput && screenshotInput.files ? screenshotInput.files[0] : null;
         if (!isCod && !file) {
           if (statusMsg) statusMsg.textContent = "ငွေလွှဲ Screenshot ပုံကို ထည့်ပေးပါ။";
           return;
         }
-
         const formData = new FormData(form);
         if (statusMsg) statusMsg.textContent = "မှာယူမှု ပို့နေပါသည်...";
-
         try {
-          const response = await fetch(SCRIPT_URL, {
-            method: "POST",
-            body: formData
-          });
+          const response = await fetch(SCRIPT_URL, { method: "POST", body: formData });
           if (response.ok) {
             if (statusMsg) statusMsg.textContent = "မှာယူမှု အောင်မြင်ပါသည်။ ဆက်သွယ်ပေးပါမည်။";
             cart = [];
@@ -1378,16 +1258,11 @@
       });
     }
 
-    // Hero Slideshow
     (function initHeroSlideshow() {
       const slides = document.querySelectorAll("#heroSlideshow .hero-slide-img");
       if (!slides.length) return;
-
       let currentIndex = 0;
-      slides.forEach((img, idx) => {
-        img.classList.toggle("active", idx === 0);
-      });
-
+      slides.forEach((img, idx) => img.classList.toggle("active", idx === 0));
       setInterval(() => {
         slides[currentIndex].classList.remove("active");
         currentIndex = (currentIndex + 1) % slides.length;
@@ -1395,7 +1270,6 @@
       }, 3000);
     })();
 
-    // Initialize
     loadCartFromStorage();
     updatePaymentRequirement();
     renderCart();
