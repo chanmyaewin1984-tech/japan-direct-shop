@@ -23,7 +23,7 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.55;
-      padding-bottom: 24px;
+      padding-bottom: 82px;
     }
     .announcement-bar {
       background: var(--primary);
@@ -469,6 +469,64 @@
       gap: 6px;
     }
 
+    /* Bottom Navigation Bar (4 Buttons) */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -2px 12px rgba(122, 28, 59, 0.08);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+      gap: 4px;
+    }
+    .bottom-nav-btn {
+      position: relative;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 10px;
+      padding: 5px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .bottom-nav-btn .nav-icon {
+      font-size: 1.05rem;
+      line-height: 1.1;
+    }
+    .bottom-nav-btn.active {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+    .bottom-badge {
+      position: absolute;
+      top: 2px;
+      right: 18%;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.62rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
     /* Category Drawer */
     .drawer-backdrop {
       position: fixed;
@@ -724,6 +782,27 @@
     </footer>
   </main>
 
+  <!-- Bottom Navigation Bar: ပင်မ / အမျိုးအစား / ဈေးဝယ်လှည်း / ဝင်ရောက် -->
+  <nav class="bottom-nav" id="bottomNav" aria-label="Bottom Navigation">
+    <button type="button" class="bottom-nav-btn active" id="navHomeBtn">
+      <span class="nav-icon">🏠</span>
+      <span>ပင်မ</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" id="navCategoryBtn">
+      <span class="nav-icon">📂</span>
+      <span>အမျိုးအစား</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" id="navCartBtn">
+      <span class="nav-icon">🛒</span>
+      <span>ဈေးဝယ်လှည်း</span>
+      <span class="bottom-badge" id="bottomCartCount">0</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" id="navLoginBtn">
+      <span class="nav-icon">👤</span>
+      <span id="navLoginLabel">ဝင်ရောက်</span>
+    </button>
+  </nav>
+
   <!-- Category Drawer -->
   <div class="drawer-backdrop" id="drawerBackdrop">
     <aside class="drawer" id="catDrawer">
@@ -733,6 +812,34 @@
       </div>
       <div id="drawerCatList" style="display:flex;flex-direction:column;gap:6px;"></div>
     </aside>
+  </div>
+
+  <!-- Login / Customer Profile Modal -->
+  <div class="modal-backdrop" id="loginModal" aria-hidden="true">
+    <div class="modal">
+      <button type="button" class="modal-close" id="closeLoginModal" aria-label="Close">×</button>
+      <h2 style="font-size:1.05rem;color:var(--primary);margin-bottom:6px;">👤 ဝယ်သူအကောင့် ဝင်ရောက်ရန်</h2>
+      <p style="font-size:0.8rem;color:var(--muted);margin-bottom:10px;">အမည်၊ ဖုန်းနံပါတ်နှင့် ပို့ဆောင်ရမည့် လိပ်စာကို သိမ်းထားနိုင်ပြီး မှာယူသည့်အခါ အလိုအလျောက် ဖြည့်ပေးပါမယ်။</p>
+
+      <div class="form-group">
+        <label for="loginName">အမည် / Name *:</label>
+        <input id="loginName" type="text" placeholder="ဥပမာ - မသီတာ" />
+      </div>
+      <div class="form-group">
+        <label for="loginPhone">ဖုန်းနံပါတ် / Phone *:</label>
+        <input id="loginPhone" type="tel" placeholder="ဥပမာ - 09xxxxxxxxx" />
+      </div>
+      <div class="form-group">
+        <label for="loginAddress">ပို့ဆောင်ရမည့် လိပ်စာ / Delivery Address:</label>
+        <textarea id="loginAddress" rows="2" placeholder="မြို့နယ်၊ ရပ်ကွက်၊ လမ်း၊ အိမ်အမှတ်..."></textarea>
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="btn btn-primary" style="flex:1;" id="saveLoginBtn">✅ ဝင်ရောက်ပြီး သိမ်းမည်</button>
+        <button type="button" class="btn btn-outline" id="clearLoginBtn">ထွက်မည်</button>
+      </div>
+      <div class="status-msg" id="loginStatusMsg"></div>
+    </div>
   </div>
 
   <!-- App Guide Modal -->
@@ -835,8 +942,8 @@
 
   <script>
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxEL2iMmlMksnoYv6lbHPjJ6n7d06CDrcdtK00IMHnH_NVQvAmtsssDjA0V3vPWDhxR/exec";
+    const USER_STORAGE_KEY = "japan_direct_user_profile_v1";
 
-    // အပေါ်ဘက်မှာ ဘေးကို ရွေ့ရွေ့သွားမယ့် ပုံ ၆ ပုံ (Repo ထဲက ဖိုင်နာမည်အတိုင်း ပြင်နိုင်ပါတယ်)
     const SLIDE_IMAGES = [
       "slide1.jpg.jpg",
       "slide2.jpg",
@@ -848,216 +955,152 @@
 
     const PRODUCTS = [
       {
-        id: 1, file: "item-01.jpg.jpg", qty: 2, category: "Skincare",
-        myName: "ရှားစောင်းလက်ပပ် ခရင်မ် (၂ ဘူး)",
-        enName: "CICA & Aloe Skin Cream (200g)",
-        priceMMK: 46288,
-        trendMy: "၂၀၀ ဂရမ် ဘူးကြီးဖြစ်ပြီး ဈေးသင့်တော်တဲ့အတွက် ဂျပန်မှာ နေ့စဉ် မျက်နှာရော ခန္ဓာကိုယ်ပါ များများလိမ်းလို့ရတဲ့ Everyday Staple ဖြစ်ပါတယ်။",
-        trendEn: "Popular 200g value tub in Japan for generous daily face and body hydration.",
-        skinMy: "အသားခြောက်သူ၊ ပုံမှန်အသားအရည်၊ နေလောင်/အပူဒဏ်ကြောင့် အသားအရေ ယားယံ/နီမြန်းလွယ်သူများ။",
-        skinEn: "Dry, normal, or sun-stressed skin needing soothing moisture.",
-        ingMy: "CICA (Centella Asiatica)၊ Aloe Vera၊ Collagen၊ Q10 နဲ့ Ceramide ပါဝင်ပြီး အသားအရေ အေးမြစေပါတယ်။",
-        ingEn: "Formulated with CICA, aloe, collagen, Q10, and ceramide to soothe and hydrate.",
-        useMy: "မျက်နှာသစ်ပြီး (သို့မဟုတ် ရေချိုးပြီး) လိုအပ်သလောက် ယူပြီး မျက်နှာနှင့် ခန္ဓာကိုယ်အနှံ့ ညင်သာစွာ လိမ်းပေးပါ။",
-        useEn: "Apply evenly to face and body after cleansing or bathing.",
-        targetMy: "အမျိုးသမီး၊ အမျိုးသား နှစ်မျိုးလုံး သုံးနိုင်ပါတယ်။ ရှားစောင်းလက်ပပ်/CICA ဓာတ်မတည့်သူများနှင့် အနာပေါက်/ပြည်တည်နေသော အသားအရည်ရှိသူများ မသုံးသင့်ပါ။",
-        targetEn: "Unisex; avoid if allergic to aloe/cica or on open/infected wounds."
+        id: 1, file: "item-01.jpg.jpg", qty: 1, category: "Sun Care",
+        myName: "Ohana Mahaalo နေရောင်ကာ နို့ရည်စပရေး (Pikake aulii)",
+        enName: "Ohana Mahaalo UV Milk Mist (Pikake aulii, 40mL)",
+        priceMMK: 29488,
+        trendMy: "Ohana Mahaalo က ချစ်စရာဒီဇိုင်းနဲ့ ရနံ့သင်းသင်းလေးကြောင့် ဂျပန်မှာ ရေပန်းစားပြီး SPF50+ PA++++ Tone-up Milk Mist ဖြစ်ပါတယ်။",
+        trendEn: "Popular Japanese tone-up UV milk mist with SPF50+ PA++++ and floral scent.",
+        skinMy: "ပုံမှန်၊ ပေါင်းစပ်၊ Tone-up နှင့် အစိုဓာတ်ထိန်းမှု လိုအပ်သူများ။",
+        skinEn: "Normal or combination skin seeking light tone-up and moisture.",
+        ingMy: "SPF50+ PA++++ (40mL) ပါဝင်ပြီး Tone-up နဲ့ Moisturizing ဓာတ်ပေါင်းစပ်ထားပါတယ်။",
+        ingEn: "SPF50+ PA++++ 40mL tone-up milk mist with hydrating feel.",
+        useMy: "အသုံးမပြုမီ ဘူးကို လှုပ်ပြီး အသားအရေပေါ် ညီညာစွာ ဖြန်း/လိမ်းပေးပါ။",
+        useEn: "Shake well and apply/mist evenly over skin before sun exposure.",
+        targetMy: "အမျိုးသမီးများအတွက် သင့်တော်ပါတယ်။ ရနံ့ (Fragrance) ဓာတ်မတည့်သူများ မသုံးသင့်ပါ။",
+        targetEn: "Popular with women; avoid if fragrance-sensitive."
       },
       {
-        id: 2, file: "item-02.jpg.jpg", qty: 2, category: "Skincare",
-        myName: "ပဲနို့ နို့ရည် အစားထိုးထုပ် (၂ ထုပ်)",
-        enName: "Nameraka Honpo Milky Lotion Refill",
-        priceMMK: 41168,
-        trendMy: "SANA Nameraka Honpo သည် ဂျပန် Drugstore များတွင် နာမည်ကြီး ပဲနို့အလှကုန်ဖြစ်ပြီး Eco Refill ထုပ်များကို အမြဲပြန်ဝယ်ကြပါတယ်။",
-        trendEn: "Long-selling Japanese soy milk skincare line; eco refills are a staple repeat purchase.",
-        skinMy: "အသားခြောက်/ရေဓာတ်ခန်းသူ၊ ပုံမှန်အသားအရည်။",
-        skinEn: "Dry to normal skin needing soft hydration.",
-        ingMy: "ဂျပန်ပြည်တွင်းထွက် ပဲနို့ (Soy Milk Isoflavone) ပါဝင်ပြီး အနံ့ကင်း၊ အရောင်ကင်း၊ Mineral Oil ကင်းစင်ကာ စေးကပ်မှုမရှိပါ။",
-        ingEn: "Fermented soy milk isoflavone; fragrance-free, colorant-free, mineral-oil-free, non-sticky.",
-        useMy: "Lotion လိမ်းပြီးနောက် ပုလင်းထဲ ပြန်ထည့်၍ (သို့မဟုတ် လက်ထဲထည့်၍) မျက်နှာပေါ် ညင်သာစွာ လိမ်းပါ။",
-        useEn: "Refill into bottle or apply gently after lotion.",
-        targetMy: "အမျိုးသမီး၊ အမျိုးသား သုံးနိုင်ပါတယ်။ ပဲ (Soy) ဓာတ်မတည့်သူများ မသုံးသင့်ပါ။",
-        targetEn: "Unisex; avoid if allergic to soy."
+        id: 2, file: "item-02.jpg.jpg", qty: 2, category: "Makeup",
+        myName: "TOCOBO နှုတ်ခမ်းအဆီ (၂ ဘူးတွဲ)",
+        enName: "TOCOBO Juicy Berry Plumping Lip Oil (2 pcs, 4g each)",
+        priceMMK: 26128,
+        trendMy: "နှုတ်ခမ်းသား စိုပြေတင်းရင်းပြီး Glossy ဖြစ်တဲ့ Lip Oil တွေ Trend မှာ အရမ်းခေတ်စားပါတယ်။",
+        trendEn: "Juicy, glossy lip oils are a major beauty trend.",
+        skinMy: "ခြောက်သွေ့/ကြမ်းတမ်းသော နှုတ်ခမ်းသား၊ စိုပြေမှု လိုအပ်သူများ။",
+        skinEn: "Dry or chapped lips needing nourishment and shine.",
+        ingMy: "Wild Cherry နဲ့ Blueberry Fruit Extract ပါဝင်ပြီး စေးကပ်မှုနည်းစွာ စိုပြေတောက်ပစေပါတယ်။",
+        ingEn: "Wild cherry and blueberry fruit extracts for juicy, glossy lip care.",
+        useMy: "နှုတ်ခမ်းသားပေါ် တိုက်ရိုက် (သို့မဟုတ် Lipstick အပေါ်မှ) လိမ်းပေးပါ။",
+        useEn: "Apply directly to bare lips or over lip color.",
+        targetMy: "အမျိုးသမီးများ / Lip care ကြိုက်သူများအတွက် သင့်တော်ပါတယ်။ နှုတ်ခမ်းအနာ/ဓာတ်မတည့်ရင် မသုံးပါနဲ့။",
+        targetEn: "Great for women/lip care fans; avoid on cracked/irritated lips."
       },
       {
-        id: 3, file: "item-03.jpg.jpg", qty: 1, category: "Skincare",
-        myName: "ပဲနို့ ဂျယ်လ်ခရင်မ်",
-        enName: "Nameraka Honpo Rich Gel Cream",
-        priceMMK: 53168,
-        trendMy: "Toner, Serum, Milky Lotion, Cream, Pack, Makeup Base ၆ မျိုးစာကို တစ်ဘူးတည်းနဲ့ ပြီးစီးစေတဲ့ All-in-One Gel ဖြစ်ပါတယ်။",
-        trendEn: "6-in-1 all-in-one gel (toner, serum, milk, cream, pack, makeup base) popular for busy routines.",
-        skinMy: "အသားအရမ်းခြောက်သူ၊ ရေဓာတ်လိုအပ်သူ၊ ညဘက် Deep Moisture လိုသူများ။",
-        skinEn: "Very dry or dehydrated skin needing intensive moisture.",
-        ingMy: "High-purity Soy Milk Isoflavone ပါဝင်ပြီး အစိုဓာတ်ကို ကြာရှည်ထိန်းပေးပါတယ်။",
-        ingEn: "High-purity soy isoflavone formula locking in hydration.",
-        useMy: "မျက်နှာသစ်ပြီးနောက် သင့်တင့်သောပမာဏယူ၍ မျက်နှာတစ်ပြင်လုံး လိမ်းပေးပါ။",
-        useEn: "Apply an adequate amount across the face after cleansing.",
-        targetMy: "အမျိုးသမီးရော အမျိုးသားပါ Step နည်းနည်းနဲ့ ထိန်းသိမ်းချင်ရင် သုံးနိုင်ပါတယ်။ ပဲဓာတ်မတည့်သူများ မသုံးသင့်ပါ။",
-        targetEn: "Great for men and women wanting a simple routine; avoid if soy-allergic."
+        id: 3, file: "item-03.jpg.jpg", qty: 2, category: "Makeup",
+        myName: "Oddtype နှုတ်ခမ်းဆိုးဆေး (၂ ဘူးတွဲ)",
+        enName: "Oddtype Lip Tint (2 pcs)",
+        priceMMK: 26128,
+        trendMy: "Packaging ထူးခြားမှုနဲ့ အရောင်လှမှုကြောင့် လူကြိုက်များတဲ့ Lip Tint ဖြစ်ပါတယ်။",
+        trendEn: "Popular lip tint known for distinctive packaging and flattering shades.",
+        skinMy: "ပုံမှန်မှ ခြောက်သွေ့သော နှုတ်ခမ်းသား။",
+        skinEn: "Normal to dry lips.",
+        ingMy: "နှုတ်ခမ်းသားကို စိုပြေစေပြီး အရောင်အဆင်း သဘာဝဆန်စွာ ကျန်ရစ်စေသော Tint ဖြစ်ပါတယ်။",
+        ingEn: "Lip tint offering smooth application and natural-looking color.",
+        useMy: "နှုတ်ခမ်းအလယ်မှ စတင်၍ ဘေးနှစ်ဖက်သို့ ညင်သာစွာ ဖြန့်လိမ်းပါ။",
+        useEn: "Apply from center of lips outward; layer as desired.",
+        targetMy: "အမျိုးသမီးများ / Makeup ကြိုက်သူများအတွက် သင့်တော်ပါတယ်။ နှုတ်ခမ်းအနာ/ဓာတ်မတည့်ရင် မသုံးပါနဲ့။",
+        targetEn: "For women/makeup fans; avoid on irritated lips or if allergic."
       },
       {
-        id: 4, file: "item-04.jpg.jpg", qty: 2, category: "Skincare",
-        myName: "ပဲနို့ အစိုဓာတ်ထိန်း ရေဓာတ်ရည် (၂ ဘူး)",
-        enName: "Nameraka Honpo Moist Lotion NC",
-        priceMMK: 53808,
-        trendMy: "ဂျပန် Skincare Routine မှာ မပါမဖြစ်သုံးကြတဲ့ Classic Moist Lotion ဖြစ်ပြီး အစိုဓာတ်ကောင်းပါတယ်။",
-        trendEn: "Classic rich moisture lotion in Japan's daily soy skincare lineup.",
-        skinMy: "အသားခြောက်သူ၊ ပုံမှန်အသားအရည်။",
-        skinEn: "Dry to normal skin.",
-        ingMy: "Soy Milk Isoflavone ပါဝင်ပြီး အသားအရေကို နူးညံ့စိုပြေစေကာ Fragrance/Colorant/Mineral Oil ကင်းစင်ပါတယ်။",
-        ingEn: "Soy milk isoflavone for soft hydration; free from fragrance, colorants, and mineral oil.",
-        useMy: "မျက်နှာသစ်ပြီးနောက် လက်ဖဝါး သို့မဟုတ် ဂွမ်းပေါ်ယူ၍ မျက်နှာနှင့် လည်ပင်းကို ညင်သာစွာ ပုတ်လိမ်းပါ။",
-        useEn: "Pat gently onto face and neck after cleansing.",
-        targetMy: "အမျိုးသမီး၊ အမျိုးသား သုံးနိုင်ပါတယ်။ အဆီအရမ်းပြန်သူများ နည်းနည်းသာ သုံးသင့်ပြီး ပဲဓာတ်မတည့်သူများ မသုံးသင့်ပါ။",
-        targetEn: "Unisex; very oily skin use lightly, avoid if soy-allergic."
+        id: 4, file: "item-04.jpg.jpg", qty: 2, category: "Sun Care",
+        myName: "Ohana Mahaalo နေရောင်ကာ နို့ရည်စပရေး (၂ ဘူးတွဲ)",
+        enName: "Ohana Mahaalo UV Milk Mist Duo (Pikake aulii & Halia nohea, 2x40mL)",
+        priceMMK: 29488,
+        trendMy: "SPF50+ PA++++ Tone-up Milk Mist နှစ်မျိုးတွဲဖြစ်ပြီး ရနံ့လေးတွေကြောင့် လူကြိုက်များပါတယ်။",
+        trendEn: "Duo of SPF50+ PA++++ tone-up UV milk mists with sweet scents.",
+        skinMy: "ပုံမှန်၊ ပေါင်းစပ်၊ အသားအရေ ကြည်လင်မှု လိုအပ်သူများ။",
+        skinEn: "Normal or combination skin seeking light tone-up and UV care.",
+        ingMy: "SPF50+ PA++++ (40mL စီ) ပါဝင်ပြီး Tone-up နဲ့ Moisturizing essence ဓာတ်ပေါင်းစပ်ထားပါတယ်။",
+        ingEn: "SPF50+ PA++++ (40mL each) tone-up UV milk mists.",
+        useMy: "အသုံးမပြုမီ ဘူးကို လှုပ်ပြီး အသားအရေပေါ် ညီညာစွာ ဖြန်း/လိမ်းပေးပါ။",
+        useEn: "Shake before use and apply evenly before sun exposure.",
+        targetMy: "အမျိုးသမီးများအတွက် သင့်တော်ပါတယ်။ ရနံ့ (Fragrance) ဓာတ်မတည့်သူများ မသုံးသင့်ပါ။",
+        targetEn: "Popular with women; avoid if fragrance-sensitive."
       },
       {
-        id: 5, file: "item-05.jpg.jpg", qty: 2, category: "Skincare",
-        myName: "ပဲနို့ နို့ရည် (၂ ဘူး)",
-        enName: "Nameraka Honpo Milky Lotion NC",
-        priceMMK: 44688,
-        trendMy: "Lotion ပြီးရင် အစိုဓာတ်ပိတ်ဖို့ ဂျပန်မှာ အသုံးများတဲ့ ဈေးသင့်ပြီး အရည်အသွေးကောင်း နို့ရည်ပုလင်း ဖြစ်ပါတယ်။",
-        trendEn: "Everyday Japanese emulsion used after lotion to lock in moisture.",
-        skinMy: "ပုံမှန်အသားအရည်၊ အသားခြောက်သူ၊ ပေါင်းစပ်အသားအရည်။",
-        skinEn: "Normal, dry, or combination skin.",
-        ingMy: "Fermented Soy Milk Isoflavone ပါဝင်ပြီး အသားအရေကို ချောမွေ့နူးညံ့စေပါတယ်။",
-        ingEn: "Fermented soy milk isoflavone that softens and moisturizes.",
-        useMy: "Lotion လိမ်းပြီးနောက် သင့်တင့်သောပမာဏယူ၍ မျက်နှာတစ်ပြင်လုံး ဖြန့်လိမ်းပါ။",
-        useEn: "Apply evenly over face after lotion.",
-        targetMy: "အမျိုးသမီး၊ အမျိုးသား သုံးနိုင်ပါတယ်။ ပဲဓာတ်မတည့်သူများ မသုံးသင့်ပါ။",
-        targetEn: "Unisex; avoid if allergic to soy."
+        id: 5, file: "item-05.jpg.jpg", qty: 1, category: "Skincare",
+        myName: "pdc အသားဖြူ 化粧水 + 乳液 (အပြာရောင်)",
+        enName: "pdc Pure Natural Premium Lotion + Milk (Blue)",
+        priceMMK: 47728,
+        trendMy: "ဂျပန်မှာ တင်းတိပ်/အမည်းစက် ကာကွယ်ဖို့ Niacinamide ပါတဲ့ 化粧水 + 乳液 Line ရောင်းကောင်းပါတယ်။",
+        trendEn: "Popular Japanese niacinamide lotion + milk line for dark-spot prevention.",
+        skinMy: "အမည်းစက်/တင်းတိပ် ကာကွယ်လိုသူ၊ အသားအရေ ညစ်နွမ်းသူ။",
+        skinEn: "Skin prone to dark spots/freckles or dullness.",
+        ingMy: "Niacinamide၊ Dipotassium Glycyrrhizate နဲ့ Multi-ceramide ပါဝင်ပါတယ်။",
+        ingEn: "Niacinamide, dipotassium glycyrrhizate, and multi-ceramide.",
+        useMy: "မျက်နှာသစ်ပြီးနောက် မျက်နှာတစ်ပြင်လုံး ညင်သာစွာ လိမ်းပေးပါ။",
+        useEn: "Apply gently over face after cleansing.",
+        targetMy: "အမျိုးသမီး၊ အမျိုးသား သုံးနိုင်ပါတယ်။ ပါဝင်ပစ္စည်းနှင့် ဓာတ်မတည့်သူများ မသုံးသင့်ပါ။",
+        targetEn: "Unisex; avoid if allergic to any listed ingredients."
       },
       {
-        id: 6, file: "item-06.jpg.jpg", qty: 1, category: "Skincare",
-        myName: "ပဲနို့ မျက်နှာလိမ်း ခရင်မ်",
-        enName: "Nameraka Honpo Cream NC",
-        priceMMK: 33488,
-        trendMy: "ညဘက် သို့မဟုတ် အသားခြောက်ချိန် အစိုဓာတ်လုံအောင် ပိတ်သိမ်းဖို့ ဂျပန်မှာ အသုံးများတဲ့ ခရင်မ်ဖြစ်ပါတယ်။",
-        trendEn: "Popular Japanese moisture-sealing cream for dry skin or night care.",
-        skinMy: "အသားခြောက်သူ၊ အသားအရမ်းခြောက်သူ။",
-        skinEn: "Dry to very dry skin.",
-        ingMy: "Soy Milk Isoflavone ပါဝင်ပြီး Fragrance/Colorant/Mineral Oil ကင်းစင်ပါတယ်။",
-        ingEn: "Soy milk isoflavone; fragrance-free, colorant-free, mineral-oil-free.",
-        useMy: "Skincare နောက်ဆုံးအဆင့်အနေဖြင့် မျက်နှာနှင့် လည်ပင်းကို ညင်သာစွာ လိမ်းပါ။",
-        useEn: "Use as the final skincare step over face and neck.",
-        targetMy: "အမျိုးသမီး၊ အမျိုးသား သုံးနိုင်ပါတယ်။ ပဲဓာတ်မတည့်သူများ မသုံးသင့်ပါ။",
-        targetEn: "Unisex; avoid if soy-allergic."
+        id: 6, file: "item-06.jpg.jpg", qty: 3, category: "Makeup",
+        myName: "FORENCOS ပါးနီ (၃ ဘူးတွဲ — Puff ပါ)",
+        enName: "FORENCOS Pure Blusher Set (3 pcs with Puff)",
+        priceMMK: 38500,
+        trendMy: "Puff ပါဝင်ပြီး ပါးပြင်ပေါ် နူးညံ့သဘာဝဆန်တဲ့ Blusher အရောင် ၃ မျိုးတွဲ ဖြစ်ပါတယ်။",
+        trendEn: "3-piece blusher set with puff for soft, natural-looking cheek color.",
+        skinMy: "ပုံမှန်၊ ပေါင်းစပ်၊ ခြောက်သွေ့ အသားအရည်။",
+        skinEn: "Normal, combination, or dry skin.",
+        ingMy: "ပါးပြင်ပေါ် ညီညာစွာ ဖြန့်လိမ်းနိုင်သော Blusher နှင့် Puff ပါဝင်ပါတယ်။",
+        ingEn: "Smooth powder/cream blusher shades paired with applicators.",
+        useMy: "Puff ဖြင့် အနည်းငယ် ယူပြီး ပါးပြင်ပေါ် ညင်သာစွာ ပုတ်လိမ်းပါ။",
+        useEn: "Tap lightly onto cheeks with puff and blend softly.",
+        targetMy: "အမျိုးသမီးများ / Makeup ကြိုက်သူများအတွက် သင့်တော်ပါတယ်။",
+        targetEn: "Great for women and makeup lovers; discontinue if irritated."
       },
       {
         id: 7, file: "item-07.jpg.jpg", qty: 2, category: "Skincare",
-        myName: "ပဲနို့ အသားအရေထိန်း အစုံလိုက် (၂ စုံ)",
-        enName: "Nameraka Honpo Skincare Set",
+        myName: "ပဲနို့ အသားအရေထိန်း ၇ ရက်စာ အစုံလိုက် (၂ ထုပ်)",
+        enName: "SANA Nameraka Honpo Soy Milk 7-Day Skincare Set (2 Packs)",
         priceMMK: 39088,
-        trendMy: "ခရီးသွားတာ၊ Gym သွားတာ၊ Sauna သွားတာနဲ့ စမ်းသုံးလိုသူတွေအတွက် ၇ ရက်စာ အိတ်လေးတွေက ဂျပန်မှာ အရမ်းရောင်းကောင်းပါတယ်။",
-        trendEn: "7-day trial/travel pouches popular in Japan for trips, gym, sauna, or first-time testing.",
+        trendMy: "ခရီးသွားတာ၊ Gym သွားတာ၊ Sauna သွားတာနဲ့ စမ်းသုံးလိုသူတွေအတွက် 洗顔+化粧水+乳液 ၇ ရက်စာ အိတ်လေးတွေ ရောင်းကောင်းပါတယ်။",
+        trendEn: "7-day cleanser, lotion, and emulsion pouches popular for travel, gym, sauna, or trial.",
         skinMy: "အသားခြောက်/ပုံမှန် အသားအရည်။",
         skinEn: "Dry to normal skin.",
-        ingMy: "Soy Milk Isoflavone ပါဝင်တဲ့ Cleanser၊ Moist Lotion နဲ့ Milky Lotion ၃ မျိုးစုံ ပါဝင်ပါတယ်။",
+        ingMy: "Soy Milk Isoflavone ပါဝင်တဲ့ Cleanser၊ Lotion နဲ့ Milky Lotion ပါဝင်ပါတယ်။",
         ingEn: "Includes soy milk cleanser, moist lotion, and milky lotion.",
         useMy: "① Cleanser ဖြင့် မျက်နှာသစ်ပါ → ② Lotion လိမ်းပါ → ③ Milky Lotion လိမ်းပါ။",
         useEn: "Cleanse, apply lotion, then seal with milky lotion.",
         targetMy: "အမျိုးသမီး၊ အမျိုးသား သုံးနိုင်ပါတယ်။ ပဲဓာတ်မတည့်သူများ မသုံးသင့်ပါ။",
-        targetEn: "Great for travelers and first-time buyers (unisex); avoid if soy-allergic."
+        targetEn: "Unisex; avoid if allergic to soy."
       },
       {
         id: 8, file: "item-08.jpg.jpg", qty: 1, category: "Skincare",
-        myName: "ဗီတာမင်စီ မျက်နှာကပ် မတ်စ်",
-        enName: "Vitamin C Face Mask (VC-100)",
-        priceMMK: 47728,
-        trendMy: "ဂျပန်မှာ Vegan Beauty နဲ့ Vitamin C Sheet Mask တွေ အရမ်းခေတ်စားပြီး အသားအရေ ကြည်လင်စိုပြေစေဖို့ သုံးကြပါတယ်။",
-        trendEn: "Vegan & Vitamin C sheet masks are trending in Japan for bright, hydrated skin.",
-        skinMy: "အသားအရေ ညစ်နွမ်းသူ၊ ရေဓာတ်လိုအပ်သူ၊ ပုံမှန်/ခြောက်သွေ့/ပေါင်းစပ် အသားအရည်။",
-        skinEn: "Dull or dehydrated skin; normal, dry, or combination skin.",
-        ingMy: "Vitamin C derivative (VC-100) ပါဝင်ပြီး 100% Vegan formulation ဖြစ်ပါတယ်။",
-        ingEn: "Vitamin C (VC-100) vegan sheet mask for hydration and brightness.",
-        useMy: "၁၀–၁၅ မိနစ် ကပ်ထားပြီး ခွာကာ ကျန်ရှိသော Essence ကို ညင်သာစွာ ပုတ်လိမ်းပါ။",
-        useEn: "Leave on for 10–15 minutes, remove, and pat in remaining essence.",
-        targetMy: "အမျိုးသမီးရော အမျိုးသားပါ သုံးနိုင်ပါတယ်။ ယားယံ/နီမြန်းတတ်သူများ မသုံးသင့်ပါ။",
-        targetEn: "Unisex; discontinue if irritation occurs."
-      },
-      {
-        id: 9, file: "item-09.jpg.jpg", qty: 2, category: "Sun Care",
-        myName: "ကလေးသုံး နေရောင်ကာ လိုးရှင်း (၂ ဘူး)",
-        enName: "Wakodo Baby UV Care (Water Play)",
-        priceMMK: 27248,
-        trendMy: "Wakodo သည် ဂျပန်ကလေးထုတ်ပစ္စည်း ယုံကြည်စိတ်ချရတဲ့ Brand ဖြစ်ပြီး UV Absorber မပါဘဲ ဆပ်ပြာနဲ့ ဆေးချလို့ရလို့ မိဘတွေ အရမ်းဝယ်ကြပါတယ်။",
-        trendEn: "Trusted Japanese baby brand; UV-absorber-free and soap-removable for water/outdoor play.",
-        skinMy: "ကလေးငယ်များ၏ နုနယ်သော အသားအရည်နှင့် အသားထိခိုက်လွယ်သူများ။",
-        skinEn: "Delicate baby skin and sensitive skin.",
-        ingMy: "SPF35 PA+++ ပါဝင်ပြီး UV Absorber ကင်းစင်ကာ ဆပ်ပြာဖြင့် ဆေးကြောရလွယ်ကူပါတယ်။",
-        ingEn: "SPF35 PA+++, UV-absorber-free, washes off easily with soap.",
-        useMy: "အပြင်မထွက်မီ ညီညာစွာ လိမ်းပေးပြီး ၂–၃ နာရီခြားတစ်ခါ ထပ်လိမ်းပါ။",
-        useEn: "Apply evenly before sun exposure and reapply every 2–3 hours.",
-        targetMy: "ကလေးငယ်များနှင့် Sensitive Skin ရှိသူများအတွက် သင့်တော်ပါတယ်။",
-        targetEn: "Ideal for babies and sensitive skin; stop if irritation occurs."
-      },
-      {
-        id: 10, file: "item-10.jpg.jpg", qty: 1, category: "Skincare",
-        myName: "ဗီတာမင် မျက်ကွင်းညိုပျောက် ခရင်မ်",
-        enName: "Enchante Vitamin Eye Cream",
-        priceMMK: 40208,
-        trendMy: "မျက်လုံးတစ်ဝိုက် ခြောက်သွေ့မှုနဲ့ အရေးအကြောင်း/အမည်းစက် သက်သာစေဖို့ Retinol နဲ့ Vitamin ပါတဲ့ မျက်လုံးခရင်မ်တွေ ရောင်းကောင်းပါတယ်။",
-        trendEn: "Retinol and vitamin eye creams are popular for dry, tired-looking eye contours.",
-        skinMy: "မျက်လုံးတစ်ဝိုက် ခြောက်သွေ့သူ၊ ကြည်လင်စိုပြေမှု လိုအပ်သူများ။",
-        skinEn: "Dry skin around the eyes needing moisture and care.",
-        ingMy: "Retinol နဲ့ Vitamin C အမျိုးအစား ၃ မျိုး ပါဝင်ပြီး 30g ဘူးကြီး ဖြစ်ပါတယ်။",
-        ingEn: "Retinol and 3 types of vitamin C in a generous 30g tube.",
-        useMy: "Skincare ပြီးခါနီး သဲခွံစေ့ခန့် ယူ၍ မျက်လုံးတစ်ဝိုက် ညင်သာစွာ ပုတ်လိမ်းပါ။",
-        useEn: "Tap a tiny amount gently around the eye area without rubbing.",
-        targetMy: "အမျိုးသမီး၊ အမျိုးသား သုံးနိုင်ပါတယ်။ ကိုယ်ဝန်ဆောင်/နို့တိုက်မိခင်များနှင့် Retinol ဓာတ်မတည့်သူများ မသုံးသင့်ပါ။",
-        targetEn: "Unisex; avoid during pregnancy/breastfeeding or if sensitive to retinol."
-      },
-      {
-        id: 11, file: "item-11.jpg.jpg", qty: 1, category: "Skincare",
-        myName: "RISM အစိုဓာတ်ထိန်း လိုးရှင်း",
-        enName: "RISM Anyway Lotion Sweet",
+        myName: "RISM လိုးရှင်း နှင့် နို့ရည် အက်ဆင့် တွဲလျက်",
+        enName: "RISM Anyway Lotion + Calming Milk Essence Set",
         priceMMK: 48688,
-        trendMy: "RISM က ဂျပန်မှာ Plant/Botanical extract နဲ့ Sweet Garden ရနံ့ကြောင့် ရေပန်းစားတဲ့ Brand ဖြစ်ပါတယ်။",
-        trendEn: "Popular Japanese brand known for botanical extracts and a sweet garden scent.",
+        trendMy: "RISM ရဲ့ Sweet Garden ရနံ့နဲ့ Lotion + Milk Essence နှစ်မျိုးတွဲ ဖြစ်ပါတယ်။",
+        trendEn: "RISM lotion and calming milk essence set with a sweet garden scent.",
         skinMy: "ရေဓာတ်ခန်းသူ၊ ပုံမှန်/ခြောက်သွေ့/ပေါင်းစပ် အသားအရည်။",
         skinEn: "Dehydrated, normal, dry, or combination skin.",
         ingMy: "ဂျပန်နိုင်ငံထွက် သစ်သီးနှင့် ပန်းပွင့် အဆီအနှစ်များ ပါဝင်ပါတယ်။",
-        ingEn: "Moisturizing lotion with Japanese fruit and floral extracts.",
-        useMy: "မျက်နှာသစ်ပြီးနောက် မျက်နှာနှင့် ခန္ဓာကိုယ်ပေါ် လိမ်း/ဖြန်းပြီး ညင်သာစွာ ပုတ်ပေးပါ။",
-        useEn: "Apply or mist onto face/body after cleansing and pat gently.",
-        targetMy: "အမျိုးသမီးများ အဓိက ကြိုက်နှစ်သက်ကြပါတယ်။ ရနံ့ဓာတ်မတည့်သူများ သတိထားပါ။",
-        targetEn: "Popular with women who enjoy sweet scents; caution if fragrance-sensitive."
+        ingEn: "Moisturizing formula with Japanese fruit and floral extracts.",
+        useMy: "မျက်နှာသစ်ပြီးနောက် Lotion လိမ်းပြီး Milk Essence ကို ညင်သာစွာ ဖြန့်လိမ်းပါ။",
+        useEn: "Apply lotion after cleansing, then follow with milk essence.",
+        targetMy: "အမျိုးသမီးများအတွက် သင့်တော်ပါတယ်။ ရနံ့ဓာတ်မတည့်သူများ သတိထားပါ။",
+        targetEn: "Popular with women; caution if fragrance-sensitive."
       },
       {
-        id: 12, file: "item-12.jpg.jpg", qty: 1, category: "Skincare",
-        myName: "RISM အသားအရေ ချောမွေ့ နို့ရည်",
-        enName: "RISM Calming Milk Essence S",
-        priceMMK: 40688,
-        trendMy: "Lotion နဲ့ တွဲသုံးဖို့ ဖန်တီးထားတဲ့ Milk Essence ဖြစ်ပြီး နှစ်မျိုးတွဲ သုံးကြတာ များပါတယ်။",
-        trendEn: "Designed to pair with RISM lotion for soft, balanced hydration.",
-        skinMy: "အသားခြောက်/ပုံမှန် အသားအရည်၊ ချောမွေ့မှု လိုအပ်သူများ။",
-        skinEn: "Dry to normal skin needing softness and moisture balance.",
-        ingMy: "Botanical moisturizing ingredients ပါဝင်ပြီး နို့ရည်လို နူးညံ့စေပါတယ်။",
-        ingEn: "Soft milk essence with botanical moisturizing ingredients.",
-        useMy: "Lotion လိမ်းပြီးနောက် မျက်နှာတစ်ပြင်လုံး ညင်သာစွာ ဖြန့်လိမ်းပါ။",
-        useEn: "Smooth evenly over face after applying lotion.",
-        targetMy: "အမျိုးသမီးများအတွက် သင့်တော်ပါတယ်။ ရနံ့/အပင်အဆီအနှစ် ဓာတ်မတည့်သူများ မသုံးသင့်ပါ။",
-        targetEn: "Geared toward women; avoid if sensitive to fragrance or botanical extracts."
+        id: 9, file: "item-09.jpg.jpg", qty: 2, category: "Skincare",
+        myName: "pdc ချွေးပေါက်/အသားအရေ ခရင်မ် (၂ ဘူးတွဲ)",
+        enName: "pdc Pure Natural Premium Serum + Cream (2 Boxes)",
+        priceMMK: 31728,
+        trendMy: "ချွေးပေါက် (Pore) နဲ့ 肌荒れ (အသားအရေ ကြမ်းတမ်းမှု) အတွက် 美容液+クリーム ၂ ဘူးတွဲ ဖြစ်ပါတယ်။",
+        trendEn: "2-box set of serum + cream for pores and rough skin texture.",
+        skinMy: "ချွေးပေါက်ကျယ်/ကြမ်းတမ်းလွယ်သူ၊ ပေါင်းစပ် သို့မဟုတ် အသားအရေ ညီညွတ်မှု လိုအပ်သူများ။",
+        skinEn: "Skin prone to roughness, visible pores, or imbalance.",
+        ingMy: "Dipotassium Glycyrrhizate၊ CICA၊ Allantoin နဲ့ Multi-ceramide ပါဝင်ပါတယ်။",
+        ingEn: "Dipotassium glycyrrhizate, CICA, allantoin, and multi-ceramide.",
+        useMy: "မျက်နှာသစ်ပြီးနောက် မျက်နှာတစ်ပြင်လုံး ညင်သာစွာ လိမ်းပေးပါ။",
+        useEn: "Apply gently across the face after cleansing.",
+        targetMy: "အမျိုးသမီး၊ အမျိုးသား သုံးနိုင်ပါတယ်။ ပါဝင်ပစ္စည်းနှင့် ဓာတ်မတည့်သူများ မသုံးသင့်ပါ။",
+        targetEn: "Unisex; avoid if sensitive to any listed ingredients."
       },
       {
-        id: 13, file: "item-13.jpg.jpg", qty: 1, category: "Sun Care",
-        myName: "နေရောင်ကာ စတစ် (Verbena အနံ့)",
-        enName: "Ajuste UV Stick Verbena",
-        priceMMK: 26128,
-        trendMy: "ဂျပန်မှာ လက်မပေဘဲ လိမ်းလို့ရတဲ့ UV Stick တွေ ခေတ်စားပြီး Verbena Mint ရနံ့ကြောင့် အကြိုက်များပါတယ်။",
-        trendEn: "Hands-free UV sticks with refreshing Verbena Mint scent are a hit in Japan.",
-        skinMy: "ပုံမှန်၊ ပေါင်းစပ်၊ အဆီပြန် အသားအရည် (မျက်နှာနှင့် ခန္ဓာကိုယ်)။",
-        skinEn: "Normal, combination, or oily skin (face and body).",
-        ingMy: "SPF50+ PA++++၊ Vitamin C derivative၊ Ceramide၊ Niacinamide၊ Bakuchiol နဲ့ Plant extracts ၉ မျိုး။",
-        ingEn: "SPF50+ PA++++ with vitamin C derivative, ceramide, niacinamide, bakuchiol, and 9 plant extracts.",
-        useMy: "Stick ကို အနည်းငယ် ထုတ်ပြီး မျက်နှာနှင့် ခန္ဓာကိုယ်ပေါ် ပွတ်လိမ်းပါ။",
-        useEn: "Glide evenly onto face and body; reapply every 2–3 hours.",
-        targetMy: "အမျိုးသမီး၊ အမျိုးသား သုံးနိုင်ပါတယ်။ Mint/Fragrance ဓာတ်မတည့်သူများ မသုံးသင့်ပါ။",
-        targetEn: "Unisex pocket UV stick; avoid if sensitive to mint or fragrance."
-      },
-      {
-        id: 14, file: "item-14.jpg.jpg", qty: 1, category: "Sun Care",
-        myName: "Skin Aqua နေရောင်ကာ စပရေး",
+        id: 10, file: "item-10.jpg.jpg", qty: 1, category: "Sun Care",
+        myName: "Skin Aqua နေရောင်ကာ စပရေး (からだ・髪用)",
         enName: "Skin Aqua Super Moisture UV Mist",
         priceMMK: 36528,
         trendMy: "လည်ပင်းနောက်ကျော၊ ဆံပင်နဲ့ လက်လှမ်းမမီတဲ့ နေရာတွေကို လွယ်လွယ်ဖြန်းလို့ရလို့ အရမ်းရောင်းကောင်းပါတယ်။",
@@ -1072,148 +1115,212 @@
         targetEn: "Unisex; avoid inhaling or getting spray into eyes."
       },
       {
-        id: 15, file: "item-15.jpg.jpg", qty: 2, category: "Makeup",
-        myName: "Oddtype နှုတ်ခမ်းဆိုးဆေး (၂ ချောင်း)",
-        enName: "Oddtype Unseen Mirror Tint 156",
-        priceMMK: 26128,
-        trendMy: "Mirror Shine / Glossy Tint တွေ ခေတ်စားပြီး Oddtype က Packaging ထူးခြားမှုနဲ့ အရောင်လှမှုကြောင့် လူကြိုက်များပါတယ်။",
-        trendEn: "Glossy mirror tints with unique packaging are popular among youth.",
-        skinMy: "ပုံမှန်မှ ခြောက်သွေ့သော နှုတ်ခမ်းသား။",
-        skinEn: "Normal to dry lips.",
-        ingMy: "နှုတ်ခမ်းသားကို တောက်ပစိုပြေစေပြီး အရောင်အဆင်း သဘာဝဆန်စွာ ကျန်ရစ်စေသော Tint ဖြစ်ပါတယ်။",
-        ingEn: "Glossy mirror-shine lip tint with natural lasting color.",
-        useMy: "နှုတ်ခမ်းအလယ်မှ စတင်၍ ဘေးနှစ်ဖက်သို့ ညင်သာစွာ ဖြန့်လိမ်းပါ။",
-        useEn: "Apply from center of lips outward; layer for deeper tint.",
-        targetMy: "အမျိုးသမီးများ / Makeup ကြိုက်သူများအတွက် သင့်တော်ပါတယ်။ နှုတ်ခမ်းအနာ/ဓာတ်မတည့်ရင် မသုံးပါနဲ့။",
-        targetEn: "For women/makeup fans; avoid on cracked/irritated lips or if allergic."
+        id: 11, file: "item-11.jpg.jpg", qty: 2, category: "Skincare",
+        myName: "CICA & ALOE မျက်နှာ/ခန္ဓာကိုယ် ခရင်မ် (၂ ဘူးတွဲ)",
+        enName: "CICA & ALOE Skin Cream (2 Tubs)",
+        priceMMK: 46288,
+        trendMy: "နေ့စဉ် မျက်နှာရော ခန္ဓာကိုယ်ပါ များများလိမ်းလို့ရတဲ့ ၂ ဘူးတွဲ ဖြစ်ပါတယ်။",
+        trendEn: "2-tub pack for generous daily face and body hydration.",
+        skinMy: "အသားခြောက်သူ၊ ပုံမှန်အသားအရည်၊ နေလောင်/အပူဒဏ်ကြောင့် အသားအရေ ယားယံ/နီမြန်းလွယ်သူများ။",
+        skinEn: "Dry, normal, or sun-stressed skin needing soothing moisture.",
+        ingMy: "CICA & Aloe၊ Collagen၊ Q10 နဲ့ Ceramide ပါဝင်ပါတယ်။",
+        ingEn: "Formulated with CICA, aloe, collagen, Q10, and ceramide.",
+        useMy: "မျက်နှာသစ်ပြီး (သို့မဟုတ် ရေချိုးပြီး) လိုအပ်သလောက် ယူပြီး ညင်သာစွာ လိမ်းပေးပါ။",
+        useEn: "Apply evenly to face and body after cleansing or bathing.",
+        targetMy: "အမျိုးသမီး၊ အမျိုးသား နှစ်မျိုးလုံး သုံးနိုင်ပါတယ်။ ဓာတ်မတည့်သူများ မသုံးသင့်ပါ။",
+        targetEn: "Unisex; avoid if allergic to any listed ingredients."
       },
       {
-        id: 16, file: "item-16.jpg.jpg", qty: 1, category: "Skincare",
-        myName: "MILLE အသားအရေပြုပြင် ခရင်မ် (50g)",
-        enName: "MILLE PORN Cream 50g",
-        priceMMK: 51728,
-        trendMy: "နေ့စဉ် Skincare ခရင်မ်အဖြစ် ဝယ်ယူကြတဲ့ 50g ခရင်မ်ဘူး ဖြစ်ပါတယ်။",
-        trendEn: "50g daily moisturizing cream option.",
-        skinMy: "ပုံမှန်မှ ခြောက်သွေ့သော အသားအရည်။",
-        skinEn: "Normal to dry skin.",
-        ingMy: "အသားအရေကို အစိုဓာတ်ဖြည့်ပေးပြီး နူးညံ့ချောမွေ့စေရန် ဖော်စပ်ထားသော 50g ခရင်မ် ဖြစ်ပါတယ်။",
-        ingEn: "50g cream formulated to hydrate and soften skin.",
-        useMy: "Toner/Serum လိမ်းပြီးနောက် မျက်နှာနှင့် လည်ပင်းပေါ် ညင်သာစွာ လိမ်းပါ။",
-        useEn: "Apply evenly over face and neck after toner/serum.",
-        targetMy: "အမျိုးသမီး၊ အမျိုးသား သုံးနိုင်ပါတယ်။ Sensitive skin ရှိရင် Patch test အရင်စမ်းပါ။",
-        targetEn: "Unisex; patch test first if you have sensitive skin."
-      },
-      {
-        id: 17, file: "item-17.jpg.jpg", qty: 2, category: "Skincare",
-        myName: "pdc သဘာဝ ခရင်မ် အက်ဆင့် (၂ ဘူး)",
-        enName: "pdc Pure Natural Balancing Cream Essence",
-        priceMMK: 31728,
-        trendMy: "ချွေးပေါက် (Pore) နဲ့ အသားအရေ ကြမ်းတမ်းမှုအတွက် CICA ပါဝင်တဲ့ ဈေးတန် Line အဖြစ် နာမည်ကြီးပါတယ်။",
-        trendEn: "Popular budget-friendly CICA line in Japan for pores and rough skin texture.",
-        skinMy: "ချွေးပေါက်ကျယ်/ကြမ်းတမ်းလွယ်သူ၊ ပေါင်းစပ် သို့မဟုတ် အသားအရေ ညီညွတ်မှု လိုအပ်သူများ။",
-        skinEn: "Skin prone to roughness, visible pores, or imbalance.",
-        ingMy: "Dipotassium Glycyrrhizate၊ CICA၊ Allantoin နဲ့ Multi-ceramide ပါဝင်ပါတယ်။",
-        ingEn: "Dipotassium glycyrrhizate, CICA, allantoin, and multi-ceramide.",
-        useMy: "မျက်နှာသစ်ပြီးနောက် မျက်နှာတစ်ပြင်လုံး ညင်သာစွာ လိမ်းပေးပါ။",
-        useEn: "Apply gently across the face after cleansing.",
-        targetMy: "အမျိုးသမီး၊ အမျိုးသား သုံးနိုင်ပါတယ်။ ပါဝင်ပစ္စည်းနှင့် ဓာတ်မတည့်သူများ မသုံးသင့်ပါ။",
-        targetEn: "Unisex; avoid if sensitive to any listed ingredients."
-      },
-      {
-        id: 18, file: "item-18.jpg.jpg", qty: 2, category: "Skincare",
-        myName: "pdc အသားဖြူ အက်ဆင့် (၂ ဘူး)",
-        enName: "pdc Pure Natural Brightening Essence",
+        id: 12, file: "item-12.jpg.jpg", qty: 1, category: "Skincare",
+        myName: "i-SAMU ဗီတာမင်စီ မျက်နှာကပ် မတ်စ် (၁၀ ချပ်)",
+        enName: "i-SAMU Veganior VC-100 Face Mask Premium (10 Sheets)",
         priceMMK: 47728,
-        trendMy: "ဂျပန်မှာ တင်းတိပ်/အမည်းစက် ကာကွယ်ဖို့ Niacinamide ပါတဲ့ Medicated Skincare တွေ ရောင်းကောင်းပါတယ်။",
-        trendEn: "Niacinamide medicated skincare is popular in Japan for dark-spot prevention.",
-        skinMy: "အသားအရေ အမည်းစက်/တင်းတိပ် ကာကွယ်လိုသူ၊ အသားအရေ ညစ်နွမ်းသူ။",
+        trendMy: "Vegan Beauty နဲ့ Vitamin C Sheet Mask ဖြစ်ပြီး အသားအရေ ကြည်လင်စိုပြေစေဖို့ သုံးကြပါတယ်။",
+        trendEn: "Vegan Vitamin C sheet mask for intensive hydration and brightness.",
+        skinMy: "အသားအရေ ညစ်နွမ်းသူ၊ ရေဓာတ်လိုအပ်သူ၊ ပုံမှန်/ခြောက်သွေ့/ပေါင်းစပ် အသားအရည်။",
+        skinEn: "Dull or dehydrated skin; normal, dry, or combination skin.",
+        ingMy: "Vitamin C derivative (VC-100) ပါဝင်ပြီး Vegan formulation ဖြစ်ပါတယ်။",
+        ingEn: "Vitamin C (VC-100) vegan sheet mask for hydration and glow.",
+        useMy: "၁၀–၁၅ မိနစ် ကပ်ထားပြီး ခွာကာ ကျန်ရှိသော Essence ကို ညင်သာစွာ ပုတ်လိမ်းပါ။",
+        useEn: "Leave on for 10–15 minutes, remove, and pat in remaining essence.",
+        targetMy: "အမျိုးသမီးရော အမျိုးသားပါ သုံးနိုင်ပါတယ်။ ယားယံ/နီမြန်းတတ်သူများ မသုံးသင့်ပါ။",
+        targetEn: "Unisex; discontinue if irritation occurs."
+      },
+      {
+        id: 13, file: "item-13.jpg.jpg", qty: 2, category: "Skincare",
+        myName: "SANA ပဲနို့ နို့ရည် (၂ ဘူးတွဲ)",
+        enName: "SANA Nameraka Honpo Soy Milk Lotion / Emulsion (2 Bottles)",
+        priceMMK: 44688,
+        trendMy: "Lotion ပြီးရင် အစိုဓာတ်ပိတ်ဖို့ ဂျပန်မှာ အသုံးများတဲ့ もちもち浸透乳液 ၂ ဘူးတွဲ ဖြစ်ပါတယ်။",
+        trendEn: "2-bottle pack of SANA's popular non-sticky moisture-sealing emulsion.",
+        skinMy: "ပုံမှန်အသားအရည်၊ အသားခြောက်သူ၊ ပေါင်းစပ်အသားအရည်။",
+        skinEn: "Normal, dry, or combination skin.",
+        ingMy: "Soy Milk Isoflavone ပါဝင်ပြီး Fragrance/Colorant/Mineral Oil ကင်းစင်ပါတယ်။",
+        ingEn: "Soy milk isoflavone; free from fragrance, colorants, and mineral oil.",
+        useMy: "Lotion လိမ်းပြီးနောက် သင့်တင့်သောပမာဏယူ၍ မျက်နှာတစ်ပြင်လုံး ဖြန့်လိမ်းပါ။",
+        useEn: "Apply evenly over face after lotion.",
+        targetMy: "အမျိုးသမီး၊ အမျိုးသား သုံးနိုင်ပါတယ်။ ပဲဓာတ်မတည့်သူများ မသုံးသင့်ပါ။",
+        targetEn: "Unisex; avoid if allergic to soy."
+      },
+      {
+        id: 14, file: "item-14.jpg.jpg", qty: 1, category: "Sun Care",
+        myName: "Ajuste နေရောင်ကာ စတစ် (Verbena Mint၊ 18g)",
+        enName: "Ajuste UV Stick Verbena Mint (18g)",
+        priceMMK: 26128,
+        trendMy: "လက်မပေဘဲ လိမ်းလို့ရတဲ့ UV Stick ဖြစ်ပြီး Verbena Mint ရနံ့ကြောင့် အကြိုက်များပါတယ်။",
+        trendEn: "Hands-free 18g UV stick with refreshing Verbena Mint scent.",
+        skinMy: "ပုံမှန်၊ ပေါင်းစပ်၊ အဆီပြန် အသားအရည် (မျက်နှာနှင့် ခန္ဓာကိုယ်)။",
+        skinEn: "Normal, combination, or oily skin (face and body).",
+        ingMy: "SPF50+ PA++++၊ Vitamin C derivative၊ Ceramide၊ Niacinamide၊ Bakuchiol နဲ့ Plant extracts ၉ မျိုး။",
+        ingEn: "SPF50+ PA++++ with vitamin C derivative, ceramide, niacinamide, bakuchiol, and 9 plant extracts.",
+        useMy: "Stick ကို အနည်းငယ် ထုတ်ပြီး မျက်နှာနှင့် ခန္ဓာကိုယ်ပေါ် ပွတ်လိမ်းပါ။",
+        useEn: "Glide evenly onto face and body; reapply every 2–3 hours.",
+        targetMy: "အမျိုးသမီး၊ အမျိုးသား သုံးနိုင်ပါတယ်။ Mint/Fragrance ဓာတ်မတည့်သူများ မသုံးသင့်ပါ။",
+        targetEn: "Unisex pocket UV stick; avoid if sensitive to mint or fragrance."
+      },
+      {
+        id: 15, file: "item-15.jpg.jpg", qty: 2, category: "Skincare",
+        myName: "SANA ပဲနို့ အစိုဓာတ်ထိန်း 化粧水 (၂ ဘူးတွဲ)",
+        enName: "SANA Nameraka Honpo Rich Moisture Lotion (2 Bottles)",
+        priceMMK: 53808,
+        trendMy: "အစိုဓာတ်ပြည့်ဝတဲ့ とってもしっとり濃厚化化粧水 ၂ ဘူးတွဲ ဖြစ်ပါတယ်။",
+        trendEn: "2-bottle pack of SANA's rich moisture-locking soy milk lotion.",
+        skinMy: "အသားခြောက်သူ၊ ပုံမှန်အသားအရည်။",
+        skinEn: "Dry to normal skin.",
+        ingMy: "Soy Milk Isoflavone ပါဝင်ပြီး Fragrance/Colorant/Mineral Oil ကင်းစင်ပါတယ်။",
+        ingEn: "Soy milk isoflavone; fragrance-free, colorant-free, mineral-oil-free.",
+        useMy: "မျက်နှာသစ်ပြီးနောက် လက်ဖဝါး သို့မဟုတ် ဂွမ်းပေါ်ယူ၍ မျက်နှာနှင့် လည်ပင်းကို ညင်သာစွာ ပုတ်လိမ်းပါ။",
+        useEn: "Pat gently onto face and neck after cleansing.",
+        targetMy: "အမျိုးသမီး၊ အမျိုးသား သုံးနိုင်ပါတယ်။ ပဲဓာတ်မတည့်သူများ မသုံးသင့်ပါ။",
+        targetEn: "Unisex; avoid if soy-allergic."
+      },
+      {
+        id: 16, file: "item-16.jpg.jpg", qty: 2, category: "Sun Care",
+        myName: "SAVON & CO. နေရောင်ကာ စတစ် ၂ ဘူးတွဲ (Bath + Peach)",
+        enName: "SAVON & CO. UV Stick Duo (Savon de bath & Savon de peach)",
+        priceMMK: 29648,
+        trendMy: "Bath ရနံ့နဲ့ Peach Soap ရနံ့ ၂ ဘူးတွဲဖြစ်ပြီး လက်မပေဘဲ လွယ်လွယ်လိမ်းလို့ရပါတယ်။",
+        trendEn: "Duo of Savon de bath and Savon de peach UV sticks for easy hands-free application.",
+        skinMy: "ပုံမှန်၊ ပေါင်းစပ်၊ အဆီပြန် အသားအရည် (မျက်နှာနှင့် ခန္ဓာကိုယ်)။",
+        skinEn: "Normal, combination, or oily skin (face and body).",
+        ingMy: "SPF50+ PA++++ ပါဝင်ပြီး ပေါ့ပါးတဲ့ အသားအရေခံစားမှုနဲ့ ရနံ့သင်းသင်းလေး ရရှိစေပါတယ်။",
+        ingEn: "SPF50+ PA++++ airy UV sticks in bath and peach soap scents.",
+        useMy: "Stick ကို အနည်းငယ် ထုတ်ပြီး မျက်နှာနှင့် ခန္ဓာကိုယ်ပေါ် ပွတ်လိမ်းပါ။",
+        useEn: "Twist up slightly and glide smoothly over face and body.",
+        targetMy: "အမျိုးသမီး၊ အမျိုးသား သုံးနိုင်ပါတယ်။ ရနံ့ (Fragrance) ဓာတ်မတည့်သူများ မသုံးသင့်ပါ။",
+        targetEn: "Unisex; avoid if sensitive to fragrance."
+      },
+      {
+        id: 17, file: "item-17.jpg.jpg", qty: 1, category: "Skincare",
+        myName: "SANA ပဲနို့ All-in-One ဂျယ်လ်ခရင်မ် (၆ မျိုးစုံ)",
+        enName: "SANA Nameraka Honpo Rich All-in-One Gel Cream",
+        priceMMK: 53168,
+        trendMy: "化粧水၊ 美容液၊ 乳液၊ クリーム၊ パック၊ 化粧下地 ၆ မျိုးစာကို တစ်ဘူးတည်းနဲ့ ပြီးစီးစေတဲ့ All-in-One Gel ဖြစ်ပါတယ်။",
+        trendEn: "6-in-1 all-in-one gel (toner, serum, milk, cream, pack, makeup base).",
+        skinMy: "အသားအရမ်းခြောက်သူ၊ ရေဓာတ်လိုအပ်သူ၊ ညဘက် Deep Moisture လိုသူများ။",
+        skinEn: "Very dry or dehydrated skin needing intensive moisture.",
+        ingMy: "Soy Milk Isoflavone ပါဝင်ပြီး Fragrance/Colorant/Mineral Oil ကင်းစင်ပါတယ်။",
+        ingEn: "Soy milk isoflavone formula; fragrance-free, colorant-free, mineral-oil-free.",
+        useMy: "မျက်နှာသစ်ပြီးနောက် သင့်တင့်သောပမာဏယူ၍ မျက်နှာတစ်ပြင်လုံး လိမ်းပေးပါ။",
+        useEn: "Apply an adequate amount across the face after cleansing.",
+        targetMy: "အမျိုးသမီးရော အမျိုးသားပါ Step နည်းနည်းနဲ့ ထိန်းသိမ်းချင်ရင် သုံးနိုင်ပါတယ်။ ပဲဓာတ်မတည့်သူများ မသုံးသင့်ပါ။",
+        targetEn: "Unisex; avoid if soy-allergic."
+      },
+      {
+        id: 18, file: "item-18.jpg.jpg", qty: 1, category: "Skincare",
+        myName: "SANA ပဲနို့ အစိုဓာတ်ပိတ် ခရင်မ်",
+        enName: "SANA Nameraka Honpo Moisture Sealing Cream",
+        priceMMK: 33488,
+        trendMy: "စေးကပ်မှုမရှိဘဲ အစိုဓာတ်လုံအောင် ပိတ်သိမ်းပေးတဲ့ うるおい密閉クリーム ဖြစ်ပါတယ်။",
+        trendEn: "Non-sticky moisture-sealing soy milk cream for lasting hydration.",
+        skinMy: "အသားခြောက်သူ၊ အသားအရမ်းခြောက်သူ။",
+        skinEn: "Dry to very dry skin.",
+        ingMy: "Soy Milk Isoflavone ပါဝင်ပြီး Fragrance/Colorant/Mineral Oil ကင်းစင်ပါတယ်။",
+        ingEn: "Soy milk isoflavone; fragrance-free, colorant-free, mineral-oil-free.",
+        useMy: "Skincare နောက်ဆုံးအဆင့်အနေဖြင့် မျက်နှာနှင့် လည်ပင်းကို ညင်သာစွာ လိမ်းပါ။",
+        useEn: "Use as the final skincare step over face and neck.",
+        targetMy: "အမျိုးသမီး၊ အမျိုးသား သုံးနိုင်ပါတယ်။ ပဲဓာတ်မတည့်သူများ မသုံးသင့်ပါ။",
+        targetEn: "Unisex; avoid if soy-allergic."
+      },
+      {
+        id: 19, file: "item-19.jpg.jpg", qty: 1, category: "Skincare",
+        myName: "pdc အသားဖြူ 美容液+クリーム (အပြာရောင်ဘူး)",
+        enName: "pdc Pure Natural Premium Serum + Cream (Blue Box)",
+        priceMMK: 47728,
+        trendMy: "Niacinamide ပါဝင်ပြီး 薬用美白 シミ対策 အတွက် သုံးကြတဲ့ 美容液+クリーム ဖြစ်ပါတယ်။",
+        trendEn: "Niacinamide medicated serum + cream targeting dark spots and dullness.",
+        skinMy: "အမည်းစက်/တင်းတိပ် ကာကွယ်လိုသူ၊ အသားအရေ ညစ်နွမ်းသူ။",
         skinEn: "Skin prone to dark spots/freckles or dullness.",
-        ingMy: "Niacinamide (Whitening active)၊ Dipotassium Glycyrrhizate နဲ့ Ceramide ပါဝင်ပါတယ်။",
-        ingEn: "Niacinamide, dipotassium glycyrrhizate, and ceramide.",
-        useMy: "မျက်နှာသစ်ပြီးနောက် မျက်နှာတစ်ပြင်လုံး ညင်သာစွာ ပုတ်လိမ်းပါ။",
-        useEn: "Pat gently over face after cleansing.",
+        ingMy: "Niacinamide၊ Dipotassium Glycyrrhizate နဲ့ Multi-ceramide ပါဝင်ပါတယ်။",
+        ingEn: "Niacinamide, dipotassium glycyrrhizate, and multi-ceramide.",
+        useMy: "မျက်နှာသစ်ပြီးနောက် မျက်နှာတစ်ပြင်လုံး ညင်သာစွာ လိမ်းပေးပါ။",
+        useEn: "Apply gently over face after cleansing.",
         targetMy: "အမျိုးသမီး၊ အမျိုးသား သုံးနိုင်ပါတယ်။ Niacinamide ဓာတ်မတည့်သူများ မသုံးသင့်ပါ။",
         targetEn: "Unisex; avoid if allergic to niacinamide or any ingredients."
       },
       {
-        id: 19, file: "item-19.jpg.jpg", qty: 1, category: "Sun Care",
-        myName: "Suncut အသားရောင်တင် နေရောင်ကာ",
-        enName: "Suncut Tone Up UV Essence",
-        priceMMK: 48048,
-        trendMy: "KOSÉ Suncut Tone Up UV သည် ဂျပန်မှာ အလွန်ရောင်းကောင်းပြီး Lavender အရောင်က အသားအရေ ဝါ/ညစ်တာကို ညှိပေးလို့ ခေတ်စားပါတယ်။",
-        trendEn: "Best-selling tone-up UV in Japan; lavender helps balance dull/yellowish undertones.",
-        skinMy: "ပုံမှန်၊ ပေါင်းစပ်၊ ညစ်နွမ်း/ဝါသော အသားအရည် (မျက်နှာနှင့် ခန္ဓာကိုယ်)။",
-        skinEn: "Normal, combination, or dull/yellowish skin (face and body).",
-        ingMy: "SPF50+ PA++++ (Waterproof) ဖြစ်ပြီး Lavender color နဲ့ Pink pearl ပါဝင်ကာ Makeup Base အဖြစ်လည်း သုံးနိုင်ပါတယ်။",
-        ingEn: "SPF50+ PA++++ waterproof lavender essence with pink pearl; doubles as makeup base.",
-        useMy: "Skincare ပြီးနောက် (Makeup မလိမ်းမီ) မျက်နှာနှင့် ခန္ဓာကိုယ်ပေါ် ညီညာစွာ လိမ်းပေးပါ။",
-        useEn: "Apply evenly to face and body as the final morning step or before makeup.",
-        targetMy: "အမျိုးသမီးများ / Tone-up လိုချင်သူများအတွက် သင့်တော်ပါတယ်။ Waterproof ဖြစ်လို့ သေချာပြန်ဆေးကြောပါ။",
-        targetEn: "Ideal for women/tone-up seekers; cleanse thoroughly as it is waterproof."
+        id: 20, file: "item-20.jpg.jpg", qty: 1, category: "Skincare",
+        myName: "anciente ဗီတာမင် မျက်လုံးခရင်မ် (30g)",
+        enName: "anciente Vitamin Eye Cream (30g)",
+        priceMMK: 40208,
+        trendMy: "မျက်လုံးတစ်ဝိုက်နဲ့ နှုတ်ခမ်းတစ်ဝိုက် ခြောက်သွေ့မှုအတွက် レチノール နဲ့ 3種のビタミンC ပါတဲ့ 30g Eye Cream ဖြစ်ပါတယ်။",
+        trendEn: "30g eye cream with retinol and 3 types of vitamin C for dry eye/mouth contours.",
+        skinMy: "မျက်လုံးတစ်ဝိုက် ခြောက်သွေ့သူ၊ ကြည်လင်စိုပြေမှု လိုအပ်သူများ။",
+        skinEn: "Dry skin around the eyes needing moisture and care.",
+        ingMy: "Retinol နဲ့ Vitamin C အမျိုးအစား ၃ မျိုး ပါဝင်ပြီး 30g ဖြစ်ပါတယ်။",
+        ingEn: "Retinol and 3 types of vitamin C in a 30g tube.",
+        useMy: "Skincare ပြီးခါနီး အနည်းငယ် ယူ၍ မျက်လုံးတစ်ဝိုက် ညင်သာစွာ ပုတ်လိမ်းပါ။",
+        useEn: "Tap a small amount gently around the eye area without rubbing.",
+        targetMy: "အမျိုးသမီး၊ အမျိုးသား သုံးနိုင်ပါတယ်။ ကိုယ်ဝန်ဆောင်/နို့တိုက်မိခင်များနှင့် Retinol ဓာတ်မတည့်သူများ မသုံးသင့်ပါ။",
+        targetEn: "Unisex; avoid during pregnancy/breastfeeding or if sensitive to retinol."
       },
       {
-        id: 20, file: "item-20.jpg.jpg", qty: 2, category: "Makeup",
-        myName: "TOCOBO နှုတ်ခမ်းအဆီ (၂ ဘူး)",
-        enName: "TOCOBO JBP Lip Oil 05",
-        priceMMK: 26128,
-        trendMy: "နှုတ်ခမ်းသား စိုပြေတင်းရင်းပြီး Glossy ဖြစ်တဲ့ Lip Oil တွေ ဂျပန်နဲ့ ကိုရီးယား Trend မှာ အရမ်းခေတ်စားပါတယ်။",
-        trendEn: "Juicy, glossy lip oils are a major beauty trend in Japan and Korea.",
-        skinMy: "ခြောက်သွေ့/ကြမ်းတမ်းသော နှုတ်ခမ်းသား၊ စိုပြေမှု လိုအပ်သူများ။",
-        skinEn: "Dry or chapped lips needing nourishment and shine.",
-        ingMy: "Berry / Fruit extract နဲ့ nourishing oils ပါဝင်ပြီး စေးကပ်မှုနည်းစွာ စိုပြေတောက်ပစေပါတယ်။",
-        ingEn: "Berry/fruit extracts and conditioning oils for a juicy, non-sticky sheen.",
-        useMy: "နှုတ်ခမ်းသားပေါ် တိုက်ရိုက် (သို့မဟုတ် Lipstick အပေါ်မှ) လိမ်းပေးပါ။",
-        useEn: "Apply directly to bare lips or over lipstick.",
-        targetMy: "အမျိုးသမီးများ / Lip care ကြိုက်သူများအတွက် သင့်တော်ပါတယ်။ နှုတ်ခမ်းအနာ/ဓာတ်မတည့်ရင် မသုံးပါနဲ့။",
-        targetEn: "Great for women/lip care fans; avoid if lips are inflamed or allergic."
+        id: 21, file: "item-21.jpg.jpg", qty: 1, category: "Skincare",
+        myName: "SANA ပဲနို့ နို့ရည် အစားထိုးထုပ် (၁ ထုပ်)",
+        enName: "SANA Nameraka Honpo Soy Milk Lotion Refill (1 Pouch)",
+        priceMMK: 41168,
+        trendMy: "SANA ပဲနို့နို့ရည်ပုလင်းထဲ ပြန်ထည့်သုံးလို့ရတဲ့ Eco Refill အိတ် (၁ ထုပ်) ဖြစ်ပါတယ်။",
+        trendEn: "Single eco refill pouch for SANA Nameraka Honpo moisture lotion.",
+        skinMy: "အသားခြောက်/ရေဓာတ်ခန်းသူ၊ ပုံမှန်အသားအရည်။",
+        skinEn: "Dry to normal skin needing soft hydration.",
+        ingMy: "Soy Milk Isoflavone ပါဝင်ပြီး Fragrance/Colorant/Mineral Oil ကင်းစင်ပါတယ်။",
+        ingEn: "Soy milk isoflavone; fragrance-free, colorant-free, mineral-oil-free.",
+        useMy: "အိတ်ကို ဖွင့်၍ သန့်ရှင်းပြီးသား ပုလင်းထဲ ပြန်ထည့်ပြီး လိမ်းပါ။",
+        useEn: "Pour into a clean bottle and apply gently after lotion/cleansing.",
+        targetMy: "အမျိုးသမီး၊ အမျိုးသား သုံးနိုင်ပါတယ်။ ပဲဓာတ်မတည့်သူများ မသုံးသင့်ပါ။",
+        targetEn: "Unisex; avoid if allergic to soy."
       },
       {
-        id: 21, file: "item-21.jpg.jpg", qty: 2, category: "Sun Care",
-        myName: "Ohana Mahaalo နေရောင်ကာ နို့ရည် (၂ ဘူး)",
-        enName: "Ohana Mahaalo Tone Up UV Milk",
-        priceMMK: 29488,
-        trendMy: "Ohana Mahaalo က ရနံ့ချိုချိုမွှေးမွှေးနဲ့ ချစ်စရာဒီဇိုင်းကြောင့် အလွန်ရေပန်းစားတဲ့ Brand ဖြစ်ပါတယ်။",
-        trendEn: "Popular for sweet scents and cute packaging.",
-        skinMy: "ပုံမှန်၊ ပေါင်းစပ်၊ အသားအရေ ကြည်လင်မှု လိုအပ်သူများ။",
-        skinEn: "Normal or combination skin seeking light tone-up and UV protection.",
-        ingMy: "SPF50+ PA++++ ပါဝင်ပြီး Tone-up နဲ့ Moisturizing essence ဓာတ်ပေါင်းစပ်ထားပါတယ်။",
-        ingEn: "SPF50+ PA++++ tone-up UV milk with hydrating feel and sweet scent.",
-        useMy: "အသုံးမပြုမီ ဘူးကို လှုပ်ပြီး အသားအရေပေါ် ညီညာစွာ လိမ်း/ဖြန်းပေးပါ။",
-        useEn: "Shake before use and apply evenly over skin before sun exposure.",
-        targetMy: "အမျိုးသမီးများအတွက် သင့်တော်ပါတယ်။ ရနံ့ (Fragrance) ဓာတ်မတည့်သူများ မသုံးသင့်ပါ။",
-        targetEn: "Popular with women; avoid if fragrance-sensitive."
+        id: 22, file: "item-22.jpg.jpg", qty: 2, category: "Skincare",
+        myName: "SANA ပဲနို့ နို့ရည် အစားထိုးထုပ် (၂ ထုပ်တွဲ)",
+        enName: "SANA Nameraka Honpo Soy Milk Lotion Refill (2 Pouches)",
+        priceMMK: 41168,
+        trendMy: "SANA ပဲနို့နို့ရည် Eco Refill အိတ် (၂ ထုပ်တွဲ) ဖြစ်ပြီး နေ့စဉ်သုံးအတွက် တွက်ခြေကိုက်ပါတယ်။",
+        trendEn: "2-pouch eco refill pack of SANA Nameraka Honpo moisture lotion.",
+        skinMy: "အသားခြောက်/ရေဓာတ်ခန်းသူ၊ ပုံမှန်အသားအရည်။",
+        skinEn: "Dry to normal skin needing soft hydration.",
+        ingMy: "Soy Milk Isoflavone ပါဝင်ပြီး Fragrance/Colorant/Mineral Oil ကင်းစင်ပါတယ်။",
+        ingEn: "Soy milk isoflavone; fragrance-free, colorant-free, mineral-oil-free.",
+        useMy: "အိတ်ကို ဖွင့်၍ ပုလင်းထဲ ပြန်ထည့်ပြီး လိမ်းပါ။",
+        useEn: "Refill into bottle and apply gently.",
+        targetMy: "အမျိုးသမီး၊ အမျိုးသား သုံးနိုင်ပါတယ်။ ပဲဓာတ်မတည့်သူများ မသုံးသင့်ပါ။",
+        targetEn: "Unisex; avoid if allergic to soy."
       },
       {
-        id: 22, file: "item-22.jpg.jpg", qty: 1, category: "Sun Care",
-        myName: "Savon နေရောင်ကာ စတစ် (Bath အနံ့)",
-        enName: "Savon UV Stick Bath",
-        priceMMK: 29648,
-        trendMy: "Savon (ဆပ်ပြာနံ့) က လူတိုင်းကြိုက်တဲ့ Clean Scent ဖြစ်ပြီး UV Stick ပုံစံနဲ့ လက်မပေဘဲ လိမ်းလို့ရလို့ လူကြိုက်များပါတယ်။",
-        trendEn: "Clean soap/bath scent in a convenient hands-free UV stick.",
-        skinMy: "ပုံမှန်၊ ပေါင်းစပ်၊ အဆီပြန် အသားအရည် (မျက်နှာနှင့် ခန္ဓာကိုယ်)။",
-        skinEn: "Normal, combination, or oily skin (face and body).",
-        ingMy: "SPF50+ PA++++ ပါဝင်ပြီး ပေါ့ပါးတဲ့ အသားအရေခံစားမှုနဲ့ Bath ရနံ့သင်းသင်းလေး ရရှိစေပါတယ်။",
-        ingEn: "SPF50+ PA++++ airy UV stick in refreshing bath scent.",
-        useMy: "Stick ကို အနည်းငယ် ထုတ်ပြီး မျက်နှာနှင့် ခန္ဓာကိုယ်ပေါ် ပွတ်လိမ်းပါ။",
-        useEn: "Twist up slightly and glide smoothly over face and body.",
-        targetMy: "အမျိုးသမီး၊ အမျိုးသား သုံးနိုင်ပါတယ်။ ရနံ့ (Fragrance) ဓာတ်မတည့်သူများ မသုံးသင့်ပါ။",
-        targetEn: "Unisex; avoid if sensitive to fragrance."
-      },
-      {
-        id: 23, file: "item-23.jpg.jpg", qty: 1, category: "Sun Care",
-        myName: "Savon နေရောင်ကာ စတစ် (Peach အနံ့)",
-        enName: "Savon UV Stick Peach",
-        priceMMK: 29648,
-        trendMy: "Peach Soap ရနံ့သင်းသင်းလေးနဲ့ လက်မပေဘဲ လွယ်လွယ်လိမ်းလို့ရတဲ့ UV Stick ဖြစ်ပါတယ်။",
-        trendEn: "Easy-to-apply UV stick with a soft peach soap fragrance.",
-        skinMy: "ပုံမှန်၊ ပေါင်းစပ်၊ အဆီပြန် အသားအရည် (မျက်နှာနှင့် ခန္ဓာကိုယ်)။",
-        skinEn: "Normal, combination, or oily skin (face and body).",
-        ingMy: "SPF50+ PA++++ ပါဝင်ပြီး လေထုလို ပေါ့ပါးစေပါတယ်။",
-        ingEn: "SPF50+ PA++++ airy UV stick in peach soap scent.",
-        useMy: "Stick ကို အနည်းငယ် ထုတ်ပြီး မျက်နှာနှင့် ခန္ဓာကိုယ်ပေါ် ပွတ်လိမ်းပါ။",
-        useEn: "Twist up slightly and glide smoothly over face and body.",
-        targetMy: "အမျိုးသမီး၊ အမျိုးသား သုံးနိုင်ပါတယ်။ ရနံ့ (Fragrance) ဓာတ်မတည့်သူများ မသုံးသင့်ပါ။",
-        targetEn: "Unisex; avoid if sensitive to fragrance."
+        id: 23, file: "item-23.jpg.jpg", qty: 2, category: "Sun Care",
+        myName: "WAKODO ကလေးသုံး နေရောင်ကာ နို့ရည် (၂ ဘူးတွဲ)",
+        enName: "Wakodo Mirufuwa Baby UV Care (2 pcs, SPF35 PA+++)",
+        priceMMK: 27248,
+        trendMy: "ရေကစားချိန်နဲ့ အပြင်ထွက်ချိန်များအတွက် UV Absorber မပါဘဲ ဆပ်ပြာနဲ့ ဆေးချလို့ရတဲ့ ၂ ဘူးတွဲ ဖြစ်ပါတယ်။",
+        trendEn: "2-pack of UV-absorber-free, soap-removable baby UV milk for water and outdoor play.",
+        skinMy: "ကလေးငယ်များ၏ နုနယ်သော အသားအရည်နှင့် အသားထိခိုက်လွယ်သူများ။",
+        skinEn: "Delicate baby skin and sensitive skin.",
+        ingMy: "SPF35 PA+++ ပါဝင်ပြီး UV Absorber ကင်းစင်ကာ ဆပ်ပြာဖြင့် ဆေးကြောရလွယ်ကူပါတယ်။",
+        ingEn: "SPF35 PA+++, UV-absorber-free, washes off easily with soap.",
+        useMy: "အပြင်မထွက်မီ ညီညာစွာ လိမ်းပေးပြီး ၂–၃ နာရီခြားတစ်ခါ ထပ်လိမ်းပါ။",
+        useEn: "Apply evenly before sun exposure and reapply every 2–3 hours.",
+        targetMy: "ကလေးငယ်များနှင့် Sensitive Skin ရှိသူများအတွက် သင့်တော်ပါတယ်။",
+        targetEn: "Ideal for babies and sensitive skin; stop if irritation occurs."
       }
     ];
 
@@ -1291,12 +1398,49 @@
     const productModal = document.getElementById("productModal");
     const productModalBody = document.getElementById("productModalBody");
     const cartModal = document.getElementById("cartModal");
+    const loginModal = document.getElementById("loginModal");
+    const loginStatusMsg = document.getElementById("loginStatusMsg");
     const payMethodEl = document.getElementById("payMethod");
     const payDetailsBox = document.getElementById("payDetailsBox");
     const screenshotInput = document.getElementById("paymentScreenshot");
     const screenshotDropBox = document.getElementById("screenshotDropBox");
     const screenshotFileName = document.getElementById("screenshotFileName");
     const statusMsgEl = document.getElementById("orderStatusMsg");
+
+    const navHomeBtn = document.getElementById("navHomeBtn");
+    const navCategoryBtn = document.getElementById("navCategoryBtn");
+    const navCartBtn = document.getElementById("navCartBtn");
+    const navLoginBtn = document.getElementById("navLoginBtn");
+    const navLoginLabel = document.getElementById("navLoginLabel");
+
+    function setActiveBottomNav(activeBtn) {
+      [navHomeBtn, navCategoryBtn, navCartBtn, navLoginBtn].forEach(btn => {
+        btn.classList.toggle("active", btn === activeBtn);
+      });
+    }
+
+    function getSavedUser() {
+      try {
+        return JSON.parse(localStorage.getItem(USER_STORAGE_KEY) || "null");
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function applySavedUserToUI() {
+      const user = getSavedUser();
+      if (user && user.name) {
+        navLoginLabel.textContent = user.name;
+        const cusNameEl = document.getElementById("cusName");
+        const cusPhoneEl = document.getElementById("cusPhone");
+        const cusAddressEl = document.getElementById("cusAddress");
+        if (cusNameEl && !cusNameEl.value) cusNameEl.value = user.name;
+        if (cusPhoneEl && !cusPhoneEl.value && user.phone) cusPhoneEl.value = user.phone;
+        if (cusAddressEl && !cusAddressEl.value && user.address) cusAddressEl.value = user.address;
+      } else {
+        navLoginLabel.textContent = "ဝင်ရောက်";
+      }
+    }
 
     function formatMMK(num) {
       return Number(num).toLocaleString("en-US") + " ကျပ်";
@@ -1352,6 +1496,7 @@
     function updateCartBadge() {
       const total = cart.reduce((s, x) => s + x.count, 0);
       document.getElementById("headerCartCount").textContent = total;
+      document.getElementById("bottomCartCount").textContent = total;
     }
 
     function renderDrawerCategories() {
@@ -1365,6 +1510,7 @@
           renderDrawerCategories();
           renderGrid();
           drawerBackdrop.classList.remove("open");
+          setActiveBottomNav(navHomeBtn);
         });
       });
     }
@@ -1500,6 +1646,61 @@
       );
     }
 
+    function openCartModal() {
+      applySavedUserToUI();
+      statusMsgEl.style.display = "none";
+      renderCartModal();
+      cartModal.classList.add("open");
+      setActiveBottomNav(navCartBtn);
+    }
+
+    function openLoginModal() {
+      const user = getSavedUser() || {};
+      document.getElementById("loginName").value = user.name || "";
+      document.getElementById("loginPhone").value = user.phone || "";
+      document.getElementById("loginAddress").value = user.address || "";
+      loginStatusMsg.style.display = "none";
+      loginModal.classList.add("open");
+      setActiveBottomNav(navLoginBtn);
+    }
+
+    document.getElementById("saveLoginBtn").addEventListener("click", () => {
+      const name = document.getElementById("loginName").value.trim();
+      const phone = document.getElementById("loginPhone").value.trim();
+      const address = document.getElementById("loginAddress").value.trim();
+      if (!name || !phone) {
+        loginStatusMsg.style.display = "block";
+        loginStatusMsg.style.background = "#fef2f2";
+        loginStatusMsg.style.color = "#991b1b";
+        loginStatusMsg.style.border = "1px solid #fecaca";
+        loginStatusMsg.textContent = "အမည်နှင့် ဖုန်းနံပါတ်ကို ထည့်ပေးပါ။";
+        return;
+      }
+      localStorage.setItem(USER_STORAGE_KEY, JSON.stringify({ name, phone, address }));
+      document.getElementById("cusName").value = name;
+      document.getElementById("cusPhone").value = phone;
+      if (address) document.getElementById("cusAddress").value = address;
+      applySavedUserToUI();
+      loginStatusMsg.style.display = "block";
+      loginStatusMsg.style.background = "#ecfdf5";
+      loginStatusMsg.style.color = "#065f46";
+      loginStatusMsg.style.border = "1px solid #a7f3d0";
+      loginStatusMsg.textContent = "အကောင့်အချက်အလက်များကို သိမ်းဆည်းပြီးပါပြီ။";
+    });
+
+    document.getElementById("clearLoginBtn").addEventListener("click", () => {
+      localStorage.removeItem(USER_STORAGE_KEY);
+      document.getElementById("loginName").value = "";
+      document.getElementById("loginPhone").value = "";
+      document.getElementById("loginAddress").value = "";
+      applySavedUserToUI();
+      loginStatusMsg.style.display = "block";
+      loginStatusMsg.style.background = "#fdf8fa";
+      loginStatusMsg.style.color = "#7a1c3b";
+      loginStatusMsg.style.border = "1px solid #ecd4dd";
+      loginStatusMsg.textContent = "သိမ်းထားသော အချက်အလက်များကို ရှင်းလင်းပြီးပါပြီ။";
+    });
+
     function showStatus(text, isError) {
       statusMsgEl.style.display = "block";
       statusMsgEl.style.background = isError ? "#fef2f2" : "#ecfdf5";
@@ -1577,12 +1778,43 @@
       }
     });
 
+    navHomeBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      setActiveBottomNav(navHomeBtn);
+    });
+    navCategoryBtn.addEventListener("click", () => {
+      renderDrawerCategories();
+      drawerBackdrop.classList.add("open");
+      setActiveBottomNav(navCategoryBtn);
+    });
+    navCartBtn.addEventListener("click", openCartModal);
+    navLoginBtn.addEventListener("click", openLoginModal);
+
     document.getElementById("openCatDrawerBtn").addEventListener("click", () => {
       renderDrawerCategories();
       drawerBackdrop.classList.add("open");
     });
-    document.getElementById("closeDrawerBtn").addEventListener("click", () => drawerBackdrop.classList.remove("open"));
-    drawerBackdrop.addEventListener("click", e => { if (e.target === drawerBackdrop) drawerBackdrop.classList.remove("open"); });
+    document.getElementById("closeDrawerBtn").addEventListener("click", () => {
+      drawerBackdrop.classList.remove("open");
+      setActiveBottomNav(navHomeBtn);
+    });
+    drawerBackdrop.addEventListener("click", e => {
+      if (e.target === drawerBackdrop) {
+        drawerBackdrop.classList.remove("open");
+        setActiveBottomNav(navHomeBtn);
+      }
+    });
+
+    document.getElementById("closeLoginModal").addEventListener("click", () => {
+      loginModal.classList.remove("open");
+      setActiveBottomNav(navHomeBtn);
+    });
+    loginModal.addEventListener("click", e => {
+      if (e.target === loginModal) {
+        loginModal.classList.remove("open");
+        setActiveBottomNav(navHomeBtn);
+      }
+    });
 
     document.getElementById("openAppGuideBtn").addEventListener("click", () => appGuideModal.classList.add("open"));
     document.getElementById("footerAppGuideBtn").addEventListener("click", () => appGuideModal.classList.add("open"));
@@ -1598,15 +1830,19 @@
       renderGrid();
     });
 
-    document.getElementById("headerCartBtn").addEventListener("click", () => {
-      statusMsgEl.style.display = "none";
-      renderCartModal();
-      cartModal.classList.add("open");
-    });
+    document.getElementById("headerCartBtn").addEventListener("click", openCartModal);
     document.getElementById("closeProductModal").addEventListener("click", () => productModal.classList.remove("open"));
-    document.getElementById("closeCartModal").addEventListener("click", () => cartModal.classList.remove("open"));
+    document.getElementById("closeCartModal").addEventListener("click", () => {
+      cartModal.classList.remove("open");
+      setActiveBottomNav(navHomeBtn);
+    });
     productModal.addEventListener("click", e => { if (e.target === productModal) productModal.classList.remove("open"); });
-    cartModal.addEventListener("click", e => { if (e.target === cartModal) cartModal.classList.remove("open"); });
+    cartModal.addEventListener("click", e => {
+      if (e.target === cartModal) {
+        cartModal.classList.remove("open");
+        setActiveBottomNav(navHomeBtn);
+      }
+    });
 
     document.getElementById("searchInput").addEventListener("input", e => {
       searchQuery = e.target.value;
@@ -1617,6 +1853,7 @@
     startAutoSlide();
     renderGrid();
     updateCartBadge();
+    applySavedUserToUI();
   </script>
 </body>
 </html>
