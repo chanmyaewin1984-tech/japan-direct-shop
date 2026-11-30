@@ -3,18 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#be185d" />
-  <title>Japan Direct — ဂျပန်တိုက်ရိုက် အလှကုန်နှင့် အသားအရေထိန်းပစ္စည်း</title>
+  <meta name="theme-color" content="#7a1c3b" />
+  <title>Japan direct Beauty &amp; food — ဂျပန်တိုက်ရိုက် အလှကုန်နှင့် စားသောက်ကုန်</title>
   <style>
     :root {
-      --bg: #fdf8fa;
+      --bg: #faf5f7;
       --surface: #ffffff;
       --text: #1f2937;
-      --muted: #6b7280;
-      --primary: #be185d;
-      --primary-light: #fce7f3;
-      --border: #f3d5e3;
-      --shadow: 0 4px 14px rgba(190, 24, 93, 0.07);
+      --muted: #555555;
+      --primary: #7a1c3b;
+      --primary-dark: #5c132b;
+      --primary-light: #fbeaf0;
+      --border: #ecd4dd;
+      --shadow: 0 2px 10px rgba(122, 28, 59, 0.08);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -22,114 +23,206 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.55;
-      padding-bottom: 48px;
+      padding-bottom: 56px;
+    }
+    .announcement-bar {
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      text-align: center;
     }
     header {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(8px);
+      z-index: 30;
+      background: #ffffff;
       border-bottom: 1px solid var(--border);
-      padding: 12px 14px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
     }
-    .header-inner {
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .menu-toggle-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: var(--primary-light);
+    }
+    .header-brand h2 {
+      font-size: 0.98rem;
+      color: var(--primary);
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .header-brand p {
+      font-size: 0.72rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .header-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .badge-pill {
+      background: #f3f4f6;
+      color: #374151;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 999px;
+    }
+    .cart-pill {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .container {
       max-width: 1120px;
       margin: 0 auto;
+      padding: 14px 12px 0;
+    }
+    .hero-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 820px) {
+      .hero-section {
+        grid-template-columns: 1.2fr 1fr;
+        align-items: center;
+        padding: 20px;
+      }
+    }
+    .hero-tag {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .hero-section h1 {
+      font-size: 1.15rem;
+      color: #111827;
+      margin-bottom: 6px;
+    }
+    .hero-section > div:first-child p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .hero-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .info-card {
+      background: #fdf8fa;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+    .info-card strong {
+      display: block;
+      color: var(--primary);
+      font-size: 0.86rem;
+    }
+    .info-card span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .category-bar {
+      margin-top: 14px;
+      margin-bottom: 10px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-    }
-    .brand h1 {
-      font-size: 1.15rem;
-      color: var(--primary);
-      font-weight: 800;
-    }
-    .brand p {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-    .header-actions {
-      display: flex;
       gap: 8px;
-      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
     }
-    .btn {
-      border: none;
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 0.8rem;
+    .active-cat-label {
+      font-size: 0.86rem;
       font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.15s ease;
+      color: var(--primary);
     }
-    .btn:active { transform: scale(0.97); }
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
-    .btn-outline {
+    .reset-cat-btn {
       background: var(--primary-light);
       color: var(--primary);
       border: 1px solid var(--border);
-    }
-
-    .toolbar {
-      max-width: 1120px;
-      margin: 12px auto 6px;
-      padding: 0 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
     }
     .search-input {
       width: 100%;
       padding: 10px 14px;
       border-radius: 12px;
       border: 1px solid var(--border);
-      background: var(--surface);
-      font-size: 0.9rem;
+      background: #ffffff;
+      font-size: 0.88rem;
+      margin-bottom: 10px;
       outline: none;
     }
     .search-input:focus { border-color: var(--primary); }
-    .cats {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-    }
-    .cat-pill {
-      white-space: nowrap;
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .cat-pill.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
 
-    /* 3-Column Grid on Mobile, Tablet, and Desktop */
+    /* 3-Column Product Grid */
     .grid {
-      max-width: 1120px;
-      margin: 8px auto 0;
-      padding: 0 10px;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
     }
     @media (min-width: 768px) {
-      .grid { padding: 0 14px; gap: 14px; }
+      .grid { gap: 14px; }
     }
-
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -146,7 +239,7 @@
       position: relative;
       width: 100%;
       aspect-ratio: 4 / 5;
-      background: #fff5f9;
+      background: #fdf2f6;
       overflow: hidden;
     }
     .thumb-wrap img {
@@ -159,9 +252,9 @@
       position: absolute;
       top: 6px;
       left: 6px;
-      background: rgba(31, 41, 55, 0.78);
+      background: rgba(31, 41, 55, 0.8);
       color: #fff;
-      font-size: 0.65rem;
+      font-size: 0.64rem;
       font-weight: 700;
       padding: 2px 6px;
       border-radius: 999px;
@@ -174,12 +267,12 @@
       flex: 1;
     }
     .item-code {
-      font-size: 0.65rem;
-      color: var(--muted);
+      font-size: 0.64rem;
+      color: #6b7280;
       font-weight: 700;
     }
     .title-my {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       color: var(--text);
       display: -webkit-box;
@@ -188,7 +281,7 @@
       overflow: hidden;
     }
     .title-en {
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       color: var(--muted);
       display: -webkit-box;
       -webkit-line-clamp: 1;
@@ -198,12 +291,67 @@
     .price {
       margin-top: auto;
       padding-top: 4px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 800;
       color: var(--primary);
     }
+    .add-btn {
+      margin-top: 5px;
+      width: 100%;
+      padding: 6px 4px;
+      border-radius: 8px;
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .add-btn:hover { background: var(--primary-dark); }
 
-    /* Quick View Modal */
+    /* Category Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: none;
+      z-index: 50;
+    }
+    .drawer-backdrop.open { display: block; }
+    .drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 260px;
+      max-width: 82vw;
+      background: #ffffff;
+      padding: 16px;
+      box-shadow: 6px 0 24px rgba(0, 0, 0, 0.18);
+      z-index: 51;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .drawer-cat-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fdf8fa;
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .drawer-cat-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -211,12 +359,12 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 14px;
-      z-index: 50;
+      padding: 12px;
+      z-index: 60;
     }
     .modal-backdrop.open { display: flex; }
     .modal {
-      background: var(--surface);
+      background: #ffffff;
       border-radius: 16px;
       max-width: 640px;
       width: 100%;
@@ -224,86 +372,234 @@
       overflow-y: auto;
       padding: 16px;
       position: relative;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
     }
     .modal-close {
       position: sticky;
       top: 0;
       float: right;
-      background: #f3f4f6;
-      border: none;
       width: 32px;
       height: 32px;
       border-radius: 999px;
+      border: none;
+      background: #f3f4f6;
       font-size: 1.1rem;
       font-weight: 700;
       cursor: pointer;
-      z-index: 5;
     }
     .modal-img {
       width: 100%;
-      max-height: 320px;
+      max-height: 300px;
       object-fit: contain;
-      background: #fdf2f8;
+      background: #fdf2f6;
       border-radius: 12px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .modal-price {
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       font-weight: 800;
       color: var(--primary);
-      margin: 6px 0 12px;
+      margin: 6px 0 10px;
     }
     .info-block {
       background: #fdf8fa;
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 10px 12px;
-      margin-bottom: 10px;
-      font-size: 0.85rem;
+      padding: 9px 11px;
+      margin-bottom: 8px;
+      font-size: 0.84rem;
     }
     .info-block strong {
       display: block;
       color: var(--primary);
-      margin-bottom: 3px;
-      font-size: 0.82rem;
+      margin-bottom: 2px;
+      font-size: 0.8rem;
     }
     .info-en {
       color: var(--muted);
-      font-size: 0.78rem;
-      margin-top: 3px;
+      font-size: 0.76rem;
+      margin-top: 2px;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px solid #f3f4f6;
+      font-size: 0.84rem;
+    }
+    .qty-ctrl { display: inline-flex; align-items: center; gap: 6px; }
+    .qty-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .form-group { margin-top: 10px; display: flex; flex-direction: column; gap: 4px; }
+    .form-group label { font-size: 0.78rem; font-weight: 700; }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      font-size: 0.86rem;
+      font-family: inherit;
+    }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .btn-primary { background: var(--primary); color: #ffffff; }
+    .btn-outline { background: var(--primary-light); color: var(--primary); border: 1px solid var(--border); }
+    .action-row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    .order-box {
+      margin-top: 10px;
+      background: #f9fafb;
+      border: 1px dashed #9ca3af;
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 0.8rem;
+      white-space: pre-line;
     }
   </style>
 </head>
-<body>
+<body id="topPage">
+  <div class="announcement-bar">
+    🇯🇵 • ဂျပန်တိုက်ရိုက် အလှကုန် နှင့် စားသောက်ကုန် • KBZPay / WavePay / AYA Pay / အိမ်အရောက်ငွေရှင်း (COD) ဖြင့် မှာယူနိုင်သည်
+  </div>
+
   <header>
-    <div class="header-inner">
-      <div class="brand">
-        <h1>🇯🇵 Japan Direct</h1>
-        <p>ဂျပန်တိုက်ရိုက် ဝယ်ယူရရှိနိုင်သော ပစ္စည်းများ (အမြတ် ၁၀,၀၀၀ ကျပ် တွက်ချက်မှု)</p>
+    <div class="header-brand">
+      <button type="button" class="menu-toggle-btn" id="openCatDrawerBtn" aria-label="အမျိုးအစားများ ဖွင့်ရန်">☰</button>
+      <img src="japan_direct_logo2_cutout.png" alt="Japan Direct Logo" class="brand-logo" />
+      <div>
+        <h2>Japan direct Beauty &amp; food</h2>
+        <p>ဂျပန်တိုက်ရိုက် အလှကုန်နှင့် စားသောက်ကုန်</p>
       </div>
-      <div class="header-actions">
-        <button class="btn btn-outline" id="installBtn" type="button">📲 Install App</button>
-      </div>
+    </div>
+    <div class="header-badges">
+      <span class="badge-pill">MMK</span>
+      <button type="button" class="cart-pill" id="headerCartBtn">
+        🛒 ဈေးဝယ်ခြင်း: <span id="headerCartCount">0</span>
+      </button>
     </div>
   </header>
 
-  <div class="toolbar">
+  <main class="container">
+    <section class="hero-section">
+      <div>
+        <span class="hero-tag">✨ Japan direct Beauty &amp; food • အလှကုန် ဦးစားပေး</span>
+        <h1>ဂျပန်တိုက်ရိုက် Skincare နှင့် စားသောက်ကုန်များကို လွယ်ကူစွာ မှာယူနိုင်သော အွန်လိုင်းစတိုး</h1>
+        <p>အသားအရည်ထိန်းသိမ်းမှု၊ ဆံသားစောင့်ရှောက်မှု နှင့် နေ့စဉ်သုံး ပစ္စည်းများကို Cart ထဲ ထည့်သွင်းပြီး လွယ်ကူစွာ မှာယူနိုင်ပါသည်။</p>
+      </div>
+
+      <div class="hero-cards">
+        <div class="info-card">
+          <strong>Skincare Primary</strong>
+          <span>ဂျပန်အလှကုန် ဦးစားပေး ရွေးချယ်မှုများ</span>
+        </div>
+        <div class="info-card">
+          <strong>KBZPay / WavePay / AYA Pay / COD</strong>
+          <span>လွယ်ကူစွာ ငွေပေးချေ မှာယူနိုင်မှု</span>
+        </div>
+        <a href="https://www.facebook.com/japan.direct.beauty.food" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; margin-top: 4px; background: #ffffff; border: 1px solid #ecd4dd; border-radius: 12px; text-decoration: none; color: inherit; box-shadow: 0 1px 3px rgba(0,0,0,0.06);">
+          <img src="japan_direct_logo2_cutout.png" alt="Japan Direct Beauty & Food Logo" style="width: 46px; height: 46px; border-radius: 50%; object-fit: cover; flex-shrink: 0;">
+          <div>
+            <strong style="display: block; color: #7a1c3b; font-size: 15px;">Japan Direct Beauty &amp; Food Page</strong>
+            <span style="font-size: 13px; color: #555;">ဒီ Page မှာလည်း ဝယ်ယူအားပေးနိုင်ပါတယ် — နှိပ်ပြီး ကြည့်ရှုပါ</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <div class="category-bar">
+      <div class="active-cat-label" id="activeCategoryLabel">အမျိုးအစား: အားလုံး</div>
+      <button type="button" class="reset-cat-btn" id="resetCategoryBtn">အားလုံး ပြန်ကြည့်မည်</button>
+    </div>
+
     <input class="search-input" id="searchInput" type="search" placeholder="ပစ္စည်းအမည် (မြန်မာ / English) ရှာရန်..." />
-    <div class="cats" id="catBar"></div>
+
+    <section class="grid" id="productGrid"></section>
+  </main>
+
+  <!-- Category Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop">
+    <aside class="drawer" id="catDrawer">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <strong style="color:var(--primary);font-size:0.95rem;">အမျိုးအစားများ</strong>
+        <button type="button" id="closeDrawerBtn" style="border:none;background:#f3f4f6;width:28px;height:28px;border-radius:8px;font-weight:700;cursor:pointer;">×</button>
+      </div>
+      <div id="drawerCatList" style="display:flex;flex-direction:column;gap:6px;"></div>
+    </aside>
   </div>
 
-  <main class="grid" id="productGrid"></main>
+  <!-- Quick View Modal -->
+  <div class="modal-backdrop" id="productModal" aria-hidden="true">
+    <div class="modal">
+      <button type="button" class="modal-close" id="closeProductModal" aria-label="Close">×</button>
+      <div id="productModalBody"></div>
+    </div>
+  </div>
 
-  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
-    <div class="modal" id="modalBox">
-      <button class="modal-close" id="modalClose" type="button" aria-label="Close">×</button>
-      <div id="modalContent"></div>
+  <!-- Cart & Checkout Modal -->
+  <div class="modal-backdrop" id="cartModal" aria-hidden="true">
+    <div class="modal">
+      <button type="button" class="modal-close" id="closeCartModal" aria-label="Close">×</button>
+      <h2 style="font-size:1.05rem;color:var(--primary);margin-bottom:8px;">🛒 ဈေးဝယ်ခြင်းနှင့် မှာယူမှုပုံစံ</h2>
+      <div id="cartItemsList"></div>
+      <div style="display:flex;justify-content:space-between;font-weight:800;font-size:0.98rem;color:var(--primary);padding:10px 0;">
+        <span>စုစုပေါင်း ကျသင့်ငွေ</span>
+        <span id="cartTotalAmount">0 ကျပ်</span>
+      </div>
+
+      <div class="form-group">
+        <label for="cusName">ဝယ်သူအမည် / Name *</label>
+        <input id="cusName" type="text" placeholder="ဥပမာ - မသီတာ" />
+      </div>
+      <div class="form-group">
+        <label for="cusPhone">ဖုန်းနံပါတ် / Phone *</label>
+        <input id="cusPhone" type="tel" placeholder="ဥပမာ - 09xxxxxxxxx" />
+      </div>
+      <div class="form-group">
+        <label for="payMethod">ငွေပေးချေမှုနည်းလမ်း / Payment Method</label>
+        <select id="payMethod">
+          <option value="KBZPay">KBZPay</option>
+          <option value="WavePay">WavePay</option>
+          <option value="AYA Pay">AYA Pay</option>
+          <option value="အိမ်အရောက်ငွေရှင်း (COD)">အိမ်အရောက်ငွေရှင်း (COD)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="cusAddress">ပို့ဆောင်ရမည့် လိပ်စာ / Delivery Address *</label>
+        <textarea id="cusAddress" rows="2" placeholder="မြို့နယ်၊ ရပ်ကွက်၊ လမ်း၊ အိမ်အမှတ်..."></textarea>
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="btn btn-primary" style="flex:1;" id="generateOrderBtn">📝 မှာယူစာ ထုတ်မယ်</button>
+        <button type="button" class="btn btn-outline" id="copyOrderBtn">📋 Copy</button>
+        <a class="btn btn-primary" href="https://www.facebook.com/japan.direct.beauty.food" target="_blank" rel="noopener noreferrer">📘 Page သွားမယ်</a>
+      </div>
+      <div class="order-box" id="orderPreview" style="display:none;"></div>
     </div>
   </div>
 
   <script>
-    // 1 JPY = 32 MMK, Shipping = 3,500 JPY/kg, Profit = +10,000 MMK
     const PRODUCTS = [
       {
         id: 1, file: "images/item-01.jpg", qty: 2, category: "Skincare",
@@ -691,30 +987,55 @@
       }
     ];
 
-    const CATEGORIES = ["All", "Skincare", "Sun Care", "Makeup"];
-    let activeCategory = "All";
+    const CATEGORIES = ["အားလုံး", "Skincare", "Sun Care", "Makeup"];
+    let activeCategory = "အားလုံး";
     let searchQuery = "";
+    let cart = [];
 
     const gridEl = document.getElementById("productGrid");
-    const catBarEl = document.getElementById("catBar");
-    const searchEl = document.getElementById("searchInput");
-    const modalBackdrop = document.getElementById("modalBackdrop");
-    const modalContent = document.getElementById("modalContent");
-    const modalClose = document.getElementById("modalClose");
+    const drawerBackdrop = document.getElementById("drawerBackdrop");
+    const drawerCatList = document.getElementById("drawerCatList");
+    const activeCatLabel = document.getElementById("activeCategoryLabel");
+    const productModal = document.getElementById("productModal");
+    const productModalBody = document.getElementById("productModalBody");
+    const cartModal = document.getElementById("cartModal");
 
     function formatMMK(num) {
       return Number(num).toLocaleString("en-US") + " ကျပ်";
     }
 
-    function renderCategories() {
-      catBarEl.innerHTML = CATEGORIES.map(cat =>
-        `<button class="cat-pill ${cat === activeCategory ? "active" : ""}" data-cat="${cat}" type="button">${cat}</button>`
+    function addToCart(id) {
+      const item = cart.find(x => x.id === id);
+      if (item) item.count += 1;
+      else cart.push({ id, count: 1 });
+      updateCartBadge();
+    }
+
+    function changeCartQty(id, delta) {
+      const idx = cart.findIndex(x => x.id === id);
+      if (idx === -1) return;
+      cart[idx].count += delta;
+      if (cart[idx].count <= 0) cart.splice(idx, 1);
+      updateCartBadge();
+      renderCartModal();
+    }
+
+    function updateCartBadge() {
+      const total = cart.reduce((s, x) => s + x.count, 0);
+      document.getElementById("headerCartCount").textContent = total;
+    }
+
+    function renderDrawerCategories() {
+      drawerCatList.innerHTML = CATEGORIES.map(cat =>
+        `<button type="button" class="drawer-cat-btn ${cat === activeCategory ? "active" : ""}" data-cat="${cat}">${cat}</button>`
       ).join("");
-      catBarEl.querySelectorAll(".cat-pill").forEach(btn => {
+      drawerCatList.querySelectorAll(".drawer-cat-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           activeCategory = btn.dataset.cat;
-          renderCategories();
+          activeCatLabel.textContent = "အမျိုးအစား: " + activeCategory;
+          renderDrawerCategories();
           renderGrid();
+          drawerBackdrop.classList.remove("open");
         });
       });
     }
@@ -722,7 +1043,7 @@
     function renderGrid() {
       const q = searchQuery.trim().toLowerCase();
       const filtered = PRODUCTS.filter(p => {
-        const matchCat = activeCategory === "All" || p.category === activeCategory;
+        const matchCat = activeCategory === "အားလုံး" || p.category === activeCategory;
         const matchText = !q ||
           p.myName.toLowerCase().includes(q) ||
           p.enName.toLowerCase().includes(q) ||
@@ -731,7 +1052,7 @@
       });
 
       if (!filtered.length) {
-        gridEl.innerHTML = `<p style="grid-column:1/-1;text-align:center;padding:32px;color:#6b7280;">ရှာဖွေမှုနှင့် ကိုက်ညီသော ပစ္စည်း မတွေ့ပါ။</p>`;
+        gridEl.innerHTML = `<p style="grid-column:1/-1;text-align:center;padding:28px;color:#6b7280;">ရှာဖွေမှုနှင့် ကိုက်ညီသော ပစ္စည်း မတွေ့ပါ။</p>`;
         return;
       }
 
@@ -746,24 +1067,36 @@
             <div class="title-my">${p.myName}</div>
             <div class="title-en">${p.enName}</div>
             <div class="price">${formatMMK(p.priceMMK)}</div>
+            <button type="button" class="add-btn" data-add="${p.id}">+ ဈေးဝယ်ခြင်းထဲ ထည့်မယ်</button>
           </div>
         </article>
       `).join("");
 
       gridEl.querySelectorAll(".card").forEach(card => {
-        card.addEventListener("click", () => openModal(Number(card.dataset.id)));
+        card.addEventListener("click", e => {
+          if (e.target.closest(".add-btn")) return;
+          openProductModal(Number(card.dataset.id));
+        });
+      });
+
+      gridEl.querySelectorAll(".add-btn").forEach(btn => {
+        btn.addEventListener("click", e => {
+          e.stopPropagation();
+          addToCart(Number(btn.dataset.add));
+        });
       });
     }
 
-    function openModal(id) {
-      const p = PRODUCTS.find(item => item.id === id);
+    function openProductModal(id) {
+      const p = PRODUCTS.find(x => x.id === id);
       if (!p) return;
-      modalContent.innerHTML = `
+      productModalBody.innerHTML = `
         <img class="modal-img" src="${p.file}" alt="${p.enName}" />
         <div class="item-code">#${String(p.id).padStart(2, "0")} · ${p.category} · လက်ကျန် ${p.qty} ခု</div>
         <h2 style="font-size:1.05rem;margin-top:2px;">${p.myName}</h2>
         <div style="color:#6b7280;font-size:0.86rem;">${p.enName}</div>
         <div class="modal-price">${formatMMK(p.priceMMK)}</div>
+        <button type="button" class="btn btn-primary" style="width:100%;margin-bottom:12px;" id="modalAddBtn">🛒 ဈေးဝယ်ခြင်းထဲ ထည့်မယ်</button>
 
         <div class="info-block">
           <strong>ဂျပန်မှာ ခေတ်စားမှု / Market Trend</strong>
@@ -778,7 +1111,7 @@
         </div>
 
         <div class="info-block">
-          <strong>အဓိက ပါဝင်ပစ္စည်းနှင့် အရည်အသွေး / Key Ingredients & Quality</strong>
+          <strong>အဓိက ပါဝင်ပစ္စည်းနှင့် အရည်အသွေး / Key Ingredients &amp; Quality</strong>
           <div>${p.ingMy}</div>
           <div class="info-en">${p.ingEn}</div>
         </div>
@@ -790,48 +1123,135 @@
         </div>
 
         <div class="info-block">
-          <strong>Target ဝယ်သူနှင့် မသင့်တော်သူ / Target Audience & Caution</strong>
+          <strong>Target ဝယ်သူနှင့် မသင့်တော်သူ / Target Audience &amp; Caution</strong>
           <div>${p.targetMy}</div>
           <div class="info-en">${p.targetEn}</div>
         </div>
       `;
-      modalBackdrop.classList.add("open");
-      modalBackdrop.setAttribute("aria-hidden", "false");
+      document.getElementById("modalAddBtn").addEventListener("click", () => {
+        addToCart(p.id);
+        productModal.classList.remove("open");
+      });
+      productModal.classList.add("open");
     }
 
-    function closeModal() {
-      modalBackdrop.classList.remove("open");
-      modalBackdrop.setAttribute("aria-hidden", "true");
+    function renderCartModal() {
+      const listEl = document.getElementById("cartItemsList");
+      if (!cart.length) {
+        listEl.innerHTML = `<p style="color:#6b7280;padding:12px 0;">ဈေးဝယ်ခြင်းထဲ ပစ္စည်းမရှိသေးပါ။</p>`;
+        document.getElementById("cartTotalAmount").textContent = "0 ကျပ်";
+        return;
+      }
+      let total = 0;
+      listEl.innerHTML = cart.map(item => {
+        const p = PRODUCTS.find(x => x.id === item.id);
+        const sub = p.priceMMK * item.count;
+        total += sub;
+        return `
+          <div class="cart-item">
+            <div style="flex:1;">
+              <div style="font-weight:700;">${p.myName}</div>
+              <div style="font-size:0.74rem;color:#6b7280;">${formatMMK(p.priceMMK)} × ${item.count} = ${formatMMK(sub)}</div>
+            </div>
+            <div class="qty-ctrl">
+              <button type="button" class="qty-btn" data-dec="${p.id}">−</button>
+              <span>${item.count}</span>
+              <button type="button" class="qty-btn" data-inc="${p.id}">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+      document.getElementById("cartTotalAmount").textContent = formatMMK(total);
+
+      listEl.querySelectorAll("[data-dec]").forEach(b =>
+        b.addEventListener("click", () => changeCartQty(Number(b.dataset.dec), -1))
+      );
+      listEl.querySelectorAll("[data-inc]").forEach(b =>
+        b.addEventListener("click", () => changeCartQty(Number(b.dataset.inc), 1))
+      );
     }
 
-    modalClose.addEventListener("click", closeModal);
-    modalBackdrop.addEventListener("click", e => {
-      if (e.target === modalBackdrop) closeModal();
+    function buildOrderText() {
+      const name = document.getElementById("cusName").value.trim() || "(မထည့်ရသေးပါ)";
+      const phone = document.getElementById("cusPhone").value.trim() || "(မထည့်ရသေးပါ)";
+      const pay = document.getElementById("payMethod").value;
+      const addr = document.getElementById("cusAddress").value.trim() || "(မထည့်ရသေးပါ)";
+      let total = 0;
+      const lines = cart.map(item => {
+        const p = PRODUCTS.find(x => x.id === item.id);
+        const sub = p.priceMMK * item.count;
+        total += sub;
+        return `• #${String(p.id).padStart(2, "0")} ${p.enName} (${p.myName}) x ${item.count} = ${formatMMK(sub)}`;
+      });
+      return [
+        "🇯🇵 Japan direct Beauty & food မှာယူမှုစာရင်း",
+        "--------------------------------------",
+        ...lines,
+        "--------------------------------------",
+        `စုစုပေါင်း: ${formatMMK(total)}`,
+        `ငွေပေးချေမှု: ${pay}`,
+        `အမည်: ${name}`,
+        `ဖုန်း: ${phone}`,
+        `လိပ်စာ: ${addr}`
+      ].join("\n");
+    }
+
+    document.getElementById("openCatDrawerBtn").addEventListener("click", () => {
+      renderDrawerCategories();
+      drawerBackdrop.classList.add("open");
     });
-    searchEl.addEventListener("input", e => {
+    document.getElementById("closeDrawerBtn").addEventListener("click", () => drawerBackdrop.classList.remove("open"));
+    drawerBackdrop.addEventListener("click", e => { if (e.target === drawerBackdrop) drawerBackdrop.classList.remove("open"); });
+
+    document.getElementById("resetCategoryBtn").addEventListener("click", () => {
+      activeCategory = "အားလုံး";
+      searchQuery = "";
+      document.getElementById("searchInput").value = "";
+      activeCatLabel.textContent = "အမျိုးအစား: အားလုံး";
+      renderDrawerCategories();
+      renderGrid();
+    });
+
+    document.getElementById("headerCartBtn").addEventListener("click", () => {
+      renderCartModal();
+      cartModal.classList.add("open");
+    });
+    document.getElementById("closeProductModal").addEventListener("click", () => productModal.classList.remove("open"));
+    document.getElementById("closeCartModal").addEventListener("click", () => cartModal.classList.remove("open"));
+    productModal.addEventListener("click", e => { if (e.target === productModal) productModal.classList.remove("open"); });
+    cartModal.addEventListener("click", e => { if (e.target === cartModal) cartModal.classList.remove("open"); });
+
+    document.getElementById("searchInput").addEventListener("input", e => {
       searchQuery = e.target.value;
       renderGrid();
     });
 
-    // PWA Install prompt handling
-    let deferredPrompt = null;
-    const installBtn = document.getElementById("installBtn");
-    window.addEventListener("beforeinstallprompt", e => {
-      e.preventDefault();
-      deferredPrompt = e;
+    document.getElementById("generateOrderBtn").addEventListener("click", () => {
+      if (!cart.length) {
+        alert("ပစ္စည်းကို ဈေးဝယ်ခြင်းထဲ အရင်ထည့်ပါဦး။");
+        return;
+      }
+      const box = document.getElementById("orderPreview");
+      box.textContent = buildOrderText();
+      box.style.display = "block";
     });
-    installBtn.addEventListener("click", async () => {
-      if (deferredPrompt) {
-        deferredPrompt.prompt();
-        await deferredPrompt.userChoice;
-        deferredPrompt = null;
-      } else {
-        alert("ဖုန်း Browser Menu (⋮ သို့မဟုတ် Share ခလုတ်) ထဲမှ 'Add to Home Screen' / 'Install App' ကို နှိပ်ပြီး ဖုန်းမျက်နှာပြင်ပေါ် ထည့်သွင်းနိုင်ပါတယ်။");
+
+    document.getElementById("copyOrderBtn").addEventListener("click", async () => {
+      if (!cart.length) return;
+      const text = buildOrderText();
+      const box = document.getElementById("orderPreview");
+      box.textContent = text;
+      box.style.display = "block";
+      try {
+        await navigator.clipboard.writeText(text);
+        alert("မှာယူစာကို Copy ကူးပြီးပါပြီ။ Page Chat ထဲ Paste ချပြီး ပို့နိုင်ပါတယ်။");
+      } catch {
+        alert("အောက်က စာကွက်ထဲက စာကို ဖိပြီး Copy ကူးပေးပါ။");
       }
     });
 
-    renderCategories();
     renderGrid();
+    updateCartBadge();
   </script>
 </body>
 </html>
