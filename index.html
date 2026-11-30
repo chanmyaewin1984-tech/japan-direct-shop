@@ -3,1276 +3,835 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Japan direct Beauty &amp; food</title>
-  <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#8b1e3f" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="Japan Direct" />
-  <link rel="apple-touch-icon" href="app-icon.png" />
+  <meta name="theme-color" content="#be185d" />
+  <title>Japan Direct — ဂျပန်တိုက်ရိုက် အလှကုန်နှင့် အသားအရေထိန်းပစ္စည်း</title>
   <style>
     :root {
-      --maroon: #8b1e3f;
-      --cream-bg: #fbf5f2;
-      --card-bg: #ffffff;
-      --text-dark: #221b1d;
-      --text-muted: #6b5c61;
-      --border-soft: #eadce0;
-      --accent-soft: #f7e6eb;
+      --bg: #fdf8fa;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #be185d;
+      --primary-light: #fce7f3;
+      --border: #f3d5e3;
+      --shadow: 0 4px 14px rgba(190, 24, 93, 0.07);
     }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      margin: 0;
-      font-family: sans-serif;
-      background-color: var(--cream-bg);
-      color: var(--text-dark);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Myanmar", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 48px;
     }
-
-    .announcement-bar {
-      background-color: var(--maroon);
-      color: #ffffff;
-      text-align: center;
-      padding: 10px 16px;
-      font-size: 14px;
-      font-weight: 500;
-    }
-
-    .confirm-btn {
-      background-color: var(--maroon);
-      color: #ffffff;
-      border: none;
-      padding: 12px 18px;
-      border-radius: 8px;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background-color 0.2s ease, transform 0.1s ease;
-    }
-
-    .confirm-btn:active,
-    .confirm-btn.clicked {
-      background-color: #198754;
-      transform: scale(0.98);
-    }
-
     header {
-      max-width: 960px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px;
+    }
+    .header-inner {
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 14px 16px 0;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 16px;
+      gap: 10px;
     }
-
-    .header-brand {
+    .brand h1 {
+      font-size: 1.15rem;
+      color: var(--primary);
+      font-weight: 800;
+    }
+    .brand p {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .header-actions {
       display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand-logo {
-      width: 52px;
-      height: 52px;
-      object-fit: cover;
-      border-radius: 50%;
-    }
-
-    .header-badges {
-      display: flex;
-      align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
+      align-items: center;
     }
-
-    .badge-pill {
-      background-color: var(--accent-soft);
-      color: var(--maroon);
-      border: 1px solid var(--border-soft);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    .cart-pill {
-      background-color: var(--maroon);
-      color: #ffffff;
+    .btn {
       border: none;
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .menu-toggle-btn {
-      background-color: #ffffff;
-      color: var(--maroon);
-      border: 1px solid var(--border-soft);
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 18px;
-      line-height: 1;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-outline {
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid var(--border);
     }
 
-    .container {
-      max-width: 960px;
-      margin: 20px auto;
-      padding: 0 16px;
+    .toolbar {
+      max-width: 1120px;
+      margin: 12px auto 6px;
+      padding: 0 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
-
-    .hero-section {
-      background: linear-gradient(135deg, #fff8f6 0%, #f8e8ed 100%);
-      border: 1px solid var(--border-soft);
-      border-radius: 16px;
-      padding: 24px;
-      display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 20px;
-      align-items: center;
-      margin-bottom: 24px;
-    }
-
-    .hero-tag {
-      display: inline-block;
-      background-color: #ffffff;
-      color: var(--maroon);
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      margin-bottom: 10px;
-    }
-
-    .hero-section h1,
-    .hero-section h2 {
-      margin: 0 0 10px;
-      font-size: 26px;
-      line-height: 1.35;
-    }
-
-    .hero-section p {
-      margin: 0;
-      color: var(--text-muted);
-      line-height: 1.6;
-      font-size: 14px;
-    }
-
-    .hero-slideshow {
-      position: relative;
+    .search-input {
       width: 100%;
-      height: 195px;
-      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--primary); }
+    .cats {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .cat-pill {
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .cat-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* 3-Column Grid on Mobile, Tablet, and Desktop */
+    .grid {
+      max-width: 1120px;
+      margin: 8px auto 0;
+      padding: 0 10px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    @media (min-width: 768px) {
+      .grid { padding: 0 14px; gap: 14px; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 12px;
       overflow: hidden;
-      border: 1px solid var(--border-soft);
-      background-color: #ffffff;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.14s ease;
     }
-
-    .hero-slide-img {
-      position: absolute;
-      inset: 0;
+    .card:hover { transform: translateY(-2px); }
+    .thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background: #fff5f9;
+      overflow: hidden;
+    }
+    .thumb-wrap img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 0;
-      transition: opacity 0.65s ease;
+      display: block;
     }
-
-    .hero-slide-img.active {
-      opacity: 1;
+    .qty-badge {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      background: rgba(31, 41, 55, 0.78);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 999px;
     }
-
-    .hero-cards {
+    .card-body {
+      padding: 8px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 3px;
+      flex: 1;
     }
-
-    .info-card {
-      background-color: var(--card-bg);
-      border: 1px solid var(--border-soft);
-      border-radius: 12px;
-      padding: 14px;
-    }
-
-    .info-card strong {
-      display: block;
-      margin-bottom: 4px;
-      color: var(--maroon);
-      font-size: 14px;
-    }
-
-    .info-card span {
-      display: block;
-      font-size: 13px;
-      color: var(--text-muted);
-      line-height: 1.45;
-    }
-
-    .guarantee-text {
-      margin-top: 6px;
-      font-size: 13px;
+    .item-code {
+      font-size: 0.65rem;
+      color: var(--muted);
       font-weight: 700;
-      color: var(--maroon);
     }
-
-    .category-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .active-cat-label {
-      font-size: 14px;
+    .title-my {
+      font-size: 0.78rem;
       font-weight: 700;
-      color: var(--maroon);
+      color: var(--text);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .title-en {
+      font-size: 0.68rem;
+      color: var(--muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .price {
+      margin-top: auto;
+      padding-top: 4px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--primary);
     }
 
-    .reset-cat-btn {
-      background-color: var(--accent-soft);
-      color: var(--maroon);
-      border: 1px solid var(--border-soft);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .product-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-
-    .product-card {
-      background-color: var(--card-bg);
-      border: 1px solid var(--border-soft);
-      border-radius: 14px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .product-card.hidden-category {
-      display: none;
-    }
-
-    .product-card img {
-      width: 100%;
-      height: 180px;
-      object-fit: cover;
-      border-radius: 10px;
-      display: block;
-      margin-bottom: 12px;
-    }
-
-    .product-card h3 {
-      margin: 0 0 6px;
-      font-size: 18px;
-    }
-
-    .price-box {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin: 0 0 8px;
-    }
-
-    .old-price {
-      color: var(--text-muted);
-      text-decoration: line-through;
-      font-size: 13px;
-    }
-
-    .new-price {
-      color: var(--maroon);
-      font-weight: bold;
-      font-size: 16px;
-    }
-
-    .product-card p {
-      margin: 0 0 8px;
-      font-size: 14px;
-      color: var(--text-muted);
-      line-height: 1.5;
-    }
-
-    .add-to-cart {
-      margin-top: 8px;
-      background-color: var(--maroon);
-      color: #ffffff;
-      border: none;
-      padding: 10px 14px;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .add-to-cart.added {
-      background-color: #2e7d32;
-      color: #ffffff;
-    }
-
-    .product-card.out-of-stock {
-      opacity: 0.55;
-      filter: grayscale(45%);
-      position: relative;
-    }
-
-    .sold-out-badge {
-      display: inline-block;
-      background-color: #333333;
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-
-    .product-card.out-of-stock .add-to-cart {
-      background-color: #777777;
-      cursor: not-allowed;
-    }
-
-    #orderForm {
-      background-color: var(--card-bg);
-      border: 1px solid var(--border-soft);
-      border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 20px;
-    }
-
-    #orderForm h3 {
-      margin-top: 0;
-    }
-
-    .cart-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 8px 0;
-      border-bottom: 1px solid var(--border-soft);
-      gap: 8px;
-      flex-wrap: wrap;
-      font-size: 13px;
-    }
-
-    .cart-controls button {
-      margin-left: 4px;
-      padding: 3px 8px;
-      border-radius: 6px;
-      border: 1px solid var(--border-soft);
-      background-color: var(--accent-soft);
-      color: var(--maroon);
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    .form-group {
-      margin-bottom: 14px;
-    }
-
-    .form-group label {
-      display: block;
-      margin-bottom: 6px;
-      font-size: 14px;
-      font-weight: 600;
-    }
-
-    .form-group input,
-    .form-group select {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #d5c5ca;
-      border-radius: 8px;
-      font-size: 14px;
-      background-color: #ffffff;
-    }
-
-    .submit-btn {
-      background-color: var(--maroon);
-      color: #ffffff;
-      border: none;
-      padding: 12px 18px;
-      border-radius: 8px;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    #statusMsg {
-      font-weight: 600;
-      color: var(--maroon);
-    }
-
-    .contact-section {
-      background-color: #24151a;
-      color: #ffffff;
-      border-radius: 16px;
-      padding: 20px 18px;
-      margin-top: 24px;
-      margin-bottom: 24px;
-      border: 1px solid #3c232b;
-    }
-
-    .contact-section h3 {
-      margin: 0 0 12px;
-      font-size: 18px;
-      color: #ffdbe4;
-    }
-
-    .contact-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      margin-bottom: 10px;
-      font-size: 14px;
-      line-height: 1.55;
-    }
-
-    .contact-phone-link {
-      color: #ffdbe4;
-      font-weight: 700;
-      text-decoration: underline;
-    }
-
-    .contact-messenger-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background-color: #0084ff;
-      color: #ffffff;
-      font-weight: 700;
-      text-decoration: none;
-      padding: 9px 14px;
-      border-radius: 10px;
-      font-size: 14px;
-    }
-
-    #cartToggleBtn {
-      position: fixed;
-      top: 52px;
-      right: 12px;
-      z-index: 9999;
-      background-color: #9e1b32;
-      color: #ffffff;
-      border: none;
-      border-radius: 999px;
-      padding: 8px 12px;
-      font-size: 14px;
-      font-weight: bold;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-      cursor: pointer;
-    }
-
-    #cartDrawerBox {
-      position: fixed;
-      top: 96px;
-      right: 14px;
-      width: 300px;
-      max-width: calc(100vw - 28px);
-      max-height: 70vh;
-      overflow-y: auto;
-      background-color: #fff8f6;
-      border: 1px solid #e5c9c4;
-      border-radius: 12px;
-      padding: 12px;
-      z-index: 9998;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
-    }
-
-    .cart-drawer-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-weight: bold;
-      margin-bottom: 8px;
-    }
-
-    #cartCloseBtn {
-      background: transparent;
-      border: none;
-      font-size: 22px;
-      line-height: 1;
-      cursor: pointer;
-      color: #333333;
-      padding: 0 4px;
-    }
-
-    .cat-drawer-backdrop {
+    /* Quick View Modal */
+    .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.45);
+      background: rgba(0, 0, 0, 0.55);
       display: none;
-      z-index: 10001;
-    }
-
-    .cat-drawer-backdrop.open {
-      display: block;
-    }
-
-    .cat-drawer {
-      position: fixed;
-      top: 0;
-      left: -290px;
-      width: 280px;
-      max-width: 82vw;
-      height: 100vh;
-      background-color: #ffffff;
-      box-shadow: 4px 0 20px rgba(0, 0, 0, 0.18);
-      padding: 18px 16px;
-      z-index: 10002;
-      transition: left 0.25s ease;
-      overflow-y: auto;
-    }
-
-    .cat-drawer.open {
-      left: 0;
-    }
-
-    .cat-drawer-header {
-      display: flex;
       align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border-soft);
-      font-weight: 700;
-      font-size: 16px;
-      color: var(--maroon);
+      justify-content: center;
+      padding: 14px;
+      z-index: 50;
     }
-
-    .cat-drawer-close {
-      background: transparent;
-      border: none;
-      font-size: 24px;
-      line-height: 1;
-      cursor: pointer;
-      color: var(--text-dark);
-    }
-
-    .cat-option-btn {
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border-radius: 16px;
+      max-width: 640px;
       width: 100%;
-      text-align: left;
-      background-color: var(--cream-bg);
-      color: var(--text-dark);
-      border: 1px solid var(--border-soft);
-      border-radius: 10px;
-      padding: 11px 14px;
-      margin-bottom: 8px;
-      font-size: 14px;
-      font-weight: 600;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 16px;
+      position: relative;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+    .modal-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      background: #f3f4f6;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      font-size: 1.1rem;
+      font-weight: 700;
       cursor: pointer;
+      z-index: 5;
     }
-
-    .cat-option-btn.active {
-      background-color: var(--maroon);
-      color: #ffffff;
-      border-color: var(--maroon);
+    .modal-img {
+      width: 100%;
+      max-height: 320px;
+      object-fit: contain;
+      background: #fdf2f8;
+      border-radius: 12px;
+      margin-bottom: 12px;
     }
-
-    .bottom-nav {
-      display: none;
+    .modal-price {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 6px 0 12px;
     }
-
-    @media (max-width: 720px) {
-      body {
-        padding-bottom: 76px;
-      }
-      .hero-section {
-        grid-template-columns: 1fr;
-        padding: 18px 14px;
-      }
-      .hero-section h1,
-      .hero-section h2 {
-        font-size: 21px;
-      }
-      .hero-slideshow {
-        height: 175px;
-      }
-      .product-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-      }
-      .product-card {
-        padding: 8px;
-      }
-      .product-card img {
-        height: 115px;
-        margin-bottom: 6px;
-      }
-      .product-card h3 {
-        font-size: 14px;
-        margin: 0 0 3px;
-        line-height: 1.2;
-      }
-      .price-box {
-        gap: 3px;
-        margin: 0 0 4px;
-      }
-      .old-price {
-        font-size: 10px;
-      }
-      .new-price {
-        font-size: 12px;
-        white-space: nowrap;
-      }
-      .desc-group {
-        display: -webkit-box;
-        -webkit-line-clamp: 2;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-      }
-      .desc-group.expanded {
-        -webkit-line-clamp: unset;
-        overflow: visible;
-      }
-      .desc-group p {
-        font-size: 11px;
-        line-height: 1.25;
-        margin: 0 0 2px 0;
-      }
-      .see-more-btn {
-        background: none;
-        border: none;
-        padding: 0;
-        color: #7a1c32;
-        font-size: 11px;
-        font-weight: 600;
-        cursor: pointer;
-        display: inline-block;
-        margin-bottom: 3px;
-      }
-      .add-to-cart {
-        margin-top: 4px;
-        padding: 6px 8px;
-        font-size: 12px;
-      }
-      .bottom-nav {
-        position: fixed;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        height: 58px;
-        background-color: #ffffff;
-        border-top: 1px solid var(--border-soft);
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        z-index: 9997;
-        box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.08);
-      }
-      .bottom-nav-btn {
-        background: transparent;
-        border: none;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 2px;
-        font-size: 11px;
-        font-weight: 600;
-        color: var(--text-dark);
-        cursor: pointer;
-        padding: 4px 2px;
-      }
-      .bottom-nav-btn span.nav-icon {
-        font-size: 16px;
-        line-height: 1;
-      }
-      #cartDrawerBox {
-        bottom: 66px;
-        top: auto;
-        max-height: 60vh;
-      }
+    .info-block {
+      background: #fdf8fa;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+    }
+    .info-block strong {
+      display: block;
+      color: var(--primary);
+      margin-bottom: 3px;
+      font-size: 0.82rem;
+    }
+    .info-en {
+      color: var(--muted);
+      font-size: 0.78rem;
+      margin-top: 3px;
     }
   </style>
-  </head>
-<body id="topPage">
-  <div class="announcement-bar">
-    🇯🇵 • ဂျပန်တိုက်ရိုက် အလှကုန် နှင့် စားသောက်ကုန် • KBZPay / WavePay / AYA Pay / အိမ်အရောက်ငွေရှင်း (COD) ဖြင့် မှာယူနိုင်သည်
-  </div>
-
+</head>
+<body>
   <header>
-    <div class="header-brand">
-      <button type="button" class="menu-toggle-btn" id="openCatDrawerBtn" aria-label="အမျိုးအစားများ ဖွင့်ရန်">☰</button>
-      <img src="japan_direct_logo2_cutout.png" alt="Japan Direct Logo" class="brand-logo" />
-      <div>
-        <h2>Japan direct Beauty &amp; food</h2>
-        <p>ဂျပန်တိုက်ရိုက် အလှကုန်နှင့် စားသောက်ကုန်</p>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>🇯🇵 Japan Direct</h1>
+        <p>ဂျပန်တိုက်ရိုက် ဝယ်ယူရရှိနိုင်သော ပစ္စည်းများ (အမြတ် ၁၀,၀၀၀ ကျပ် တွက်ချက်မှု)</p>
       </div>
-    </div>
-    <div class="header-badges">
-      <span class="badge-pill">MMK</span>
-      <button type="button" class="cart-pill" id="headerCartBtn">
-        🛒 ဈေးဝယ်ခြင်း: <span id="headerCartCount">0</span>
-      </button>
+      <div class="header-actions">
+        <button class="btn btn-outline" id="installBtn" type="button">📲 Install App</button>
+      </div>
     </div>
   </header>
 
-  <main class="container">
-    <section class="hero-section">
-      <div>
-        <span class="hero-tag">✨ Japan direct Beauty &amp; food • အလှကုန် ဦးစားပေး</span>
-        <h1>ဂျပန်တိုက်ရိုက် Skincare နှင့် စားသောက်ကုန်များကို လွယ်ကူစွာ မှာယူနိုင်သော အွန်လိုင်းစတိုး</h1>
-        <p>အသားအရည်ထိန်းသိမ်းမှု၊ ဆံသားစောင့်ရှောက်မှု နှင့် နေ့စဉ်သုံး ပစ္စည်းများကို Cart ထဲ ထည့်သွင်းပြီး လွယ်ကူစွာ မှာယူနိုင်ပါသည်။</p>
+  <div class="toolbar">
+    <input class="search-input" id="searchInput" type="search" placeholder="ပစ္စည်းအမည် (မြန်မာ / English) ရှာရန်..." />
+    <div class="cats" id="catBar"></div>
+  </div>
 
-        <div class="hero-slideshow" id="heroSlideshow">
-          <img src="slide1.jpg.jpg" alt="" class="hero-slide-img active" />
-          <img src="slide2.jpg" alt="" class="hero-slide-img" />
-          <img src="slide3.jpg" alt="" class="hero-slide-img" />
-          <img src="slide4.jpg" alt="" class="hero-slide-img" />
-          <img src="slide5.jpg" alt="" class="hero-slide-img" />
-          <img src="slide6.jpg" alt="" class="hero-slide-img" />
-        </div>
-      </div>
+  <main class="grid" id="productGrid"></main>
 
-      <div class="hero-cards">
-        <div class="info-card">
-          <strong>Skincare Primary</strong>
-          <span>ဂျပန်အလှကုန် ဦးစားပေး ရွေးချယ်မှုများ</span>
-          <div class="guarantee-text">ဂျပန်ပစ္စည်းမှန်ကန်ကြောင်း 100% အာမခံသည်။</div>
-        </div>
-        <div class="info-card">
-          <strong>KBZPay / WavePay / AYA Pay / COD</strong>
-          <span>လွယ်ကူစွာ ငွေပေးချေ မှာယူနိုင်မှု</span>
-        </div>
-        <a href="https://www.facebook.com/japan.direct.beauty.food" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; margin-top: 12px; background: #ffffff; border-radius: 12px; text-decoration: none; color: inherit; box-shadow: 0 1px 3px rgba(0,0,0,0.06);">
-          <img src="japan_direct_logo2_cutout.png" alt="Japan Direct Beauty & Food Logo" style="width: 46px; height: 46px; border-radius: 50%; object-fit: cover; flex-shrink: 0;">
-          <div>
-            <strong style="display: block; color: #7a1c3b; font-size: 15px;">Japan Direct Beauty &amp; Food Page</strong>
-            <span style="font-size: 13px; color: #555;">ဒီ Page မှာလည်း ဝယ်ယူအားပေးနိုင်ပါတယ် — နှိပ်ပြီး ကြည့်ရှုပါ</span>
-          </div>
-        </a>
-      </div>
-    </section>
-
-    <div class="category-bar">
-      <div class="active-cat-label" id="activeCategoryLabel">အမျိုးအစား: အားလုံး</div>
-      <button type="button" class="reset-cat-btn" id="resetCategoryBtn">အားလုံး ပြန်ကြည့်မည်</button>
-    </div>
-
-    <section class="product-grid" id="productGridSection">
-      <div class="product-card" data-category="skincare" data-name="မျက်နှာသစ်ဆေး" data-price="18000">
-        <div>
-          <img src="မျက်နှာသစ်ဆေး.jpg" alt="မျက်နှာသစ်ဆေး" />
-          <h3>မျက်နှာသစ်ဆေး</h3>
-          <div class="price-box">
-            <span class="old-price">ယခင်ဈေး 20,000 MMK</span>
-            <span class="new-price">ယခုဈေး 18,000 MMK</span>
-          </div>
-          <div class="desc-group">
-            <p>မျက်နှာအသားအရေကို ကြည်လင်စေတယ်၊ ချွေးပေါက်တွေကို သန့်စင်ပေးတယ်</p>
-          </div>
-          <button type="button" class="see-more-btn">See more…</button>
-        </div>
-        <button type="button" class="add-to-cart">Add to Cart</button>
-      </div>
-
-      <div class="product-card" data-category="skincare" data-name="နှုတ်ခမ်းနီ" data-price="15500">
-        <div>
-          <img src="နှုတ်ခမ်းနီ.jpg" alt="နှုတ်ခမ်းနီ" />
-          <h3>နှုတ်ခမ်းနီ</h3>
-          <div class="price-box">
-            <span class="old-price">ယခင်ဈေး 17,500 MMK</span>
-            <span class="new-price">ယခုဈေး 15,500 MMK</span>
-          </div>
-          <div class="desc-group">
-            <p>နှုတ်ခမ်းသားကို စိုပြည်လှပစေပြီး အရောင်စွဲမြဲစေပါတယ်</p>
-          </div>
-          <button type="button" class="see-more-btn">See more…</button>
-        </div>
-        <button type="button" class="add-to-cart">Add to Cart</button>
-      </div>
-
-      <div class="product-card" data-category="skincare" data-name="မိတ်ကပ်" data-price="25000">
-        <div>
-          <img src="မိတ်ကပ်.jpg" alt="မိတ်ကပ်" />
-          <h3>မိတ်ကပ်</h3>
-          <div class="price-box">
-            <span class="old-price">ယခင်ဈေး 28,000 MMK</span>
-            <span class="new-price">ယခုဈေး 25,000 MMK</span>
-          </div>
-          <div class="desc-group">
-            <p>အသားအရည်ကို ချောမွေ့ညီညာစေပြီး တစ်နေကုန် စွဲမြဲစေပါတယ်</p>
-            <p>Foundation နဲ့ Compact Powder တွဲဖက်ပါဝင်ပြီး အသုံးပြုရ လွယ်ကူပါတယ်</p>
-          </div>
-          <button type="button" class="see-more-btn">See more…</button>
-        </div>
-        <button type="button" class="add-to-cart">Add to Cart</button>
-      </div>
-
-      <div class="product-card" data-category="skincare" data-name="ခေါင်းလျှော်ရည်" data-price="25000">
-        <div>
-          <img src="ခေါင်းလျှော်ရည်.jpg" alt="ခေါင်းလျှော်ရည်" />
-          <h3>ခေါင်းလျှော်ရည်</h3>
-          <div class="price-box">
-            <span class="old-price">ယခင်ဈေး 28,000 MMK</span>
-            <span class="new-price">ယခုဈေး 25,000 MMK</span>
-          </div>
-          <div class="desc-group">
-            <p>ဆံသားကို အာဟာရဖြည့်ပေးပြီး နူးညံ့စိုပြည်စေပါတယ်</p>
-            <p>Argan Oil နဲ့ Rosemary ပါဝင်ပြီး ဆံပင်ကျွတ်သက်သာစေပါတယ်</p>
-          </div>
-          <button type="button" class="see-more-btn">See more…</button>
-        </div>
-        <button type="button" class="add-to-cart">Add to Cart</button>
-      </div>
-
-      <div class="product-card out-of-stock" data-category="food" data-name="သံပုရာရည်အချိုရည်" data-price="1500">
-        <div>
-          <img src="သံပုရာရည်အချိုရည်.png" alt="သံပုရာရည်အချိုရည်" />
-          <span class="sold-out-badge">ပစ္စည်းကုန်နေပါပြီ</span>
-          <h3>သံပုရာရည်အချိုရည်</h3>
-          <div class="price-box">
-            <span class="old-price">ယခင်ဈေး 1,800 MMK</span>
-            <span class="new-price">ယခုဈေး 1,500 MMK</span>
-          </div>
-          <div class="desc-group">
-            <p>အားကစားသမားများနှင့်အလုပ်ဖိစီးမှုများပင်ပန်းနွမ်းနယ်နေတဲ့သူများအတွက်</p>
-            <p>အအေးခံပြီး သောက်သုံးရင် ပိုပြီး လန်းဆန်းစေပါတယ်</p>
-          </div>
-          <button type="button" class="see-more-btn">See more…</button>
-        </div>
-        <button type="button" class="add-to-cart" disabled>ပစ္စည်းပြတ်လတ်နေပါသည်</button>
-      </div>
-
-      <div class="product-card" data-category="food" data-name="နာနတ်သီးအချိုရည်" data-price="2000">
-        <div>
-          <img src="နာနတ်သီးအချိုရည်.png" alt="နာနတ်သီးအချိုရည်" />
-          <h3>နာနတ်သီးအချိုရည်</h3>
-          <div class="price-box">
-            <span class="new-price"> 2,000 MMK</span>
-          </div>
-          <div class="desc-group">
-            <p>နာနတ်သီးအစစ်အရသာနဲ့ လန်းဆန်းစေတဲ့ အချိုရည်</p>
-            <p>အအေးခံပြီး သောက်သုံးရင် ပိုပြီး လန်းဆန်းစေပါတယ်</p>
-          </div>
-          <button type="button" class="see-more-btn">See more…</button>
-        </div>
-        <button type="button" class="add-to-cart">Add to Cart</button>
-      </div>
-    </section>
-
-    <form id="orderForm">
-      <h3>📋 မှာယူမှု အချက်အလက် ဖြည့်သွင်းရန်</h3>
-
-      <div class="form-group">
-        <label for="name">အမည် (Customer Name):</label>
-        <input type="text" id="name" name="name" required />
-      </div>
-
-      <div class="form-group">
-        <label for="phone">ဖုန်းနံပါတ် (Phone):</label>
-        <input type="tel" id="phone" name="phone" required />
-      </div>
-
-      <div class="form-group">
-        <label for="address">လိပ်စာ (Address):</label>
-        <input type="text" id="address" name="address" required />
-      </div>
-
-      <div class="form-group">
-        <label for="productSummary">မှာယူမည့် ပစ္စည်းစာရင်း (Selected Items):</label>
-        <input type="text" name="product" id="productSummary" readonly required placeholder="Add to Cart နှိပ်ပါ" />
-      </div>
-
-      <div class="form-group">
-        <label for="totalQuantity">စုစုပေါင်း အရေအတွက် (Total Quantity):</label>
-        <input type="number" name="quantity" id="totalQuantity" readonly value="0" required />
-      </div>
-
-      <div class="form-group">
-        <label for="paymentMethod">ငွေပေးချေမှုနည်းလမ်း (Payment Method):</label>
-        <select id="paymentMethod" name="paymentMethod">
-          <option value="KBZPay">KBZPay</option>
-          <option value="WavePay">WavePay</option>
-          <option value="AYA Pay">AYA Pay</option>
-          <option value="အိမ်အရောက်ငွေရှင်း (COD)">အိမ်အရောက်ငွေရှင်း (COD)</option>
-        </select>
-      </div>
-
-      <div id="payDetailsBox" style="display: none; border: 1px solid #ccc; padding: 12px; margin: 10px 0; border-radius: 6px;">
-        <p><strong>ငွေပေးချေရန် အကောင့်နံပါတ်:</strong> <a href="tel:09784965236">09784965236</a></p>
-        <p>KBZPay / WavePay / AYA Pay ဖြင့် လွှဲပြီးနောက် ငွေလွှဲ Screenshot ပုံကို ထည့်ပေးပါ။</p>
-        <p style="margin: 6px 0 10px; font-weight: 600;">* ကျသင့်မည့် Delivery ခကို ပစ္စည်းရောက်ရှိချိန်တွင် ရှင်းပေးပါရန်။</p>
-
-        <div class="form-group" style="margin-bottom: 0;">
-          <label for="paymentScreenshot">ငွေလွှဲ Screenshot ပုံ ထည့်ရန် *:</label>
-          <input type="file" id="paymentScreenshot" name="paymentScreenshot" accept="image/*" style="display: none;" />
-
-          <div id="screenshotDropBox" style="display: flex; align-items: center; gap: 12px; padding: 12px; border: 1.5px dashed #8b1e3f; border-radius: 10px; background-color: #fff8f6; cursor: pointer;">
-            <div style="width: 44px; height: 44px; border-radius: 10px; background-color: #f7e6eb; color: #8b1e3f; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0;">
-              🖼️
-            </div>
-            <div style="flex: 1; min-width: 0;">
-              <div style="font-size: 13px; font-weight: 700; color: #8b1e3f;">📷 Screenshot ပုံ ရွေးရန်</div>
-              <div id="screenshotFileName" style="font-size: 13px; color: #6b5c61; word-break: break-all; margin-top: 2px;">ပုံ မရွေးရသေးပါ</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label for="total">စုစုပေါင်းငွေ (Total MMK):</label>
-        <input type="number" name="total" id="total" value="0" readonly required />
-      </div>
-
-      <button type="submit" id="confirmBtn" class="submit-btn confirm-btn">မှာယူမှု အတည်ပြုမည်</button>
-    </form>
-    <p id="statusMsg"></p>
-
-    <footer class="contact-section" id="contactSection">
-      <h3>ဆက်သွယ်ရန်</h3>
-      <div class="contact-row">
-        <span>📍</span>
-        <span>တိုက်(၇)၊ အခန်း(၀၀၁)၊ ဒီဇင်ဘာအိမ်ယာ၊ ဒဂုံမြို့သစ်တောင်ပိုင်း၊ ရန်ကုန်မြို့။</span>
-      </div>
-      <div class="contact-row">
-        <span>📞</span>
-        <span>ဖုန်း — <a href="tel:09784965236" class="contact-phone-link">09784965236</a></span>
-      </div>
-      <div class="contact-row">
-        <span>💬</span>
-        <a href="https://www.facebook.com/668646349675110" class="contact-messenger-btn">
-          Facebook Page မှ Message ပို့ရန်
-        </a>
-      </div>
-    </footer>
-  </main>
-
-  <div class="cat-drawer-backdrop" id="catDrawerBackdrop"></div>
-  <aside class="cat-drawer" id="catDrawer" aria-label="အမျိုးအစားများ">
-    <div class="cat-drawer-header">
-      <span>အမျိုးအစားများ</span>
-      <button type="button" class="cat-drawer-close" id="closeCatDrawerBtn" aria-label="ပိတ်ရန်">×</button>
-    </div>
-    <button type="button" class="cat-option-btn active" data-cat="all">အားလုံး</button>
-    <button type="button" class="cat-option-btn" data-cat="skincare">အလှကုန် / Skincare</button>
-    <button type="button" class="cat-option-btn" data-cat="food">စားသောက်ကုန်</button>
-    <button type="button" class="cat-option-btn" data-cat="clothing">အဝတ်အထည်</button>
-    <button type="button" class="cat-option-btn" data-cat="perfume">ရေမွှေး</button>
-  </aside>
-
-  <button id="cartToggleBtn" type="button" aria-label="ဈေးခြင်းတောင်း ဖွင့်ရန်">
-    🛒 <span id="cartCount">0</span>
-  </button>
-
-  <div id="cartDrawerBox" style="display: none;">
-    <div class="cart-drawer-header">
-      <span>🛒 ရွေးချယ်ထားသော ပစ္စည်းများ</span>
-      <button id="cartCloseBtn" type="button" aria-label="ပိတ်ရန်">×</button>
-    </div>
-    <div id="cartDrawerItems">
-      <p>ပစ္စည်း မရွေးရသေးပါ။</p>
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal" id="modalBox">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Close">×</button>
+      <div id="modalContent"></div>
     </div>
   </div>
 
-  <nav class="bottom-nav" aria-label="အောက်ခြေ မီနူး">
-    <button type="button" class="bottom-nav-btn" id="navHomeBtn">
-      <span class="nav-icon">🏠</span>
-      <span>ပင်မ</span>
-    </button>
-    <button type="button" class="bottom-nav-btn" id="navCatBtn">
-      <span class="nav-icon">🗂️</span>
-      <span>အမျိုးအစား</span>
-    </button>
-    <button type="button" class="bottom-nav-btn" id="navCartBtn">
-      <span class="nav-icon">🛒</span>
-      <span>ဈေးဝယ်လှည်း (<span id="bottomCartCount">0</span>)</span>
-    </button>
-    <button type="button" class="bottom-nav-btn" id="navOrderBtn">
-      <span class="nav-icon">👤</span>
-      <span>ဝင်ရောက်</span>
-    </button>
-  </nav>
-
   <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxEL2iMmlMksnoYv6lbHPjJ6n7d06CDrcdtK00IMHnH_NVQvAmtsssDjA0V3vPWDhxR/exec";
-    const CART_STORAGE_KEY = "japan_direct_cart_v1";
-
-    const form = document.getElementById("orderForm");
-    const statusMsg = document.getElementById("statusMsg");
-    const productSummaryEl = document.getElementById("productSummary");
-    const totalQuantityEl = document.getElementById("totalQuantity");
-    const totalEl = document.getElementById("total");
-    const headerCartCountEl = document.getElementById("headerCartCount");
-    const drawerCountEl = document.getElementById("cartCount");
-    const bottomCartCountEl = document.getElementById("bottomCartCount");
-    const drawerItemsEl = document.getElementById("cartDrawerItems");
-    const cartDrawerBox = document.getElementById("cartDrawerBox");
-    const cartToggleBtn = document.getElementById("cartToggleBtn");
-    const cartCloseBtn = document.getElementById("cartCloseBtn");
-    const headerCartBtn = document.getElementById("headerCartBtn");
-    const navCartBtn = document.getElementById("navCartBtn");
-
-    const paymentSelect = document.getElementById("paymentMethod");
-    const payDetailsBox = document.getElementById("payDetailsBox");
-    const screenshotInput = document.getElementById("paymentScreenshot");
-    const screenshotDropBox = document.getElementById("screenshotDropBox");
-    const screenshotFileName = document.getElementById("screenshotFileName");
-
-    let cart = [];
-
-    function loadCartFromStorage() {
-      try {
-        const saved = localStorage.getItem(CART_STORAGE_KEY);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          if (Array.isArray(parsed)) {
-            cart = parsed;
-          }
-        }
-      } catch (err) {
-        cart = [];
+    // 1 JPY = 32 MMK, Shipping = 3,500 JPY/kg, Profit = +10,000 MMK
+    const PRODUCTS = [
+      {
+        id: 1, file: "images/item-01.jpg", qty: 2, category: "Skincare",
+        myName: "ရှားစောင်းလက်ပပ် ခရင်မ် (၂ ဘူး)",
+        enName: "CICA & Aloe Skin Cream (200g)",
+        priceMMK: 46288,
+        trendMy: "၂၀၀ ဂရမ် ဘူးကြီးဖြစ်ပြီး ဈေးသင့်တော်တဲ့အတွက် ဂျပန်မှာ နေ့စဉ် မျက်နှာရော ခန္ဓာကိုယ်ပါ များများလိမ်းလို့ရတဲ့ Everyday Staple ဖြစ်ပါတယ်။",
+        trendEn: "Popular 200g value tub in Japan for generous daily face and body hydration.",
+        skinMy: "အသားခြောက်သူ၊ ပုံမှန်အသားအရည်၊ နေလောင်/အပူဒဏ်ကြောင့် အသားအရေ ယားယံ/နီမြန်းလွယ်သူများ။",
+        skinEn: "Dry, normal, or sun-stressed skin needing soothing moisture.",
+        ingMy: "CICA (Centella Asiatica)၊ Aloe Vera၊ Collagen၊ Q10 နဲ့ Ceramide ပါဝင်ပြီး အသားအရေ အေးမြစေပါတယ်။",
+        ingEn: "Formulated with CICA, aloe, collagen, Q10, and ceramide to soothe and hydrate.",
+        useMy: "မျက်နှာသစ်ပြီး (သို့မဟုတ် ရေချိုးပြီး) လိုအပ်သလောက် ယူပြီး မျက်နှာနှင့် ခန္ဓာကိုယ်အနှံ့ ညင်သာစွာ လိမ်းပေးပါ။",
+        useEn: "Apply evenly to face and body after cleansing or bathing.",
+        targetMy: "အမျိုးသမီး၊ အမျိုးသား နှစ်မျိုးလုံး သုံးနိုင်ပါတယ်။ ရှားစောင်းလက်ပပ်/CICA ဓာတ်မတည့်သူများနှင့် အနာပေါက်/ပြည်တည်နေသော အသားအရည်ရှိသူများ မသုံးသင့်ပါ။",
+        targetEn: "Unisex; avoid if allergic to aloe/cica or on open/infected wounds."
+      },
+      {
+        id: 2, file: "images/item-02.jpg", qty: 2, category: "Skincare",
+        myName: "ပဲနို့ နို့ရည် အစားထိုးထုပ် (၂ ထုပ်)",
+        enName: "Nameraka Honpo Milky Lotion Refill",
+        priceMMK: 41168,
+        trendMy: "SANA Nameraka Honpo သည် ဂျပန် Drugstore များတွင် နာမည်ကြီး ပဲနို့အလှကုန်ဖြစ်ပြီး Eco Refill ထုပ်များကို အမြဲပြန်ဝယ်ကြပါတယ်။",
+        trendEn: "Long-selling Japanese soy milk skincare line; eco refills are a staple repeat purchase.",
+        skinMy: "အသားခြောက်/ရေဓာတ်ခန်းသူ၊ ပုံမှန်အသားအရည်။",
+        skinEn: "Dry to normal skin needing soft hydration.",
+        ingMy: "ဂျပန်ပြည်တွင်းထွက် ပဲနို့ (Soy Milk Isoflavone) ပါဝင်ပြီး အနံ့ကင်း၊ အရောင်ကင်း၊ Mineral Oil ကင်းစင်ကာ စေးကပ်မှုမရှိပါ။",
+        ingEn: "Fermented soy milk isoflavone; fragrance-free, colorant-free, mineral-oil-free, non-sticky.",
+        useMy: "Lotion လိမ်းပြီးနောက် ပုလင်းထဲ ပြန်ထည့်၍ (သို့မဟုတ် လက်ထဲထည့်၍) မျက်နှာပေါ် ညင်သာစွာ လိမ်းပါ။",
+        useEn: "Refill into bottle or apply gently after lotion.",
+        targetMy: "အမျိုးသမီး၊ အမျိုးသား သုံးနိုင်ပါတယ်။ ပဲ (Soy) ဓာတ်မတည့်သူများ မသုံးသင့်ပါ။",
+        targetEn: "Unisex; avoid if allergic to soy."
+      },
+      {
+        id: 3, file: "images/item-03.jpg", qty: 1, category: "Skincare",
+        myName: "ပဲနို့ ဂျယ်လ်ခရင်မ်",
+        enName: "Nameraka Honpo Rich Gel Cream",
+        priceMMK: 53168,
+        trendMy: "Toner, Serum, Milky Lotion, Cream, Pack, Makeup Base ၆ မျိုးစာကို တစ်ဘူးတည်းနဲ့ ပြီးစီးစေတဲ့ All-in-One Gel ဖြစ်ပါတယ်။",
+        trendEn: "6-in-1 all-in-one gel (toner, serum, milk, cream, pack, makeup base) popular for busy routines.",
+        skinMy: "အသားအရမ်းခြောက်သူ၊ ရေဓာတ်လိုအပ်သူ၊ ညဘက် Deep Moisture လိုသူများ။",
+        skinEn: "Very dry or dehydrated skin needing intensive moisture.",
+        ingMy: "High-purity Soy Milk Isoflavone ပါဝင်ပြီး အစိုဓာတ်ကို ကြာရှည်ထိန်းပေးပါတယ်။",
+        ingEn: "High-purity soy isoflavone formula locking in hydration.",
+        useMy: "မျက်နှာသစ်ပြီးနောက် သင့်တင့်သောပမာဏယူ၍ မျက်နှာတစ်ပြင်လုံး လိမ်းပေးပါ။",
+        useEn: "Apply an adequate amount across the face after cleansing.",
+        targetMy: "အမျိုးသမီးရော အမျိုးသားပါ Step နည်းနည်းနဲ့ ထိန်းသိမ်းချင်ရင် သုံးနိုင်ပါတယ်။ ပဲဓာတ်မတည့်သူများ မသုံးသင့်ပါ။",
+        targetEn: "Great for men and women wanting a simple routine; avoid if soy-allergic."
+      },
+      {
+        id: 4, file: "images/item-04.jpg", qty: 2, category: "Skincare",
+        myName: "ပဲနို့ အစိုဓာတ်ထိန်း ရေဓာတ်ရည် (၂ ဘူး)",
+        enName: "Nameraka Honpo Moist Lotion NC",
+        priceMMK: 53808,
+        trendMy: "ဂျပန် Skincare Routine မှာ မပါမဖြစ်သုံးကြတဲ့ Classic Moist Lotion ဖြစ်ပြီး အစိုဓာတ်ကောင်းပါတယ်။",
+        trendEn: "Classic rich moisture lotion in Japan's daily soy skincare lineup.",
+        skinMy: "အသားခြောက်သူ၊ ပုံမှန်အသားအရည်။",
+        skinEn: "Dry to normal skin.",
+        ingMy: "Soy Milk Isoflavone ပါဝင်ပြီး အသားအရေကို နူးညံ့စိုပြေစေကာ Fragrance/Colorant/Mineral Oil ကင်းစင်ပါတယ်။",
+        ingEn: "Soy milk isoflavone for soft hydration; free from fragrance, colorants, and mineral oil.",
+        useMy: "မျက်နှာသစ်ပြီးနောက် လက်ဖဝါး သို့မဟုတ် ဂွမ်းပေါ်ယူ၍ မျက်နှာနှင့် လည်ပင်းကို ညင်သာစွာ ပုတ်လိမ်းပါ။",
+        useEn: "Pat gently onto face and neck after cleansing.",
+        targetMy: "အမျိုးသမီး၊ အမျိုးသား သုံးနိုင်ပါတယ်။ အဆီအရမ်းပြန်သူများ နည်းနည်းသာ သုံးသင့်ပြီး ပဲဓာတ်မတည့်သူများ မသုံးသင့်ပါ။",
+        targetEn: "Unisex; very oily skin use lightly, avoid if soy-allergic."
+      },
+      {
+        id: 5, file: "images/item-05.jpg", qty: 2, category: "Skincare",
+        myName: "ပဲနို့ နို့ရည် (၂ ဘူး)",
+        enName: "Nameraka Honpo Milky Lotion NC",
+        priceMMK: 44688,
+        trendMy: "Lotion ပြီးရင် အစိုဓာတ်ပိတ်ဖို့ ဂျပန်မှာ အသုံးများတဲ့ ဈေးသင့်ပြီး အရည်အသွေးကောင်း နို့ရည်ပုလင်း ဖြစ်ပါတယ်။",
+        trendEn: "Everyday Japanese emulsion used after lotion to lock in moisture.",
+        skinMy: "ပုံမှန်အသားအရည်၊ အသားခြောက်သူ၊ ပေါင်းစပ်အသားအရည်။",
+        skinEn: "Normal, dry, or combination skin.",
+        ingMy: "Fermented Soy Milk Isoflavone ပါဝင်ပြီး အသားအရေကို ချောမွေ့နူးညံ့စေပါတယ်။",
+        ingEn: "Fermented soy milk isoflavone that softens and moisturizes.",
+        useMy: "Lotion လိမ်းပြီးနောက် သင့်တင့်သောပမာဏယူ၍ မျက်နှာတစ်ပြင်လုံး ဖြန့်လိမ်းပါ။",
+        useEn: "Apply evenly over face after lotion.",
+        targetMy: "အမျိုးသမီး၊ အမျိုးသား သုံးနိုင်ပါတယ်။ ပဲဓာတ်မတည့်သူများ မသုံးသင့်ပါ။",
+        targetEn: "Unisex; avoid if allergic to soy."
+      },
+      {
+        id: 6, file: "images/item-06.jpg", qty: 1, category: "Skincare",
+        myName: "ပဲနို့ မျက်နှာလိမ်း ခရင်မ်",
+        enName: "Nameraka Honpo Cream NC",
+        priceMMK: 33488,
+        trendMy: "ညဘက် သို့မဟုတ် အသားခြောက်ချိန် အစိုဓာတ်လုံအောင် ပိတ်သိမ်းဖို့ ဂျပန်မှာ အသုံးများတဲ့ ခရင်မ်ဖြစ်ပါတယ်။",
+        trendEn: "Popular Japanese moisture-sealing cream for dry skin or night care.",
+        skinMy: "အသားခြောက်သူ၊ အသားအရမ်းခြောက်သူ။",
+        skinEn: "Dry to very dry skin.",
+        ingMy: "Soy Milk Isoflavone ပါဝင်ပြီး Fragrance/Colorant/Mineral Oil ကင်းစင်ပါတယ်။",
+        ingEn: "Soy milk isoflavone; fragrance-free, colorant-free, mineral-oil-free.",
+        useMy: "Skincare နောက်ဆုံးအဆင့်အနေဖြင့် မျက်နှာနှင့် လည်ပင်းကို ညင်သာစွာ လိမ်းပါ။",
+        useEn: "Use as the final skincare step over face and neck.",
+        targetMy: "အမျိုးသမီး၊ အမျိုးသား သုံးနိုင်ပါတယ်။ ပဲဓာတ်မတည့်သူများ မသုံးသင့်ပါ။",
+        targetEn: "Unisex; avoid if soy-allergic."
+      },
+      {
+        id: 7, file: "images/item-07.jpg", qty: 2, category: "Skincare",
+        myName: "ပဲနို့ အသားအရေထိန်း အစုံလိုက် (၂ စုံ)",
+        enName: "Nameraka Honpo Skincare Set",
+        priceMMK: 39088,
+        trendMy: "ခရီးသွားတာ၊ Gym သွားတာ၊ Sauna သွားတာနဲ့ စမ်းသုံးလိုသူတွေအတွက် ၇ ရက်စာ အိတ်လေးတွေက ဂျပန်မှာ အရမ်းရောင်းကောင်းပါတယ်။",
+        trendEn: "7-day trial/travel pouches popular in Japan for trips, gym, sauna, or first-time testing.",
+        skinMy: "အသားခြောက်/ပုံမှန် အသားအရည်။",
+        skinEn: "Dry to normal skin.",
+        ingMy: "Soy Milk Isoflavone ပါဝင်တဲ့ Cleanser၊ Moist Lotion နဲ့ Milky Lotion ၃ မျိုးစုံ ပါဝင်ပါတယ်။",
+        ingEn: "Includes soy milk cleanser, moist lotion, and milky lotion.",
+        useMy: "① Cleanser ဖြင့် မျက်နှာသစ်ပါ → ② Lotion လိမ်းပါ → ③ Milky Lotion လိမ်းပါ။",
+        useEn: "Cleanse, apply lotion, then seal with milky lotion.",
+        targetMy: "အမျိုးသမီး၊ အမျိုးသား သုံးနိုင်ပါတယ်။ ပဲဓာတ်မတည့်သူများ မသုံးသင့်ပါ။",
+        targetEn: "Great for travelers and first-time buyers (unisex); avoid if soy-allergic."
+      },
+      {
+        id: 8, file: "images/item-08.jpg", qty: 1, category: "Skincare",
+        myName: "ဗီတာမင်စီ မျက်နှာကပ် မတ်စ်",
+        enName: "Vitamin C Face Mask (VC-100)",
+        priceMMK: 47728,
+        trendMy: "ဂျပန်မှာ Vegan Beauty နဲ့ Vitamin C Sheet Mask တွေ အရမ်းခေတ်စားပြီး အသားအရေ ကြည်လင်စိုပြေစေဖို့ သုံးကြပါတယ်။",
+        trendEn: "Vegan & Vitamin C sheet masks are trending in Japan for bright, hydrated skin.",
+        skinMy: "အသားအရေ ညစ်နွမ်းသူ၊ ရေဓာတ်လိုအပ်သူ၊ ပုံမှန်/ခြောက်သွေ့/ပေါင်းစပ် အသားအရည်။",
+        skinEn: "Dull or dehydrated skin; normal, dry, or combination skin.",
+        ingMy: "Vitamin C derivative (VC-100) ပါဝင်ပြီး 100% Vegan formulation ဖြစ်ပါတယ်။",
+        ingEn: "Vitamin C (VC-100) vegan sheet mask for hydration and brightness.",
+        useMy: "၁၀–၁၅ မိနစ် ကပ်ထားပြီး ခွာကာ ကျန်ရှိသော Essence ကို ညင်သာစွာ ပုတ်လိမ်းပါ။",
+        useEn: "Leave on for 10–15 minutes, remove, and pat in remaining essence.",
+        targetMy: "အမျိုးသမီးရော အမျိုးသားပါ သုံးနိုင်ပါတယ်။ ယားယံ/နီမြန်းတတ်သူများ မသုံးသင့်ပါ။",
+        targetEn: "Unisex; discontinue if irritation occurs."
+      },
+      {
+        id: 9, file: "images/item-09.jpg", qty: 2, category: "Sun Care",
+        myName: "ကလေးသုံး နေရောင်ကာ လိုးရှင်း (၂ ဘူး)",
+        enName: "Wakodo Baby UV Care (Water Play)",
+        priceMMK: 27248,
+        trendMy: "Wakodo သည် ဂျပန်ကလေးထုတ်ပစ္စည်း ယုံကြည်စိတ်ချရတဲ့ Brand ဖြစ်ပြီး UV Absorber မပါဘဲ ဆပ်ပြာနဲ့ ဆေးချလို့ရလို့ မိဘတွေ အရမ်းဝယ်ကြပါတယ်။",
+        trendEn: "Trusted Japanese baby brand; UV-absorber-free and soap-removable for water/outdoor play.",
+        skinMy: "ကလေးငယ်များ၏ နုနယ်သော အသားအရည်နှင့် အသားထိခိုက်လွယ်သူများ။",
+        skinEn: "Delicate baby skin and sensitive skin.",
+        ingMy: "SPF35 PA+++ ပါဝင်ပြီး UV Absorber ကင်းစင်ကာ ဆပ်ပြာဖြင့် ဆေးကြောရလွယ်ကူပါတယ်။",
+        ingEn: "SPF35 PA+++, UV-absorber-free, washes off easily with soap.",
+        useMy: "အပြင်မထွက်မီ ညီညာစွာ လိမ်းပေးပြီး ၂–၃ နာရီခြားတစ်ခါ ထပ်လိမ်းပါ။",
+        useEn: "Apply evenly before sun exposure and reapply every 2–3 hours.",
+        targetMy: "ကလေးငယ်များနှင့် Sensitive Skin ရှိသူများအတွက် သင့်တော်ပါတယ်။",
+        targetEn: "Ideal for babies and sensitive skin; stop if irritation occurs."
+      },
+      {
+        id: 10, file: "images/item-10.jpg", qty: 1, category: "Skincare",
+        myName: "ဗီတာမင် မျက်ကွင်းညိုပျောက် ခရင်မ်",
+        enName: "Enchante Vitamin Eye Cream",
+        priceMMK: 40208,
+        trendMy: "မျက်လုံးတစ်ဝိုက် ခြောက်သွေ့မှုနဲ့ အရေးအကြောင်း/အမည်းစက် သက်သာစေဖို့ Retinol နဲ့ Vitamin ပါတဲ့ မျက်လုံးခရင်မ်တွေ ရောင်းကောင်းပါတယ်။",
+        trendEn: "Retinol and vitamin eye creams are popular for dry, tired-looking eye contours.",
+        skinMy: "မျက်လုံးတစ်ဝိုက် ခြောက်သွေ့သူ၊ ကြည်လင်စိုပြေမှု လိုအပ်သူများ။",
+        skinEn: "Dry skin around the eyes needing moisture and care.",
+        ingMy: "Retinol နဲ့ Vitamin C အမျိုးအစား ၃ မျိုး ပါဝင်ပြီး 30g ဘူးကြီး ဖြစ်ပါတယ်။",
+        ingEn: "Retinol and 3 types of vitamin C in a generous 30g tube.",
+        useMy: "Skincare ပြီးခါနီး သဲခွံစေ့ခန့် ယူ၍ မျက်လုံးတစ်ဝိုက် ညင်သာစွာ ပုတ်လိမ်းပါ။",
+        useEn: "Tap a tiny amount gently around the eye area without rubbing.",
+        targetMy: "အမျိုးသမီး၊ အမျိုးသား သုံးနိုင်ပါတယ်။ ကိုယ်ဝန်ဆောင်/နို့တိုက်မိခင်များနှင့် Retinol ဓာတ်မတည့်သူများ မသုံးသင့်ပါ။",
+        targetEn: "Unisex; avoid during pregnancy/breastfeeding or if sensitive to retinol."
+      },
+      {
+        id: 11, file: "images/item-11.jpg", qty: 1, category: "Skincare",
+        myName: "RISM အစိုဓာတ်ထိန်း လိုးရှင်း",
+        enName: "RISM Anyway Lotion Sweet",
+        priceMMK: 48688,
+        trendMy: "RISM က ဂျပန်မှာ Plant/Botanical extract နဲ့ Sweet Garden ရနံ့ကြောင့် ရေပန်းစားတဲ့ Brand ဖြစ်ပါတယ်။",
+        trendEn: "Popular Japanese brand known for botanical extracts and a sweet garden scent.",
+        skinMy: "ရေဓာတ်ခန်းသူ၊ ပုံမှန်/ခြောက်သွေ့/ပေါင်းစပ် အသားအရည်။",
+        skinEn: "Dehydrated, normal, dry, or combination skin.",
+        ingMy: "ဂျပန်နိုင်ငံထွက် သစ်သီးနှင့် ပန်းပွင့် အဆီအနှစ်များ ပါဝင်ပါတယ်။",
+        ingEn: "Moisturizing lotion with Japanese fruit and floral extracts.",
+        useMy: "မျက်နှာသစ်ပြီးနောက် မျက်နှာနှင့် ခန္ဓာကိုယ်ပေါ် လိမ်း/ဖြန်းပြီး ညင်သာစွာ ပုတ်ပေးပါ။",
+        useEn: "Apply or mist onto face/body after cleansing and pat gently.",
+        targetMy: "အမျိုးသမီးများ အဓိက ကြိုက်နှစ်သက်ကြပါတယ်။ ရနံ့ဓာတ်မတည့်သူများ သတိထားပါ။",
+        targetEn: "Popular with women who enjoy sweet scents; caution if fragrance-sensitive."
+      },
+      {
+        id: 12, file: "images/item-12.jpg", qty: 1, category: "Skincare",
+        myName: "RISM အသားအရေ ချောမွေ့ နို့ရည်",
+        enName: "RISM Calming Milk Essence S",
+        priceMMK: 40688,
+        trendMy: "Lotion နဲ့ တွဲသုံးဖို့ ဖန်တီးထားတဲ့ Milk Essence ဖြစ်ပြီး နှစ်မျိုးတွဲ သုံးကြတာ များပါတယ်။",
+        trendEn: "Designed to pair with RISM lotion for soft, balanced hydration.",
+        skinMy: "အသားခြောက်/ပုံမှန် အသားအရည်၊ ချောမွေ့မှု လိုအပ်သူများ။",
+        skinEn: "Dry to normal skin needing softness and moisture balance.",
+        ingMy: "Botanical moisturizing ingredients ပါဝင်ပြီး နို့ရည်လို နူးညံ့စေပါတယ်။",
+        ingEn: "Soft milk essence with botanical moisturizing ingredients.",
+        useMy: "Lotion လိမ်းပြီးနောက် မျက်နှာတစ်ပြင်လုံး ညင်သာစွာ ဖြန့်လိမ်းပါ။",
+        useEn: "Smooth evenly over face after applying lotion.",
+        targetMy: "အမျိုးသမီးများအတွက် သင့်တော်ပါတယ်။ ရနံ့/အပင်အဆီအနှစ် ဓာတ်မတည့်သူများ မသုံးသင့်ပါ။",
+        targetEn: "Geared toward women; avoid if sensitive to fragrance or botanical extracts."
+      },
+      {
+        id: 13, file: "images/item-13.jpg", qty: 1, category: "Sun Care",
+        myName: "နေရောင်ကာ စတစ် (Verbena အနံ့)",
+        enName: "Ajuste UV Stick Verbena",
+        priceMMK: 26128,
+        trendMy: "ဂျပန်မှာ လက်မပေဘဲ လိမ်းလို့ရတဲ့ UV Stick တွေ ခေတ်စားပြီး Verbena Mint ရနံ့ကြောင့် အကြိုက်များပါတယ်။",
+        trendEn: "Hands-free UV sticks with refreshing Verbena Mint scent are a hit in Japan.",
+        skinMy: "ပုံမှန်၊ ပေါင်းစပ်၊ အဆီပြန် အသားအရည် (မျက်နှာနှင့် ခန္ဓာကိုယ်)။",
+        skinEn: "Normal, combination, or oily skin (face and body).",
+        ingMy: "SPF50+ PA++++၊ Vitamin C derivative၊ Ceramide၊ Niacinamide၊ Bakuchiol နဲ့ Plant extracts ၉ မျိုး။",
+        ingEn: "SPF50+ PA++++ with vitamin C derivative, ceramide, niacinamide, bakuchiol, and 9 plant extracts.",
+        useMy: "Stick ကို အနည်းငယ် ထုတ်ပြီး မျက်နှာနှင့် ခန္ဓာကိုယ်ပေါ် ပွတ်လိမ်းပါ။",
+        useEn: "Glide evenly onto face and body; reapply every 2–3 hours.",
+        targetMy: "အမျိုးသမီး၊ အမျိုးသား သုံးနိုင်ပါတယ်။ Mint/Fragrance ဓာတ်မတည့်သူများ မသုံးသင့်ပါ။",
+        targetEn: "Unisex pocket UV stick; avoid if sensitive to mint or fragrance."
+      },
+      {
+        id: 14, file: "images/item-14.jpg", qty: 1, category: "Sun Care",
+        myName: "Skin Aqua နေရောင်ကာ စပရေး",
+        enName: "Skin Aqua Super Moisture UV Mist",
+        priceMMK: 36528,
+        trendMy: "လည်ပင်းနောက်ကျော၊ ဆံပင်နဲ့ လက်လှမ်းမမီတဲ့ နေရာတွေကို လွယ်လွယ်ဖြန်းလို့ရလို့ အရမ်းရောင်းကောင်းပါတယ်။",
+        trendEn: "Convenient mist for neck, back, and hair; popular for quick reapplication.",
+        skinMy: "ပုံမှန်၊ ပေါင်းစပ်၊ ခြောက်သွေ့ အသားအရည် (ခန္ဓာကိုယ်နှင့် ဆံပင်)။",
+        skinEn: "Normal, combination, or dry skin (body, neck, and hair).",
+        ingMy: "SPF50+ PA++++ (Super Waterproof) ဖြစ်ပြီး Hyaluronic Acid ပါဝင်ကာ ဆပ်ပြာနဲ့ ဆေးကြောလွယ်ပါတယ်။",
+        ingEn: "SPF50+ PA++++ super waterproof mist with hyaluronic acid; soap-removable.",
+        useMy: "ဘူးကို လှုပ်ပြီး ၁၀–၁၅ စင်တီမီတာခန့် အကွာမှ ဖြန်းပေးပါ။",
+        useEn: "Shake well and spray evenly from 10–15 cm away.",
+        targetMy: "အမျိုးသမီး၊ အမျိုးသား သုံးနိုင်ပါတယ်။ မျက်လုံးနှင့် နှာခေါင်းထဲ မဝင်အောင် သတိထားပါ။",
+        targetEn: "Unisex; avoid inhaling or getting spray into eyes."
+      },
+      {
+        id: 15, file: "images/item-15.jpg", qty: 2, category: "Makeup",
+        myName: "Oddtype နှုတ်ခမ်းဆိုးဆေး (၂ ချောင်း)",
+        enName: "Oddtype Unseen Mirror Tint 156",
+        priceMMK: 26128,
+        trendMy: "Mirror Shine / Glossy Tint တွေ ခေတ်စားပြီး Oddtype က Packaging ထူးခြားမှုနဲ့ အရောင်လှမှုကြောင့် လူကြိုက်များပါတယ်။",
+        trendEn: "Glossy mirror tints with unique packaging are popular among youth.",
+        skinMy: "ပုံမှန်မှ ခြောက်သွေ့သော နှုတ်ခမ်းသား။",
+        skinEn: "Normal to dry lips.",
+        ingMy: "နှုတ်ခမ်းသားကို တောက်ပစိုပြေစေပြီး အရောင်အဆင်း သဘာဝဆန်စွာ ကျန်ရစ်စေသော Tint ဖြစ်ပါတယ်။",
+        ingEn: "Glossy mirror-shine lip tint with natural lasting color.",
+        useMy: "နှုတ်ခမ်းအလယ်မှ စတင်၍ ဘေးနှစ်ဖက်သို့ ညင်သာစွာ ဖြန့်လိမ်းပါ။",
+        useEn: "Apply from center of lips outward; layer for deeper tint.",
+        targetMy: "အမျိုးသမီးများ / Makeup ကြိုက်သူများအတွက် သင့်တော်ပါတယ်။ နှုတ်ခမ်းအနာ/ဓာတ်မတည့်ရင် မသုံးပါနဲ့။",
+        targetEn: "For women/makeup fans; avoid on cracked/irritated lips or if allergic."
+      },
+      {
+        id: 16, file: "images/item-16.jpg", qty: 1, category: "Skincare",
+        myName: "MILLE အသားအရေပြုပြင် ခရင်မ် (50g)",
+        enName: "MILLE PORN Cream 50g",
+        priceMMK: 51728,
+        trendMy: "နေ့စဉ် Skincare ခရင်မ်အဖြစ် ဝယ်ယူကြတဲ့ 50g ခရင်မ်ဘူး ဖြစ်ပါတယ်။",
+        trendEn: "50g daily moisturizing cream option.",
+        skinMy: "ပုံမှန်မှ ခြောက်သွေ့သော အသားအရည်။",
+        skinEn: "Normal to dry skin.",
+        ingMy: "အသားအရေကို အစိုဓာတ်ဖြည့်ပေးပြီး နူးညံ့ချောမွေ့စေရန် ဖော်စပ်ထားသော 50g ခရင်မ် ဖြစ်ပါတယ်။",
+        ingEn: "50g cream formulated to hydrate and soften skin.",
+        useMy: "Toner/Serum လိမ်းပြီးနောက် မျက်နှာနှင့် လည်ပင်းပေါ် ညင်သာစွာ လိမ်းပါ။",
+        useEn: "Apply evenly over face and neck after toner/serum.",
+        targetMy: "အမျိုးသမီး၊ အမျိုးသား သုံးနိုင်ပါတယ်။ Sensitive skin ရှိရင် Patch test အရင်စမ်းပါ။",
+        targetEn: "Unisex; patch test first if you have sensitive skin."
+      },
+      {
+        id: 17, file: "images/item-17.jpg", qty: 2, category: "Skincare",
+        myName: "pdc သဘာဝ ခရင်မ် အက်ဆင့် (၂ ဘူး)",
+        enName: "pdc Pure Natural Balancing Cream Essence",
+        priceMMK: 31728,
+        trendMy: "ချွေးပေါက် (Pore) နဲ့ အသားအရေ ကြမ်းတမ်းမှုအတွက် CICA ပါဝင်တဲ့ ဈေးတန် Line အဖြစ် နာမည်ကြီးပါတယ်။",
+        trendEn: "Popular budget-friendly CICA line in Japan for pores and rough skin texture.",
+        skinMy: "ချွေးပေါက်ကျယ်/ကြမ်းတမ်းလွယ်သူ၊ ပေါင်းစပ် သို့မဟုတ် အသားအရေ ညီညွတ်မှု လိုအပ်သူများ။",
+        skinEn: "Skin prone to roughness, visible pores, or imbalance.",
+        ingMy: "Dipotassium Glycyrrhizate၊ CICA၊ Allantoin နဲ့ Multi-ceramide ပါဝင်ပါတယ်။",
+        ingEn: "Dipotassium glycyrrhizate, CICA, allantoin, and multi-ceramide.",
+        useMy: "မျက်နှာသစ်ပြီးနောက် မျက်နှာတစ်ပြင်လုံး ညင်သာစွာ လိမ်းပေးပါ။",
+        useEn: "Apply gently across the face after cleansing.",
+        targetMy: "အမျိုးသမီး၊ အမျိုးသား သုံးနိုင်ပါတယ်။ ပါဝင်ပစ္စည်းနှင့် ဓာတ်မတည့်သူများ မသုံးသင့်ပါ။",
+        targetEn: "Unisex; avoid if sensitive to any listed ingredients."
+      },
+      {
+        id: 18, file: "images/item-18.jpg", qty: 2, category: "Skincare",
+        myName: "pdc အသားဖြူ အက်ဆင့် (၂ ဘူး)",
+        enName: "pdc Pure Natural Brightening Essence",
+        priceMMK: 47728,
+        trendMy: "ဂျပန်မှာ တင်းတိပ်/အမည်းစက် ကာကွယ်ဖို့ Niacinamide ပါတဲ့ Medicated Skincare တွေ ရောင်းကောင်းပါတယ်။",
+        trendEn: "Niacinamide medicated skincare is popular in Japan for dark-spot prevention.",
+        skinMy: "အသားအရေ အမည်းစက်/တင်းတိပ် ကာကွယ်လိုသူ၊ အသားအရေ ညစ်နွမ်းသူ။",
+        skinEn: "Skin prone to dark spots/freckles or dullness.",
+        ingMy: "Niacinamide (Whitening active)၊ Dipotassium Glycyrrhizate နဲ့ Ceramide ပါဝင်ပါတယ်။",
+        ingEn: "Niacinamide, dipotassium glycyrrhizate, and ceramide.",
+        useMy: "မျက်နှာသစ်ပြီးနောက် မျက်နှာတစ်ပြင်လုံး ညင်သာစွာ ပုတ်လိမ်းပါ။",
+        useEn: "Pat gently over face after cleansing.",
+        targetMy: "အမျိုးသမီး၊ အမျိုးသား သုံးနိုင်ပါတယ်။ Niacinamide ဓာတ်မတည့်သူများ မသုံးသင့်ပါ။",
+        targetEn: "Unisex; avoid if allergic to niacinamide or any ingredients."
+      },
+      {
+        id: 19, file: "images/item-19.jpg", qty: 1, category: "Sun Care",
+        myName: "Suncut အသားရောင်တင် နေရောင်ကာ",
+        enName: "Suncut Tone Up UV Essence",
+        priceMMK: 48048,
+        trendMy: "KOSÉ Suncut Tone Up UV သည် ဂျပန်မှာ အလွန်ရောင်းကောင်းပြီး Lavender အရောင်က အသားအရေ ဝါ/ညစ်တာကို ညှိပေးလို့ ခေတ်စားပါတယ်။",
+        trendEn: "Best-selling tone-up UV in Japan; lavender helps balance dull/yellowish undertones.",
+        skinMy: "ပုံမှန်၊ ပေါင်းစပ်၊ ညစ်နွမ်း/ဝါသော အသားအရည် (မျက်နှာနှင့် ခန္ဓာကိုယ်)။",
+        skinEn: "Normal, combination, or dull/yellowish skin (face and body).",
+        ingMy: "SPF50+ PA++++ (Waterproof) ဖြစ်ပြီး Lavender color နဲ့ Pink pearl ပါဝင်ကာ Makeup Base အဖြစ်လည်း သုံးနိုင်ပါတယ်။",
+        ingEn: "SPF50+ PA++++ waterproof lavender essence with pink pearl; doubles as makeup base.",
+        useMy: "Skincare ပြီးနောက် (Makeup မလိမ်းမီ) မျက်နှာနှင့် ခန္ဓာကိုယ်ပေါ် ညီညာစွာ လိမ်းပေးပါ။",
+        useEn: "Apply evenly to face and body as the final morning step or before makeup.",
+        targetMy: "အမျိုးသမီးများ / Tone-up လိုချင်သူများအတွက် သင့်တော်ပါတယ်။ Waterproof ဖြစ်လို့ သေချာပြန်ဆေးကြောပါ။",
+        targetEn: "Ideal for women/tone-up seekers; cleanse thoroughly as it is waterproof."
+      },
+      {
+        id: 20, file: "images/item-20.jpg", qty: 2, category: "Makeup",
+        myName: "TOCOBO နှုတ်ခမ်းအဆီ (၂ ဘူး)",
+        enName: "TOCOBO JBP Lip Oil 05",
+        priceMMK: 26128,
+        trendMy: "နှုတ်ခမ်းသား စိုပြေတင်းရင်းပြီး Glossy ဖြစ်တဲ့ Lip Oil တွေ ဂျပန်နဲ့ ကိုရီးယား Trend မှာ အရမ်းခေတ်စားပါတယ်။",
+        trendEn: "Juicy, glossy lip oils are a major beauty trend in Japan and Korea.",
+        skinMy: "ခြောက်သွေ့/ကြမ်းတမ်းသော နှုတ်ခမ်းသား၊ စိုပြေမှု လိုအပ်သူများ။",
+        skinEn: "Dry or chapped lips needing nourishment and shine.",
+        ingMy: "Berry / Fruit extract နဲ့ nourishing oils ပါဝင်ပြီး စေးကပ်မှုနည်းစွာ စိုပြေတောက်ပစေပါတယ်။",
+        ingEn: "Berry/fruit extracts and conditioning oils for a juicy, non-sticky sheen.",
+        useMy: "နှုတ်ခမ်းသားပေါ် တိုက်ရိုက် (သို့မဟုတ် Lipstick အပေါ်မှ) လိမ်းပေးပါ။",
+        useEn: "Apply directly to bare lips or over lipstick.",
+        targetMy: "အမျိုးသမီးများ / Lip care ကြိုက်သူများအတွက် သင့်တော်ပါတယ်။ နှုတ်ခမ်းအနာ/ဓာတ်မတည့်ရင် မသုံးပါနဲ့။",
+        targetEn: "Great for women/lip care fans; avoid if lips are inflamed or allergic."
+      },
+      {
+        id: 21, file: "images/item-21.jpg", qty: 2, category: "Sun Care",
+        myName: "Ohana Mahaalo နေရောင်ကာ နို့ရည် (၂ ဘူး)",
+        enName: "Ohana Mahaalo Tone Up UV Milk",
+        priceMMK: 29488,
+        trendMy: "Ohana Mahaalo က ရနံ့ချိုချိုမွှေးမွှေးနဲ့ ချစ်စရာဒီဇိုင်းကြောင့် အလွန်ရေပန်းစားတဲ့ Brand ဖြစ်ပါတယ်။",
+        trendEn: "Popular for sweet scents and cute packaging.",
+        skinMy: "ပုံမှန်၊ ပေါင်းစပ်၊ အသားအရေ ကြည်လင်မှု လိုအပ်သူများ။",
+        skinEn: "Normal or combination skin seeking light tone-up and UV protection.",
+        ingMy: "SPF50+ PA++++ ပါဝင်ပြီး Tone-up နဲ့ Moisturizing essence ဓာတ်ပေါင်းစပ်ထားပါတယ်။",
+        ingEn: "SPF50+ PA++++ tone-up UV milk with hydrating feel and sweet scent.",
+        useMy: "အသုံးမပြုမီ ဘူးကို လှုပ်ပြီး အသားအရေပေါ် ညီညာစွာ လိမ်း/ဖြန်းပေးပါ။",
+        useEn: "Shake before use and apply evenly over skin before sun exposure.",
+        targetMy: "အမျိုးသမီးများအတွက် သင့်တော်ပါတယ်။ ရနံ့ (Fragrance) ဓာတ်မတည့်သူများ မသုံးသင့်ပါ။",
+        targetEn: "Popular with women; avoid if fragrance-sensitive."
+      },
+      {
+        id: 22, file: "images/item-22.jpg", qty: 1, category: "Sun Care",
+        myName: "Savon နေရောင်ကာ စတစ် (Bath အနံ့)",
+        enName: "Savon UV Stick Bath",
+        priceMMK: 29648,
+        trendMy: "Savon (ဆပ်ပြာနံ့) က လူတိုင်းကြိုက်တဲ့ Clean Scent ဖြစ်ပြီး UV Stick ပုံစံနဲ့ လက်မပေဘဲ လိမ်းလို့ရလို့ လူကြိုက်များပါတယ်။",
+        trendEn: "Clean soap/bath scent in a convenient hands-free UV stick.",
+        skinMy: "ပုံမှန်၊ ပေါင်းစပ်၊ အဆီပြန် အသားအရည် (မျက်နှာနှင့် ခန္ဓာကိုယ်)။",
+        skinEn: "Normal, combination, or oily skin (face and body).",
+        ingMy: "SPF50+ PA++++ ပါဝင်ပြီး ပေါ့ပါးတဲ့ အသားအရေခံစားမှုနဲ့ Bath ရနံ့သင်းသင်းလေး ရရှိစေပါတယ်။",
+        ingEn: "SPF50+ PA++++ airy UV stick in refreshing bath scent.",
+        useMy: "Stick ကို အနည်းငယ် ထုတ်ပြီး မျက်နှာနှင့် ခန္ဓာကိုယ်ပေါ် ပွတ်လိမ်းပါ။",
+        useEn: "Twist up slightly and glide smoothly over face and body.",
+        targetMy: "အမျိုးသမီး၊ အမျိုးသား သုံးနိုင်ပါတယ်။ ရနံ့ (Fragrance) ဓာတ်မတည့်သူများ မသုံးသင့်ပါ။",
+        targetEn: "Unisex; avoid if sensitive to fragrance."
+      },
+      {
+        id: 23, file: "images/item-23.jpg", qty: 1, category: "Sun Care",
+        myName: "Savon နေရောင်ကာ စတစ် (Peach အနံ့)",
+        enName: "Savon UV Stick Peach",
+        priceMMK: 29648,
+        trendMy: "Peach Soap ရနံ့သင်းသင်းလေးနဲ့ လက်မပေဘဲ လွယ်လွယ်လိမ်းလို့ရတဲ့ UV Stick ဖြစ်ပါတယ်။",
+        trendEn: "Easy-to-apply UV stick with a soft peach soap fragrance.",
+        skinMy: "ပုံမှန်၊ ပေါင်းစပ်၊ အဆီပြန် အသားအရည် (မျက်နှာနှင့် ခန္ဓာကိုယ်)။",
+        skinEn: "Normal, combination, or oily skin (face and body).",
+        ingMy: "SPF50+ PA++++ ပါဝင်ပြီး လေထုလို ပေါ့ပါးစေပါတယ်။",
+        ingEn: "SPF50+ PA++++ airy UV stick in peach soap scent.",
+        useMy: "Stick ကို အနည်းငယ် ထုတ်ပြီး မျက်နှာနှင့် ခန္ဓာကိုယ်ပေါ် ပွတ်လိမ်းပါ။",
+        useEn: "Twist up slightly and glide smoothly over face and body.",
+        targetMy: "အမျိုးသမီး၊ အမျိုးသား သုံးနိုင်ပါတယ်။ ရနံ့ (Fragrance) ဓာတ်မတည့်သူများ မသုံးသင့်ပါ။",
+        targetEn: "Unisex; avoid if sensitive to fragrance."
+      },
+      {
+        id: 24, file: "images/item-24.jpg", qty: 3, category: "Makeup",
+        myName: "Forencos ပါးနီ (အရောင် 01 / 05 / 09 — ၃ ခု)",
+        enName: "Forencos Pure Blusher (01 / 05 / 09)",
+        priceMMK: 33168,
+        trendMy: "Puff ပါတဲ့ ပါးနီနဲ့ သဘာဝဆန်တဲ့ အရောင်နုလေးတွေက Makeup Trend မှာ ရေပန်းစားပါတယ်။",
+        trendEn: "Soft blusher shades with applicator puff for a natural flush.",
+        skinMy: "ပုံမှန်၊ ခြောက်သွေ့၊ ပေါင်းစပ် အသားအရည်။",
+        skinEn: "Normal, dry, or combination skin.",
+        ingMy: "အရောင် 01 / 05 / 09 ပါဝင်ပြီး ပါးပြင်ပေါ် သဘာဝဆန်စွာ နူးညံ့စွာ ကပ်ငြိစေပါတယ်။",
+        ingEn: "Shades 01 / 05 / 09 for a soft, natural cheek flush.",
+        useMy: "Puff ဖြင့် ပါးနီကို အနည်းငယ် ယူ၍ ပါးပြင်ပေါ် ညင်သာစွာ ပုတ်လိမ်းပါ။",
+        useEn: "Tap a small amount onto cheeks using the puff and blend gently.",
+        targetMy: "အမျိုးသမီးများ / Makeup ကြိုက်သူများအတွက် သင့်တော်ပါတယ်။ ယားယံ/ဓာတ်မတည့်ရင် မသုံးပါနဲ့။",
+        targetEn: "For women/makeup enthusiasts; stop use if irritation occurs."
       }
+    ];
+
+    const CATEGORIES = ["All", "Skincare", "Sun Care", "Makeup"];
+    let activeCategory = "All";
+    let searchQuery = "";
+
+    const gridEl = document.getElementById("productGrid");
+    const catBarEl = document.getElementById("catBar");
+    const searchEl = document.getElementById("searchInput");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalContent = document.getElementById("modalContent");
+    const modalClose = document.getElementById("modalClose");
+
+    function formatMMK(num) {
+      return Number(num).toLocaleString("en-US") + " ကျပ်";
     }
 
-    function saveCartToStorage() {
-      try {
-        localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
-      } catch (err) {}
+    function renderCategories() {
+      catBarEl.innerHTML = CATEGORIES.map(cat =>
+        `<button class="cat-pill ${cat === activeCategory ? "active" : ""}" data-cat="${cat}" type="button">${cat}</button>`
+      ).join("");
+      catBarEl.querySelectorAll(".cat-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.cat;
+          renderCategories();
+          renderGrid();
+        });
+      });
     }
 
-    function updatePaymentRequirement() {
-      if (!paymentSelect || !payDetailsBox) return;
-      const isCod = paymentSelect.value === "အိမ်အရောက်ငွေရှင်း (COD)";
-      payDetailsBox.style.display = isCod ? "none" : "block";
-      if (screenshotInput) screenshotInput.required = !isCod;
-    }
+    function renderGrid() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = PRODUCTS.filter(p => {
+        const matchCat = activeCategory === "All" || p.category === activeCategory;
+        const matchText = !q ||
+          p.myName.toLowerCase().includes(q) ||
+          p.enName.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
 
-    function renderCart() {
-      saveCartToStorage();
-      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
-      const totalAmount = cart.reduce((sum, item) => sum + item.qty * item.price, 0);
-
-      if (headerCartCountEl) headerCartCountEl.textContent = totalQty;
-      if (drawerCountEl) drawerCountEl.textContent = totalQty;
-      if (bottomCartCountEl) bottomCartCountEl.textContent = totalQty;
-      if (totalQuantityEl) totalQuantityEl.value = totalQty;
-      if (totalEl) totalEl.value = totalAmount;
-      if (productSummaryEl) {
-        productSummaryEl.value = cart.map((item) => `${item.name} x${item.qty}`).join(", ");
-      }
-      if (!drawerItemsEl) return;
-
-      if (cart.length === 0) {
-        drawerItemsEl.innerHTML = "<p>ပစ္စည်း မရွေးရသေးပါ။</p>";
+      if (!filtered.length) {
+        gridEl.innerHTML = `<p style="grid-column:1/-1;text-align:center;padding:32px;color:#6b7280;">ရှာဖွေမှုနှင့် ကိုက်ညီသော ပစ္စည်း မတွေ့ပါ။</p>`;
         return;
       }
 
-      drawerItemsEl.innerHTML =
-        cart
-          .map(
-            (item, index) => `
-          <div class="cart-item">
-            <div>
-              <strong>${item.name}</strong><br />
-              <span>${(item.price * item.qty).toLocaleString()} MMK</span>
-            </div>
-            <div class="cart-controls">
-              <button type="button" onclick="changeQty(${index}, -1)">-</button>
-              <span>${item.qty}</span>
-              <button type="button" onclick="changeQty(${index}, 1)">+</button>
-            </div>
+      gridEl.innerHTML = filtered.map(p => `
+        <article class="card" data-id="${p.id}">
+          <div class="thumb-wrap">
+            <span class="qty-badge">ကျန် ${p.qty}</span>
+            <img src="${p.file}" alt="${p.enName}" loading="lazy" />
           </div>
-        `
-          )
-          .join("") +
-        `<div style="margin-top: 10px; font-weight: 700; color: #8b1e3f;">စုစုပေါင်း: ${totalAmount.toLocaleString()} MMK</div>`;
+          <div class="card-body">
+            <span class="item-code">#${String(p.id).padStart(2, "0")} · ${p.category}</span>
+            <div class="title-my">${p.myName}</div>
+            <div class="title-en">${p.enName}</div>
+            <div class="price">${formatMMK(p.priceMMK)}</div>
+          </div>
+        </article>
+      `).join("");
+
+      gridEl.querySelectorAll(".card").forEach(card => {
+        card.addEventListener("click", () => openModal(Number(card.dataset.id)));
+      });
     }
 
-    window.changeQty = function (index, delta) {
-      if (!cart[index]) return;
-      cart[index].qty += delta;
-      if (cart[index].qty <= 0) cart.splice(index, 1);
-      renderCart();
-    };
+    function openModal(id) {
+      const p = PRODUCTS.find(item => item.id === id);
+      if (!p) return;
+      modalContent.innerHTML = `
+        <img class="modal-img" src="${p.file}" alt="${p.enName}" />
+        <div class="item-code">#${String(p.id).padStart(2, "0")} · ${p.category} · လက်ကျန် ${p.qty} ခု</div>
+        <h2 style="font-size:1.05rem;margin-top:2px;">${p.myName}</h2>
+        <div style="color:#6b7280;font-size:0.86rem;">${p.enName}</div>
+        <div class="modal-price">${formatMMK(p.priceMMK)}</div>
 
-    function addToCart(name, price) {
-      const existing = cart.find((item) => item.name === name);
-      if (existing) {
-        existing.qty += 1;
+        <div class="info-block">
+          <strong>ဂျပန်မှာ ခေတ်စားမှု / Market Trend</strong>
+          <div>${p.trendMy}</div>
+          <div class="info-en">${p.trendEn}</div>
+        </div>
+
+        <div class="info-block">
+          <strong>သင့်တော်သော အသားအရည် / Suitable Skin Type</strong>
+          <div>${p.skinMy}</div>
+          <div class="info-en">${p.skinEn}</div>
+        </div>
+
+        <div class="info-block">
+          <strong>အဓိက ပါဝင်ပစ္စည်းနှင့် အရည်အသွေး / Key Ingredients & Quality</strong>
+          <div>${p.ingMy}</div>
+          <div class="info-en">${p.ingEn}</div>
+        </div>
+
+        <div class="info-block">
+          <strong>အသုံးပြုပုံ / How to Use</strong>
+          <div>${p.useMy}</div>
+          <div class="info-en">${p.useEn}</div>
+        </div>
+
+        <div class="info-block">
+          <strong>Target ဝယ်သူနှင့် မသင့်တော်သူ / Target Audience & Caution</strong>
+          <div>${p.targetMy}</div>
+          <div class="info-en">${p.targetEn}</div>
+        </div>
+      `;
+      modalBackdrop.classList.add("open");
+      modalBackdrop.setAttribute("aria-hidden", "false");
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove("open");
+      modalBackdrop.setAttribute("aria-hidden", "true");
+    }
+
+    modalClose.addEventListener("click", closeModal);
+    modalBackdrop.addEventListener("click", e => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+    searchEl.addEventListener("input", e => {
+      searchQuery = e.target.value;
+      renderGrid();
+    });
+
+    // PWA Install prompt handling
+    let deferredPrompt = null;
+    const installBtn = document.getElementById("installBtn");
+    window.addEventListener("beforeinstallprompt", e => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+    installBtn.addEventListener("click", async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
       } else {
-        cart.push({ name, price: Number(price), qty: 1 });
+        alert("ဖုန်း Browser Menu (⋮ သို့မဟုတ် Share ခလုတ်) ထဲမှ 'Add to Home Screen' / 'Install App' ကို နှိပ်ပြီး ဖုန်းမျက်နှာပြင်ပေါ် ထည့်သွင်းနိုင်ပါတယ်။");
       }
-      renderCart();
-    }
-
-    function openCartDrawer() {
-      if (cartDrawerBox) cartDrawerBox.style.display = "block";
-    }
-
-    function closeCartDrawer() {
-      if (cartDrawerBox) cartDrawerBox.style.display = "none";
-    }
-
-    function toggleCartDrawer() {
-      if (!cartDrawerBox) return;
-      cartDrawerBox.style.display = cartDrawerBox.style.display === "block" ? "none" : "block";
-    }
-
-    document.querySelectorAll(".add-to-cart").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        if (btn.disabled) return;
-        const card = btn.closest(".product-card");
-        if (!card || card.classList.contains("out-of-stock")) return;
-        const name = card.dataset.name;
-        const price = Number(card.dataset.price || 0);
-        if (!name || !price) return;
-        addToCart(name, price);
-        btn.classList.add("added");
-        const originalText = btn.textContent;
-        btn.textContent = "ထည့်ပြီးပါပြီ ✓";
-        setTimeout(() => {
-          btn.classList.remove("added");
-          btn.textContent = originalText;
-        }, 700);
-      });
     });
 
-    document.querySelectorAll(".see-more-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const desc = btn.previousElementSibling;
-        if (!desc || !desc.classList.contains("desc-group")) return;
-        const expanded = desc.classList.toggle("expanded");
-        btn.textContent = expanded ? "See less" : "See more…";
-      });
-    });
-
-    const catDrawer = document.getElementById("catDrawer");
-    const catDrawerBackdrop = document.getElementById("catDrawerBackdrop");
-    const openCatDrawerBtn = document.getElementById("openCatDrawerBtn");
-    const closeCatDrawerBtn = document.getElementById("closeCatDrawerBtn");
-    const navCatBtn = document.getElementById("navCatBtn");
-    const resetCategoryBtn = document.getElementById("resetCategoryBtn");
-    const activeCategoryLabel = document.getElementById("activeCategoryLabel");
-    const catOptionBtns = document.querySelectorAll(".cat-option-btn");
-    const productCards = document.querySelectorAll(".product-card");
-
-    function openCatDrawer() {
-      if (catDrawer) catDrawer.classList.add("open");
-      if (catDrawerBackdrop) catDrawerBackdrop.classList.add("open");
-    }
-
-    function closeCatDrawer() {
-      if (catDrawer) catDrawer.classList.remove("open");
-      if (catDrawerBackdrop) catDrawerBackdrop.classList.remove("open");
-    }
-
-    function filterByCategory(cat, labelText) {
-      productCards.forEach((card) => {
-        card.classList.toggle("hidden-category", !(cat === "all" || card.dataset.category === cat));
-      });
-      catOptionBtns.forEach((b) => b.classList.toggle("active", b.dataset.cat === cat));
-      if (activeCategoryLabel) activeCategoryLabel.textContent = `အမျိုးအစား: ${labelText}`;
-    }
-
-    if (openCatDrawerBtn) openCatDrawerBtn.addEventListener("click", openCatDrawer);
-    if (navCatBtn) navCatBtn.addEventListener("click", openCatDrawer);
-    if (closeCatDrawerBtn) closeCatDrawerBtn.addEventListener("click", closeCatDrawer);
-    if (catDrawerBackdrop) catDrawerBackdrop.addEventListener("click", closeCatDrawer);
-
-    catOptionBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        filterByCategory(btn.dataset.cat, btn.textContent.trim());
-        closeCatDrawer();
-      });
-    });
-
-    if (resetCategoryBtn) {
-      resetCategoryBtn.addEventListener("click", () => filterByCategory("all", "အားလုံး"));
-    }
-
-    if (cartToggleBtn) cartToggleBtn.addEventListener("click", toggleCartDrawer);
-    if (cartCloseBtn) cartCloseBtn.addEventListener("click", closeCartDrawer);
-    if (headerCartBtn) headerCartBtn.addEventListener("click", openCartDrawer);
-    if (navCartBtn) navCartBtn.addEventListener("click", openCartDrawer);
-
-    const navHomeBtn = document.getElementById("navHomeBtn");
-    const navOrderBtn = document.getElementById("navOrderBtn");
-    if (navHomeBtn) navHomeBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
-    if (navOrderBtn) navOrderBtn.addEventListener("click", () => { if (form) form.scrollIntoView({ behavior: "smooth" }); });
-
-    if (paymentSelect) paymentSelect.addEventListener("change", updatePaymentRequirement);
-    if (screenshotDropBox && screenshotInput) {
-      screenshotDropBox.addEventListener("click", () => screenshotInput.click());
-      screenshotInput.addEventListener("change", () => {
-        const file = screenshotInput.files && screenshotInput.files[0];
-        if (screenshotFileName) screenshotFileName.textContent = file ? file.name : "ပုံ မရွေးရသေးပါ";
-      });
-    }
-
-    if (form) {
-      form.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        if (cart.length === 0) {
-          if (statusMsg) statusMsg.textContent = "ကျေးဇူးပြု၍ မှာယူမည့် ပစ္စည်းကို Cart ထဲ အရင်ထည့်ပါ။";
-          return;
-        }
-        const isCod = paymentSelect && paymentSelect.value === "အိမ်အရောက်ငွေရှင်း (COD)";
-        const file = screenshotInput && screenshotInput.files ? screenshotInput.files[0] : null;
-        if (!isCod && !file) {
-          if (statusMsg) statusMsg.textContent = "ငွေလွှဲ Screenshot ပုံကို ထည့်ပေးပါ။";
-          return;
-        }
-        const formData = new FormData(form);
-        if (statusMsg) statusMsg.textContent = "မှာယူမှု ပို့နေပါသည်...";
-        try {
-          const response = await fetch(SCRIPT_URL, { method: "POST", body: formData });
-          if (response.ok) {
-            if (statusMsg) statusMsg.textContent = "မှာယူမှု အောင်မြင်ပါသည်။ ဆက်သွယ်ပေးပါမည်။";
-            cart = [];
-            renderCart();
-            form.reset();
-            if (screenshotFileName) screenshotFileName.textContent = "ပုံ မရွေးရသေးပါ";
-            updatePaymentRequirement();
-          } else {
-            if (statusMsg) statusMsg.textContent = "ပို့ရာတွင် အခက်အခဲ ရှိပါသည်။ ထပ်မံကြိုးစားကြည့်ပါ။";
-          }
-        } catch (err) {
-          if (statusMsg) statusMsg.textContent = "ကွန်ရက်ချိတ်ဆက်မှု စစ်ဆေးပြီး ထပ်မံကြိုးစားပါ။";
-        }
-      });
-    }
-
-    (function initHeroSlideshow() {
-      const slides = document.querySelectorAll("#heroSlideshow .hero-slide-img");
-      if (!slides.length) return;
-      let currentIndex = 0;
-      slides.forEach((img, idx) => img.classList.toggle("active", idx === 0));
-      setInterval(() => {
-        slides[currentIndex].classList.remove("active");
-        currentIndex = (currentIndex + 1) % slides.length;
-        slides[currentIndex].classList.add("active");
-      }, 3000);
-    })();
-
-    loadCartFromStorage();
-    updatePaymentRequirement();
-    renderCart();
+    renderCategories();
+    renderGrid();
   </script>
 </body>
 </html>
