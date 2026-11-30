@@ -28,7 +28,7 @@
     .announcement-bar {
       background: var(--primary);
       color: #ffffff;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
       padding: 7px 12px;
       text-align: center;
@@ -39,77 +39,97 @@
       z-index: 30;
       background: #ffffff;
       border-bottom: 1px solid var(--border);
-      padding: 10px 14px;
+      padding: 8px 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
     }
     .header-brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      flex: 1;
       min-width: 0;
     }
     .menu-toggle-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
       border: 1px solid var(--border);
       background: var(--primary-light);
       color: var(--primary);
-      font-size: 1.15rem;
+      font-size: 1.05rem;
       font-weight: 700;
       cursor: pointer;
       flex-shrink: 0;
     }
     .brand-logo {
-      width: 40px;
-      height: 40px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       object-fit: cover;
       flex-shrink: 0;
       background: var(--primary-light);
     }
+    .brand-text {
+      min-width: 0;
+      flex: 1;
+    }
     .header-brand h2 {
-      font-size: 0.98rem;
+      font-size: 0.88rem;
       color: var(--primary);
       font-weight: 800;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      line-height: 1.25;
     }
     .header-brand p {
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       color: var(--muted);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      line-height: 1.25;
     }
     .header-badges {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-shrink: 0;
     }
     .badge-pill {
+      display: none;
       background: #f3f4f6;
       color: #374151;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      padding: 6px 10px;
+      padding: 5px 9px;
       border-radius: 999px;
+    }
+    @media (min-width: 640px) {
+      .badge-pill { display: inline-flex; }
+      .header-brand h2 { font-size: 1rem; }
+      .header-brand p { font-size: 0.74rem; }
+      .menu-toggle-btn { width: 38px; height: 38px; }
+      .brand-logo { width: 38px; height: 38px; }
     }
     .cart-pill {
       background: var(--primary);
       color: #ffffff;
       border: none;
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      padding: 7px 12px;
+      padding: 6px 10px;
       border-radius: 999px;
       cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    @media (min-width: 640px) {
+      .cart-pill { font-size: 0.78rem; padding: 7px 12px; }
     }
 
     .container {
@@ -626,7 +646,7 @@
     <div class="header-brand">
       <button type="button" class="menu-toggle-btn" id="openCatDrawerBtn" aria-label="အမျိုးအစားများ ဖွင့်ရန်">☰</button>
       <img src="japan_direct_logo2_cutout.png" alt="Japan Direct Logo" class="brand-logo" />
-      <div>
+      <div class="brand-text">
         <h2>Japan direct Beauty &amp; food</h2>
         <p>ဂျပန်တိုက်ရိုက် အလှကုန်နှင့် စားသောက်ကုန်</p>
       </div>
@@ -634,7 +654,7 @@
     <div class="header-badges">
       <span class="badge-pill">MMK</span>
       <button type="button" class="cart-pill" id="headerCartBtn">
-        🛒 ဈေးဝယ်ခြင်း: <span id="headerCartCount">0</span>
+        🛒 ခြင်း: <span id="headerCartCount">0</span>
       </button>
     </div>
   </header>
@@ -1194,22 +1214,6 @@
         useEn: "Twist up slightly and glide smoothly over face and body.",
         targetMy: "အမျိုးသမီး၊ အမျိုးသား သုံးနိုင်ပါတယ်။ ရနံ့ (Fragrance) ဓာတ်မတည့်သူများ မသုံးသင့်ပါ။",
         targetEn: "Unisex; avoid if sensitive to fragrance."
-      },
-      {
-        id: 24, file: "item-24.jpg.jpg", qty: 3, category: "Makeup",
-        myName: "Forencos ပါးနီ (အရောင် 01 / 05 / 09 — ၃ ခု)",
-        enName: "Forencos Pure Blusher (01 / 05 / 09)",
-        priceMMK: 33168,
-        trendMy: "Puff ပါတဲ့ ပါးနီနဲ့ သဘာဝဆန်တဲ့ အရောင်နုလေးတွေက Makeup Trend မှာ ရေပန်းစားပါတယ်။",
-        trendEn: "Soft blusher shades with applicator puff for a natural flush.",
-        skinMy: "ပုံမှန်၊ ခြောက်သွေ့၊ ပေါင်းစပ် အသားအရည်။",
-        skinEn: "Normal, dry, or combination skin.",
-        ingMy: "အရောင် 01 / 05 / 09 ပါဝင်ပြီး ပါးပြင်ပေါ် သဘာဝဆန်စွာ နူးညံ့စွာ ကပ်ငြိစေပါတယ်။",
-        ingEn: "Shades 01 / 05 / 09 for a soft, natural cheek flush.",
-        useMy: "Puff ဖြင့် ပါးနီကို အနည်းငယ် ယူ၍ ပါးပြင်ပေါ် ညင်သာစွာ ပုတ်လိမ်းပါ။",
-        useEn: "Tap a small amount onto cheeks using the puff and blend gently.",
-        targetMy: "အမျိုးသမီးများ / Makeup ကြိုက်သူများအတွက် သင့်တော်ပါတယ်။ ယားယံ/ဓာတ်မတည့်ရင် မသုံးပါနဲ့။",
-        targetEn: "For women/makeup enthusiasts; stop use if irritation occurs."
       }
     ];
 
