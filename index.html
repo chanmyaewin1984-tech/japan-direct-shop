@@ -1598,15 +1598,1363 @@
         </div>
 
         <div class="info-block">
-          <strong>Target ဝယ်သူနှင့် မသင့်တော်သူ / Target Audience &amp; Caution</strong>
-          <div>${p.targetMy}</div>
-          <div class="info-en">${p.targetEn}</div>
+        <!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#7a1c3b" />
+  <title>Japan direct Beauty &amp; food — ဂျပန်တိုက်ရိုက် အလှကုန်နှင့် စားသောက်ကုန်</title>
+  <style>
+    :root {
+      --bg: #faf5f7;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --muted: #555555;
+      --primary: #7a1c3b;
+      --primary-dark: #5c132b;
+      --primary-light: #fbeaf0;
+      --border: #ecd4dd;
+      --shadow: 0 2px 10px rgba(122, 28, 59, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Myanmar", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 84px;
+    }
+    .announcement-bar {
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      text-align: center;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+    }
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 0;
+    }
+    .menu-toggle-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: var(--primary-light);
+    }
+    .brand-text { min-width: 0; flex: 1; }
+    .header-brand h2 {
+      font-size: 0.88rem;
+      color: var(--primary);
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.25;
+    }
+    .header-brand p {
+      font-size: 0.68rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.25;
+    }
+    .header-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .badge-pill {
+      display: none;
+      background: #f3f4f6;
+      color: #374151;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 999px;
+    }
+    @media (min-width: 640px) {
+      .badge-pill { display: inline-flex; }
+      .header-brand h2 { font-size: 1rem; }
+      .header-brand p { font-size: 0.74rem; }
+      .menu-toggle-btn { width: 38px; height: 38px; }
+      .brand-logo { width: 38px; height: 38px; }
+    }
+    .cart-pill {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    @media (min-width: 640px) {
+      .cart-pill { font-size: 0.78rem; padding: 7px 12px; }
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 12px 0;
+    }
+
+    /* 6-Image Sliding Showcase */
+    .showcase-wrap {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .showcase-track {
+      display: flex;
+      transition: transform 0.55s ease;
+    }
+    .showcase-slide {
+      min-width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 340px;
+      background: #fdf2f6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .showcase-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .slide-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+    .slide-btn.prev { left: 10px; }
+    .slide-btn.next { right: 10px; }
+    .slide-dots {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 6px;
+      background: rgba(0, 0, 0, 0.32);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+    .slide-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.55);
+      cursor: pointer;
+      padding: 0;
+    }
+    .slide-dot.active {
+      width: 20px;
+      background: #ffffff;
+    }
+
+    .hero-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 820px) {
+      .hero-section {
+        grid-template-columns: 1.2fr 1fr;
+        align-items: center;
+        padding: 20px;
+      }
+    }
+    .hero-tag {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .hero-section h1 {
+      font-size: 1.15rem;
+      color: #111827;
+      margin-bottom: 6px;
+    }
+    .hero-section > div:first-child p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .hero-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .info-card {
+      background: #fdf8fa;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+    .info-card strong {
+      display: block;
+      color: var(--primary);
+      font-size: 0.86rem;
+    }
+    .info-card span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .app-guide-btn {
+      margin-top: 8px;
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Order Lookup & Cancel Strip */
+    .order-lookup-bar {
+      margin-top: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+    }
+    .order-lookup-bar h3 {
+      font-size: 0.9rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .lookup-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .lookup-input {
+      flex: 1;
+      min-width: 190px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      outline: none;
+    }
+    .lookup-input:focus { border-color: var(--primary); }
+
+    .category-bar {
+      margin-top: 14px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+    .active-cat-label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .reset-cat-btn {
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .search-input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      font-size: 0.88rem;
+      margin-bottom: 10px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--primary); }
+
+    /* 3-Column Product Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    @media (min-width: 768px) {
+      .grid { gap: 14px; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.14s ease;
+    }
+    .card:hover { transform: translateY(-2px); }
+    .card.out-of-stock { opacity: 0.82; }
+    .thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background: #fdf2f6;
+      overflow: hidden;
+    }
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .qty-badge {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      background: rgba(31, 41, 55, 0.84);
+      color: #fff;
+      font-size: 0.64rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 999px;
+    }
+    .qty-badge.out {
+      background: #b91c1c;
+    }
+    .card-body {
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      flex: 1;
+    }
+    .item-code {
+      font-size: 0.64rem;
+      color: #6b7280;
+      font-weight: 700;
+    }
+    .title-my {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .title-en {
+      font-size: 0.66rem;
+      color: var(--muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .price {
+      margin-top: auto;
+      padding-top: 4px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .add-btn {
+      margin-top: 5px;
+      width: 100%;
+      padding: 6px 4px;
+      border-radius: 8px;
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .add-btn:hover { background: var(--primary-dark); }
+    .add-btn:disabled {
+      background: #9ca3af;
+      cursor: not-allowed;
+    }
+
+    /* Footer / Contact Section */
+    .site-footer {
+      margin-top: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      font-size: 0.84rem;
+    }
+    @media (min-width: 768px) {
+      .site-footer {
+        grid-template-columns: 1.2fr 1fr;
+        padding: 20px;
+      }
+    }
+    .site-footer h3 {
+      color: var(--primary);
+      font-size: 0.96rem;
+      margin-bottom: 6px;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .call-link {
+      background: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .page-link-btn {
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    /* Bottom Navigation Bar (4 Buttons) */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -2px 12px rgba(122, 28, 59, 0.08);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+      gap: 4px;
+    }
+    .bottom-nav-btn {
+      position: relative;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 10px;
+      padding: 5px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .bottom-nav-btn .nav-icon {
+      font-size: 1.05rem;
+      line-height: 1.1;
+    }
+    .bottom-nav-btn.active {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+    .bottom-badge {
+      position: absolute;
+      top: 2px;
+      right: 18%;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.62rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Category Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: none;
+      z-index: 50;
+    }
+    .drawer-backdrop.open { display: block; }
+    .drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 260px;
+      max-width: 82vw;
+      background: #ffffff;
+      padding: 16px;
+      box-shadow: 6px 0 24px rgba(0, 0, 0, 0.18);
+      z-index: 51;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .drawer-cat-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fdf8fa;
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .drawer-cat-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      z-index: 60;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #ffffff;
+      border-radius: 16px;
+      max-width: 640px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 16px;
+      position: relative;
+    }
+    .modal-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: none;
+      background: #f3f4f6;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .modal-img {
+      width: 100%;
+      max-height: 300px;
+      object-fit: contain;
+      background: #fdf2f6;
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+    .modal-price {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 6px 0 10px;
+    }
+    .info-block {
+      background: #fdf8fa;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      margin-bottom: 8px;
+      font-size: 0.84rem;
+    }
+    .info-block strong {
+      display: block;
+      color: var(--primary);
+      margin-bottom: 2px;
+      font-size: 0.8rem;
+    }
+    .info-en {
+      color: var(--muted);
+      font-size: 0.76rem;
+      margin-top: 2px;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px solid #f3f4f6;
+      font-size: 0.84rem;
+    }
+    .qty-ctrl { display: inline-flex; align-items: center; gap: 6px; }
+    .qty-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .form-group { margin-top: 10px; display: flex; flex-direction: column; gap: 4px; }
+    .form-group label { font-size: 0.78rem; font-weight: 700; }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      font-size: 0.86rem;
+      font-family: inherit;
+    }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .btn-primary { background: var(--primary); color: #ffffff; }
+    .btn-outline { background: var(--primary-light); color: var(--primary); border: 1px solid var(--border); }
+    .btn-danger { background: #b91c1c; color: #ffffff; }
+    .action-row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    .status-msg {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      display: none;
+    }
+    .receipt-card {
+      margin-top: 12px;
+      border: 1.5px dashed var(--primary);
+      border-radius: 12px;
+      padding: 12px;
+      background: #fffdfd;
+      font-size: 0.82rem;
+    }
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 0;
+    }
+  </style>
+</head>
+<body id="topPage">
+  <div class="announcement-bar">
+    🇯🇵 • ဂျပန်တိုက်ရိုက် အလှကုန် နှင့် စားသောက်ကုန် • KBZPay / WavePay / AYA Pay / အိမ်အရောက်ငွေရှင်း (COD) ဖြင့် မှာယူနိုင်သည်
+  </div>
+
+  <header>
+    <div class="header-brand">
+      <button type="button" class="menu-toggle-btn" id="openCatDrawerBtn" aria-label="အမျိုးအစားများ ဖွင့်ရန်">☰</button>
+      <img src="japan_direct_logo2_cutout.png" alt="Japan Direct Logo" class="brand-logo" />
+      <div class="brand-text">
+        <h2>Japan direct Beauty &amp; food</h2>
+        <p>ဂျပန်တိုက်ရိုက် အလှကုန်နှင့် စားသောက်ကုန်</p>
+      </div>
+    </div>
+    <div class="header-badges">
+      <span class="badge-pill">MMK</span>
+      <button type="button" class="cart-pill" id="headerCartBtn">
+        🛒 ခြင်း: <span id="headerCartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 6-Image Sliding Showcase -->
+    <section class="showcase-wrap" id="showcaseWrap" aria-label="Featured Slideshow">
+      <div class="showcase-track" id="showcaseTrack"></div>
+      <button type="button" class="slide-btn prev" id="prevSlideBtn" aria-label="Previous">‹</button>
+      <button type="button" class="slide-btn next" id="nextSlideBtn" aria-label="Next">›</button>
+      <div class="slide-dots" id="slideDots"></div>
+    </section>
+
+    <section class="hero-section">
+      <div>
+        <span class="hero-tag">✨ Japan direct Beauty &amp; food • အလှကုန် ဦးစားပေး</span>
+        <h1>ဂျပန်တိုက်ရိုက် Skincare နှင့် စားသောက်ကုန်များကို လွယ်ကူစွာ မှာယူနိုင်သော အွန်လိုင်းစတိုး</h1>
+        <p>အသားအရည်ထိန်းသိမ်းမှု၊ နေရောင်ကာ၊ မိတ်ကပ် နှင့် နေ့စဉ်သုံး ပစ္စည်းများကို Cart ထဲ ထည့်သွင်းပြီး လွယ်ကူစွာ မှာယူနိုင်ပါသည်။</p>
+        <button type="button" class="app-guide-btn" id="openAppGuideBtn">📱 ဖုန်းမျက်နှာပြင်မှာ App လို တင်သုံးနည်း ကြည့်ရန်</button>
+      </div>
+
+      <div class="hero-cards">
+        <div class="info-card">
+          <strong>Skincare Primary</strong>
+          <span>ဂျပန်အလှကုန် ဦးစားပေး ရွေးချယ်မှုများ</span>
+        </div>
+        <div class="info-card">
+          <strong>KBZPay / WavePay / AYA Pay / COD</strong>
+          <span>လွယ်ကူစွာ ငွေပေးချေ မှာယူနိုင်မှု</span>
+        </div>
+        <a href="https://www.facebook.com/japan.direct.beauty.food" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; margin-top: 4px; background: #ffffff; border: 1px solid #ecd4dd; border-radius: 12px; text-decoration: none; color: inherit; box-shadow: 0 1px 3px rgba(0,0,0,0.06);">
+          <img src="japan_direct_logo2_cutout.png" alt="Japan Direct Beauty & Food Logo" style="width: 46px; height: 46px; border-radius: 50%; object-fit: cover; flex-shrink: 0;">
+          <div>
+            <strong style="display: block; color: #7a1c3b; font-size: 15px;">Japan Direct Beauty &amp; Food Page</strong>
+            <span style="font-size: 13px; color: #555;">ဒီ Page မှာလည်း ဝယ်ယူအားပေးနိုင်ပါတယ် — နှိပ်ပြီး ကြည့်ရှုပါ</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Order Code Lookup & Cancel Section -->
+    <section class="order-lookup-bar" id="orderLookupSection">
+      <h3>🧾 ဘောင်ချာ (Order Code) ရှာဖတ်ရန် / Cancel လုပ်ရန်</h3>
+      <div class="lookup-row">
+        <input type="text" id="lookupOrderInput" class="lookup-input" placeholder="Order Code ထည့်ပါ (ဥပမာ- JD-261202-1234)" />
+        <button type="button" class="btn btn-primary" id="lookupOrderBtn">🔍 ဘောင်ချာ ရှာမည်</button>
+        <button type="button" class="btn btn-outline" id="refreshStockBtn">🔄 Stock ပြန်စစ်မည်</button>
+      </div>
+      <div id="lookupReceiptResult"></div>
+    </section>
+
+    <div class="category-bar">
+      <div class="active-cat-label" id="activeCategoryLabel">အမျိုးအစား: အားလုံး</div>
+      <button type="button" class="reset-cat-btn" id="resetCategoryBtn">အားလုံး ပြန်ကြည့်မည်</button>
+    </div>
+
+    <input class="search-input" id="searchInput" type="search" placeholder="ပစ္စည်းအမည် (မြန်မာ / English) သို့မဟုတ် Item Code (item-01) ရှာရန်..." />
+
+    <section class="grid" id="productGrid"></section>
+
+    <!-- Footer: Contact & Quick Call -->
+    <footer class="site-footer" id="contactFooter">
+      <div>
+        <h3>📍 ဆက်သွယ်ရန် လိပ်စာနှင့် ဝန်ဆောင်မှု</h3>
+        <p><strong>ဆိုင်အမည်:</strong> Japan direct Beauty &amp; food (ဂျပန်တိုက်ရိုက် အလှကုန်နှင့် စားသောက်ကုန်)</p>
+        <p><strong>ပို့ဆောင်ရေး:</strong> မြန်မာနိုင်ငံအတွင်း Delivery ဝန်ဆောင်မှု (Delivery ခကို ပစ္စည်းရောက်ရှိချိန် ရှင်းရန်)</p>
+        <p><strong>ငွေပေးချေမှု:</strong> KBZPay / WavePay / AYA Pay (09 784 965236) နှင့် COD</p>
+      </div>
+      <div>
+        <h3>📞 တိုက်ရိုက် ဆက်သွယ်ရန်</h3>
+        <p>အောက်ပါ ဖုန်းနံပါတ်ကို နှိပ်လိုက်ရင် ဖုန်းတန်းခေါ်ဆိုနိုင်ပါသည်။</p>
+        <div class="footer-links">
+          <a class="call-link" href="tel:09784965236">📞 ဖုန်းခေါ်ရန်: 09 784 965236</a>
+          <a class="page-link-btn" href="https://www.facebook.com/japan.direct.beauty.food" target="_blank" rel="noopener noreferrer">📘 Facebook Page</a>
+          <button type="button" class="page-link-btn" id="footerAppGuideBtn">📱 Home Screen App လမ်းညွှန်</button>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Bottom Navigation Bar: ပင်မ / အမျိုးအစား / ဈေးဝယ်လှည်း / ဝင်ရောက် -->
+  <nav class="bottom-nav" id="bottomNav" aria-label="Bottom Navigation">
+    <button type="button" class="bottom-nav-btn active" id="navHomeBtn">
+      <span class="nav-icon">🏠</span>
+      <span>ပင်မ</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" id="navCategoryBtn">
+      <span class="nav-icon">📂</span>
+      <span>အမျိုးအစား</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" id="navCartBtn">
+      <span class="nav-icon">🛒</span>
+      <span>ဈေးဝယ်လှည်း</span>
+      <span class="bottom-badge" id="bottomCartCount">0</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" id="navLoginBtn">
+      <span class="nav-icon">👤</span>
+      <span id="navLoginLabel">ဝင်ရောက်</span>
+    </button>
+  </nav>
+
+  <!-- Category Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop">
+    <aside class="drawer" id="catDrawer">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <strong style="color:var(--primary);font-size:0.95rem;">အမျိုးအစားများ</strong>
+        <button type="button" id="closeDrawerBtn" style="border:none;background:#f3f4f6;width:28px;height:28px;border-radius:8px;font-weight:700;cursor:pointer;">×</button>
+      </div>
+      <div id="drawerCatList" style="display:flex;flex-direction:column;gap:6px;"></div>
+    </aside>
+  </div>
+
+  <!-- Login / Customer Profile Modal -->
+  <div class="modal-backdrop" id="loginModal" aria-hidden="true">
+    <div class="modal">
+      <button type="button" class="modal-close" id="closeLoginModal" aria-label="Close">×</button>
+      <h2 style="font-size:1.05rem;color:var(--primary);margin-bottom:6px;">👤 ဝယ်သူအကောင့် ဝင်ရောက်ရန်</h2>
+      <p style="font-size:0.8rem;color:var(--muted);margin-bottom:10px;">အမည်၊ ဖုန်းနံပါတ်နှင့် ပို့ဆောင်ရမည့် လိပ်စာကို သိမ်းထားနိုင်ပြီး မှာယူသည့်အခါ အလိုအလျောက် ဖြည့်ပေးပါမယ်။</p>
+
+      <div class="form-group">
+        <label for="loginName">အမည် / Name *:</label>
+        <input id="loginName" type="text" placeholder="ဥပမာ - မသီတာ" />
+      </div>
+      <div class="form-group">
+        <label for="loginPhone">ဖုန်းနံပါတ် / Phone *:</label>
+        <input id="loginPhone" type="tel" placeholder="ဥပမာ - 09xxxxxxxxx" />
+      </div>
+      <div class="form-group">
+        <label for="loginAddress">ပို့ဆောင်ရမည့် လိပ်စာ / Delivery Address:</label>
+        <textarea id="loginAddress" rows="2" placeholder="မြို့နယ်၊ ရပ်ကွက်၊ လမ်း၊ အိမ်အမှတ်..."></textarea>
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="btn btn-primary" style="flex:1;" id="saveLoginBtn">✅ ဝင်ရောက်ပြီး သိမ်းမည်</button>
+        <button type="button" class="btn btn-outline" id="clearLoginBtn">ထွက်မည်</button>
+      </div>
+      <div class="status-msg" id="loginStatusMsg"></div>
+    </div>
+  </div>
+
+  <!-- App Guide Modal -->
+  <div class="modal-backdrop" id="appGuideModal" aria-hidden="true">
+    <div class="modal">
+      <button type="button" class="modal-close" id="closeAppGuideModal" aria-label="Close">×</button>
+      <h2 style="font-size:1.05rem;color:var(--primary);margin-bottom:10px;">📱 ဖုန်းမျက်နှာပြင်မှာ App အနေနဲ့ တင်ထားနည်း</h2>
+
+      <div class="info-block">
+        <strong>iPhone (Safari Browser)</strong>
+        <div>၁။ ဝဘ်ဆိုက်လင့်ခ်ကို Safari ထဲ ဖွင့်ပါ။<br />
+        ၂။ အောက်ဘက်ရှိ Share ခလုတ် (⬆️) ကို နှိပ်ပါ။<br />
+        ၃။ <strong>"Add to Home Screen"</strong> ကို ရွေးပြီး <strong>Add</strong> နှိပ်လိုက်ရင် ဖုန်း Screen မှာ App icon အနေနဲ့ တန်းပေါ်ပါမယ်။</div>
+      </div>
+
+      <div class="info-block">
+        <strong>Android (Chrome Browser)</strong>
+        <div>၁။ ဝဘ်ဆိုက်လင့်ခ်ကို Chrome ထဲ ဖွင့်ပါ။<br />
+        ၂။ ညာဘက်အပေါ်ထောင့်ရှိ အစက်သုံးစက် (⋮) ကို နှိပ်ပါ။<br />
+        ၃။ <strong>"Add to Home screen"</strong> သို့မဟုတ် <strong>"Install app"</strong> ကို နှိပ်ပြီး ဖုန်းမျက်နှာပြင်မှာ App လို ဖွင့်သုံးနိုင်ပါတယ်။</div>
+      </div>
+
+      <div class="info-block">
+        <strong>အကျိုးကျေးဇူး</strong>
+        <div>ဖုန်း Home Screen ပေါ်က icon ကို တစ်ချက်နှိပ်ရုံနဲ့ Browser address bar မပါဘဲ App တစ်ခုလို အမြန်ဖွင့်ကြည့်နိုင်ပြီး မှာယူနိုင်ပါတယ်။</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick View Modal -->
+  <div class="modal-backdrop" id="productModal" aria-hidden="true">
+    <div class="modal">
+      <button type="button" class="modal-close" id="closeProductModal" aria-label="Close">×</button>
+      <div id="productModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Cart, Checkout & Receipt Modal -->
+  <div class="modal-backdrop" id="cartModal" aria-hidden="true">
+    <div class="modal">
+      <button type="button" class="modal-close" id="closeCartModal" aria-label="Close">×</button>
+      <h2 style="font-size:1.05rem;color:var(--primary);margin-bottom:8px;">🛒 ဈေးဝယ်ခြင်းနှင့် မှာယူမှုပုံစံ</h2>
+      <div id="cartItemsList"></div>
+      <div style="display:flex;justify-content:space-between;font-weight:800;font-size:0.98rem;color:var(--primary);padding:10px 0;">
+        <span>စုစုပေါင်း ကျသင့်ငွေ</span>
+        <span id="cartTotalAmount">0 ကျပ်</span>
+      </div>
+
+      <div class="form-group">
+        <label for="cusName">ဝယ်သူအမည် / Name *:</label>
+        <input id="cusName" type="text" placeholder="ဥပမာ - မသီတာ" />
+      </div>
+      <div class="form-group">
+        <label for="cusPhone">ဖုန်းနံပါတ် / Phone *:</label>
+        <input id="cusPhone" type="tel" placeholder="ဥပမာ - 09xxxxxxxxx" />
+      </div>
+      <div class="form-group">
+        <label for="payMethod">ငွေပေးချေမှုနည်းလမ်း / Payment Method *:</label>
+        <select id="payMethod">
+          <option value="KBZPay">KBZPay</option>
+          <option value="WavePay">WavePay</option>
+          <option value="AYA Pay">AYA Pay</option>
+          <option value="COD">အိမ်အရောက်ငွေရှင်း (COD)</option>
+        </select>
+      </div>
+
+      <div id="payDetailsBox" style="display: none; border: 1px solid #ccc; padding: 12px; margin: 10px 0; border-radius: 6px; background: #fff;">
+        <p><strong>ငွေပေးချေရန် အကောင့်နံပါတ်:</strong> 09 784 965236</p>
+        <p>KBZPay / WavePay / AYA Pay ဖြင့် လွှဲပြီးနောက် ငွေလွှဲ Screenshot ပုံကို ထည့်ပေးပါ။</p>
+        <p style="margin: 6px 0 10px; font-weight: 600;">* ကျသင့်မည့် Delivery ခကို ပစ္စည်းရောက်ရှိချိန်တွင် ရှင်းပေးပါရန်။</p>
+
+        <div class="form-group" style="margin-bottom: 0;">
+          <label for="paymentScreenshot">ငွေလွှဲ Screenshot ပုံ ထည့်ရန် *:</label>
+          <input type="file" id="paymentScreenshot" name="paymentScreenshot" accept="image/*" style="display: none;" />
+
+          <div id="screenshotDropBox" style="display: flex; align-items: center; gap: 12px; padding: 12px; border: 1.5px dashed #8b1e3f; border-radius: 10px; background-color: #fff8f6; cursor: pointer;">
+            <div style="width: 44px; height: 44px; border-radius: 10px; background-color: #f7e6eb; color: #8b1e3f; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0;">
+              🖼️
+            </div>
+            <div style="flex: 1; min-width: 0;">
+              <div style="font-size: 13px; font-weight: 700; color: #8b1e3f;">📷 Screenshot ပုံ ရွေးရန်</div>
+              <div id="screenshotFileName" style="font-size: 13px; color: #6b5c61; word-break: break-all; margin-top: 2px;">ပုံ မရွေးရသေးပါ</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="cusAddress">ပို့ဆောင်ရမည့် လိပ်စာ / Delivery Address *:</label>
+        <textarea id="cusAddress" rows="2" placeholder="မြို့နယ်၊ ရပ်ကွက်၊ လမ်း၊ အိမ်အမှတ်..."></textarea>
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="btn btn-primary" style="flex:1;" id="submitOrderBtn">✅ မှာယူမှု တင်မည် (Receipt ထုတ်မည်)</button>
+        <a class="btn btn-outline" href="https://www.facebook.com/japan.direct.beauty.food" target="_blank" rel="noopener noreferrer">📘 Page</a>
+      </div>
+      <div class="status-msg" id="orderStatusMsg"></div>
+      <div id="checkoutReceiptBox"></div>
+    </div>
+  </div>
+
+  <script>
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx5ttSw0_j0HArRxqL5SQ2Rt_gYSASWT5xd1nP9sKgKIqN6-THWoEh_-Q6N3qG_g80j1Q/exec";
+    const USER_STORAGE_KEY = "japan_direct_user_profile_v1";
+    const ORDERS_CACHE_KEY = "japan_direct_orders_cache_v1";
+
+    const SLIDE_IMAGES = [
+      "slide1.jpg.jpg",
+      "slide2.jpg",
+      "slide3.jpg",
+      "slide4.jpg",
+      "slide5.jpg",
+      "slide6.jpg"
+    ];
+
+    const INITIAL_PRODUCTS = [
+      { id: 1, itemCode: "item-01", file: "item-11.jpg.jpg", qty: 2, category: "Skincare", myName: "CICA & ALOE မျက်နှာ/ခန္ဓာကိုယ် ခရင်မ် (တစ်ဘူး)", enName: "CICA & ALOE Skin Cream (1 Tub, 200g)", priceMMK: 51288 },
+      { id: 2, itemCode: "item-02", file: "item-21.jpg.jpg", qty: 2, category: "Skincare", myName: "SANA ပဲနို့ နို့ရည် အစားထိုးထုပ် (တစ်ထုပ်)", enName: "SANA Nameraka Honpo Milky Lotion Refill (1 Pouch)", priceMMK: 46168 },
+      { id: 3, itemCode: "item-03", file: "item-17.jpg.jpg", qty: 1, category: "Skincare", myName: "SANA ပဲနို့ All-in-One ဂျယ်လ်ခရင်မ် (၆ မျိုးစုံ)", enName: "SANA Nameraka Honpo Rich All-in-One Gel Cream", priceMMK: 58168 },
+      { id: 4, itemCode: "item-04", file: "item-15.jpg.jpg", qty: 2, category: "Skincare", myName: "SANA ပဲနို့ အစိုဓာတ်ထိန်း ရေဓာတ်ရည်", enName: "SANA Nameraka Honpo Moist Lotion NC", priceMMK: 58808 },
+      { id: 5, itemCode: "item-05", file: "item-13.jpg.jpg", qty: 2, category: "Skincare", myName: "SANA ပဲနို့ နို့ရည် (တစ်ဘူး)", enName: "SANA Nameraka Honpo Milky Lotion NC", priceMMK: 49688 },
+      { id: 6, itemCode: "item-06", file: "item-18.jpg.jpg", qty: 1, category: "Skincare", myName: "SANA ပဲနို့ အစိုဓာတ်ပိတ် ခရင်မ်", enName: "SANA Nameraka Honpo Cream NC", priceMMK: 38488 },
+      { id: 7, itemCode: "item-07", file: "item-07.jpg.jpg", qty: 2, category: "Skincare", myName: "SANA ပဲနို့ အသားအရေထိန်း အစုံလိုက်", enName: "SANA Nameraka Honpo Skincare Set", priceMMK: 44088 },
+      { id: 8, itemCode: "item-08", file: "item-12.jpg.jpg", qty: 1, category: "Skincare", myName: "ဗီတာမင်စီ မျက်နှာကပ် မတ်စ်", enName: "Vitamin C Face Mask (VC-100)", priceMMK: 52728 },
+      { id: 9, itemCode: "item-09", file: "item-22.jpg.jpg", qty: 2, category: "Sun Care", myName: "WAKODO ကလေးသုံး နေရောင်ကာ နို့ရည် (တစ်ဘူး)", enName: "Wakodo Baby UV Care (Water Play)", priceMMK: 32248 },
+      { id: 10, itemCode: "item-10", file: "item-20.jpg.jpg", qty: 1, category: "Skincare", myName: "ဗီတာမင် မျက်ကွင်းညိုပျောက် ခရင်မ်", enName: "Enchante Vitamin Eye Cream", priceMMK: 45208 },
+      { id: 11, itemCode: "item-11", file: "item-23.jpg.jpg", qty: 1, category: "Skincare", myName: "RISM အစိုဓာတ်ထိန်း လိုးရှင်း", enName: "RISM Anyway Lotion Sweet", priceMMK: 53688 },
+      { id: 12, itemCode: "item-12", file: "item-08.jpg.jpg", qty: 1, category: "Skincare", myName: "RISM အသားအရေ ချောမွေ့ နို့ရည်", enName: "RISM Calming Milk Essence S", priceMMK: 45688 },
+      { id: 13, itemCode: "item-13", file: "item-14.jpg.jpg", qty: 1, category: "Sun Care", myName: "Ajuste နေရောင်ကာ စတစ် (Verbena အနံ့)", enName: "Ajuste UV Stick Verbena", priceMMK: 31128 },
+      { id: 14, itemCode: "item-14", file: "item-10.jpg.jpg", qty: 1, category: "Sun Care", myName: "Skin Aqua နေရောင်ကာ စပရေး", enName: "Skin Aqua Super Moisture UV Mist", priceMMK: 41528 },
+      { id: 15, itemCode: "item-15", file: "item-03.jpg.jpg", qty: 2, category: "Makeup", myName: "Oddtype နှုတ်ခမ်းဆိုးဆေး (တစ်ဘူး)", enName: "Oddtype Unseen Mirror Tint 156", priceMMK: 31128 },
+      { id: 16, itemCode: "item-16", file: "item-46.jpg.jpg", qty: 2, category: "Skincare", myName: "MILLE အသားအရေပြုပြင် ခရင်မ် (50g)", enName: "MILLE PDRN Cream 50g", priceMMK: 56728 },
+      { id: 17, itemCode: "item-17", file: "item-09.jpg.jpg", qty: 2, category: "Skincare", myName: "pdc သဘာဝ ခရင်မ် အက်ဆင့်", enName: "pdc Pure Natural Balancing Cream Essence", priceMMK: 36728 },
+      { id: 18, itemCode: "item-18", file: "item-05.jpg.jpg", qty: 2, category: "Skincare", myName: "pdc အသားဖြူ အက်ဆင့်", enName: "pdc Pure Natural Brightening Essence", priceMMK: 52728 },
+      { id: 19, itemCode: "item-19", file: "item-44.jpg.jpg", qty: 2, category: "Sun Care", myName: "Suncut အသားရောင်တင် နေရောင်ကာ", enName: "Suncut Tone Up UV Essence", priceMMK: 53048 },
+      { id: 20, itemCode: "item-20", file: "item-02.jpg.jpg", qty: 2, category: "Makeup", myName: "TOCOBO နှုတ်ခမ်းအဆီ (တစ်ဘူး)", enName: "TOCOBO JBP Lip Oil 05", priceMMK: 31128 },
+      { id: 21, itemCode: "item-21", file: "item-01.jpg.jpg", qty: 2, category: "Sun Care", myName: "Ohana Mahaalo နေရောင်ကာ နို့ရည်", enName: "Ohana Mahaalo Tone Up UV Milk", priceMMK: 34488 },
+      { id: 22, itemCode: "item-22", file: "item-16.jpg.jpg", qty: 1, category: "Sun Care", myName: "SAVON & CO. နေရောင်ကာ စတစ် (Bath အနံ့)", enName: "SAVON & CO. UV Stick Bath", priceMMK: 34648 },
+      { id: 23, itemCode: "item-23", file: "item-16.jpg.jpg", qty: 1, category: "Sun Care", myName: "SAVON & CO. နေရောင်ကာ စတစ် (Peach အနံ့)", enName: "SAVON & CO. UV Stick Peach", priceMMK: 34648 },
+      { id: 24, itemCode: "item-24", file: "item-06.jpg.jpg", qty: 3, category: "Makeup", myName: "FORENCOS ပါးနီ (အရောင် 01 / 05 / 09)", enName: "FORENCOS Pure Blusher (01 / 05 / 09)", priceMMK: 38168 },
+      { id: 25, itemCode: "item-25", file: "item-32.jpg.jpg", qty: 3, category: "Makeup", myName: "မျက်ခုံးတက်တူးဘောပင် (Charcoal)", enName: "Be-Mayu Tint Pen Charcoal", priceMMK: 53560 },
+      { id: 26, itemCode: "item-26", file: "item-31.jpg.jpg", qty: 2, category: "Skincare", myName: "အရေးအကြောင်းပျောက် ဆေးဖက်ဝင် အက်ဆင့်", enName: "Educe Beaute Medicated Wrinkle Care Serum", priceMMK: 59128 },
+      { id: 27, itemCode: "item-27", file: "item-40.jpg.jpg", qty: 2, category: "Skincare", myName: "Exosome မျက်လုံးကပ် မတ်စ် (အဖြူ)", enName: "Exosome Science Eye Sheet White", priceMMK: 59928 },
+      { id: 28, itemCode: "item-28", file: "item-34.jpg.jpg", qty: 2, category: "Makeup", myName: "CICA ပါဝင်သော BB ခရင်မ်", enName: "CICA BB Perfection Cream", priceMMK: 46328 },
+      { id: 29, itemCode: "item-29", file: "item-39.jpg.jpg", qty: 1, category: "Makeup", myName: "MILY BB ခရင်မ် (Light Ochre)", enName: "MILY BB Cream Light Ochre", priceMMK: 39288 },
+      { id: 30, itemCode: "item-30", file: "item-39.jpg.jpg", qty: 1, category: "Makeup", myName: "MILY BB ခရင်မ် (Ochre)", enName: "MILY BB Cream Ochre", priceMMK: 39288 },
+      { id: 31, itemCode: "item-31", file: "item-38.jpg.jpg", qty: 2, category: "Makeup", myName: "Stem Cell ပါဝင်သော UV မျက်နှာလိမ်းပေါင်ဒါ (Light)", enName: "EV Stem Cell UV Face Powder Light", priceMMK: 52088 },
+      { id: 32, itemCode: "item-32", file: "item-29.jpg.jpg", qty: 2, category: "Skincare", myName: "Retinol မိတ်ကပ်ဖျက် မျက်နှာသစ်ဆေး", enName: "Platinum Label Retinol Cleansing Wash", priceMMK: 59768 },
+      { id: 33, itemCode: "item-33", file: "item-27.jpg.jpg", qty: 2, category: "Skincare", myName: "ဗီတာမင်စီ အင်ဇိုင်း မိတ်ကပ်ဖျက်ဂျယ်လ်", enName: "cyclear Vitamin C Enzyme Cleansing Gel", priceMMK: 57208 },
+      { id: 34, itemCode: "item-34", file: "item-33.jpg.jpg", qty: 2, category: "Makeup", myName: "EVERYYOU တာရှည်ခံ BB ခရင်မ် (Light Ochre)", enName: "EVERYYOU Long Fit BB Cream Light Ochre", priceMMK: 46328 },
+      { id: 35, itemCode: "item-35", file: "item-45.jpg.jpg", qty: 2, category: "Skincare", myName: "မီးသွေးနှင့် အင်ဇိုင်း မျက်နှာသစ်ဆေး", enName: "chacol Charcoal & Enzyme Facial Foam", priceMMK: 42328 },
+      { id: 36, itemCode: "item-36", file: "item-43.jpg.jpg", qty: 1, category: "Skincare", myName: "ပဲနို့ အိုင်ဆိုဖလေဗုန်း မျက်နှာသစ်ဆေး", enName: "Shikioriori Soy Milk Isoflavone Facial Foam", priceMMK: 45688 },
+      { id: 37, itemCode: "item-37", file: "item-24.jpg.jpg", qty: 2, category: "Skincare", myName: "MILLE အသားအရေထိန်း အက်ဆင့်", enName: "MILLE Serum Essence", priceMMK: 60248 },
+      { id: 38, itemCode: "item-38", file: "item-36.jpg.jpg", qty: 2, category: "Skincare", myName: "ကံ့ကော်/金木犀 အနံ့ မျက်နှာသစ်ဆေး", enName: "The Aminorun Osmanthus Facial Foam", priceMMK: 42328 },
+      { id: 39, itemCode: "item-39", file: "item-25.jpg.jpg", qty: 2, category: "Makeup", myName: "အစိုဓာတ်ထိန်း မိတ်ကပ်အောက်ခံ 01", enName: "Airy Touch Add Moist Base 01", priceMMK: 42808 },
+      { id: 40, itemCode: "item-40", file: "item-35.jpg.jpg", qty: 2, category: "Skincare", myName: "Kireyeah မိတ်ကပ်ဖျက်ဂျယ်လ် (200g)", enName: "Kireyeah Cleansing Gel 200g", priceMMK: 59448 },
+      { id: 41, itemCode: "item-41", file: "item-26.jpg.jpg", qty: 2, category: "Skincare", myName: "MILLE BIO ပရီမီယမ် နို့ရည်လိုးရှင်း", enName: "MILLE BIO Lactic Acid Premium Milky Lotion", priceMMK: 66808 },
+      { id: 42, itemCode: "item-42", file: "item-28.jpg.jpg", qty: 2, category: "Skincare", myName: "MILLE ရက်တီနော အက်ဆင့် (55ml)", enName: "MILLE Retinol Serum 55ml", priceMMK: 61368 },
+      { id: 43, itemCode: "item-43", file: "item-45.jpg.jpg", qty: 2, category: "Skincare", myName: "Vita Tank ခန္ဓာကိုယ်နှင့် မျက်နှာလိမ်းဂျယ်လ်", enName: "Vita Tank Body & Face Gel", priceMMK: 53528 },
+      { id: 44, itemCode: "item-44", file: "item-30.jpg.jpg", qty: 2, category: "Skincare", myName: "ဗီတာမင် ၂၀ အက်ဆင့်", enName: "Vitacos 20 Serum", priceMMK: 41528 },
+      { id: 45, itemCode: "item-45", file: "item-41.jpg.jpg", qty: 2, category: "Skincare", myName: "Je l'aime iP ဆံသားပြုပြင် အဆီ (Hair Oil)", enName: "Je l'aime iP Thalasso Repair Cuticle Bond Oil", priceMMK: 46008 }
+    ];
+
+    let PRODUCTS = INITIAL_PRODUCTS.map(p => ({ ...p }));
+
+    const trackEl = document.getElementById("showcaseTrack");
+    const dotsEl = document.getElementById("slideDots");
+    const showcaseWrap = document.getElementById("showcaseWrap");
+    let slideIndex = 0;
+    let slideTimer = null;
+
+    function renderSlides() {
+      trackEl.innerHTML = SLIDE_IMAGES.map((src, i) => `
+        <div class="showcase-slide">
+          <img src="${src}" alt="Highlight ${i + 1}" />
+        </div>
+      `).join("");
+
+      dotsEl.innerHTML = SLIDE_IMAGES.map((_, i) => `
+        <button type="button" class="slide-dot ${i === 0 ? "active" : ""}" data-dot="${i}" aria-label="Slide ${i + 1}"></button>
+      `).join("");
+
+      dotsEl.querySelectorAll(".slide-dot").forEach(btn => {
+        btn.addEventListener("click", () => goToSlide(Number(btn.dataset.dot)));
+      });
+      updateSlidePosition();
+    }
+
+    function updateSlidePosition() {
+      trackEl.style.transform = `translateX(-${slideIndex * 100}%)`;
+      dotsEl.querySelectorAll(".slide-dot").forEach((dot, i) => {
+        dot.classList.toggle("active", i === slideIndex);
+      });
+    }
+
+    function goToSlide(idx) {
+      const total = SLIDE_IMAGES.length;
+      slideIndex = ((idx % total) + total) % total;
+      updateSlidePosition();
+    }
+
+    function startAutoSlide() {
+      stopAutoSlide();
+      slideTimer = setInterval(() => goToSlide(slideIndex + 1), 3500);
+    }
+
+    function stopAutoSlide() {
+      if (slideTimer) {
+        clearInterval(slideTimer);
+        slideTimer = null;
+      }
+    }
+
+    document.getElementById("prevSlideBtn").addEventListener("click", () => {
+      goToSlide(slideIndex - 1);
+      startAutoSlide();
+    });
+    document.getElementById("nextSlideBtn").addEventListener("click", () => {
+      goToSlide(slideIndex + 1);
+      startAutoSlide();
+    });
+    showcaseWrap.addEventListener("mouseenter", stopAutoSlide);
+    showcaseWrap.addEventListener("mouseleave", startAutoSlide);
+
+    const CATEGORIES = ["အားလုံး", "Skincare", "Sun Care", "Makeup"];
+    let activeCategory = "အားလုံး";
+    let searchQuery = "";
+    let cart = [];
+    let selectedScreenshot = { base64: "", name: "", mimeType: "" };
+
+    const gridEl = document.getElementById("productGrid");
+    const drawerBackdrop = document.getElementById("drawerBackdrop");
+    const drawerCatList = document.getElementById("drawerCatList");
+    const activeCatLabel = document.getElementById("activeCategoryLabel");
+    const appGuideModal = document.getElementById("appGuideModal");
+    const productModal = document.getElementById("productModal");
+    const productModalBody = document.getElementById("productModalBody");
+    const cartModal = document.getElementById("cartModal");
+    const loginModal = document.getElementById("loginModal");
+    const loginStatusMsg = document.getElementById("loginStatusMsg");
+    const payMethodEl = document.getElementById("payMethod");
+    const payDetailsBox = document.getElementById("payDetailsBox");
+    const screenshotInput = document.getElementById("paymentScreenshot");
+    const screenshotDropBox = document.getElementById("screenshotDropBox");
+    const screenshotFileName = document.getElementById("screenshotFileName");
+    const statusMsgEl = document.getElementById("orderStatusMsg");
+
+    const navHomeBtn = document.getElementById("navHomeBtn");
+    const navCategoryBtn = document.getElementById("navCategoryBtn");
+    const navCartBtn = document.getElementById("navCartBtn");
+    const navLoginBtn = document.getElementById("navLoginBtn");
+    const navLoginLabel = document.getElementById("navLoginLabel");
+
+    function setActiveBottomNav(activeBtn) {
+      [navHomeBtn, navCategoryBtn, navCartBtn, navLoginBtn].forEach(btn => {
+        btn.classList.toggle("active", btn === activeBtn);
+      });
+    }
+
+    function getSavedUser() {
+      try {
+        return JSON.parse(localStorage.getItem(USER_STORAGE_KEY) || "null");
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function applySavedUserToUI() {
+      const user = getSavedUser();
+      if (user && user.name) {
+        navLoginLabel.textContent = user.name;
+        const cusNameEl = document.getElementById("cusName");
+        const cusPhoneEl = document.getElementById("cusPhone");
+        const cusAddressEl = document.getElementById("cusAddress");
+        if (cusNameEl && !cusNameEl.value) cusNameEl.value = user.name;
+        if (cusPhoneEl && !cusPhoneEl.value && user.phone) cusPhoneEl.value = user.phone;
+        if (cusAddressEl && !cusAddressEl.value && user.address) cusAddressEl.value = user.address;
+      } else {
+        navLoginLabel.textContent = "ဝင်ရောက်";
+      }
+    }
+
+    function formatMMK(num) {
+      return Number(num || 0).toLocaleString("en-US") + " ကျပ်";
+    }
+
+    function togglePayDetails() {
+      const val = payMethodEl.value;
+      payDetailsBox.style.display = (val === "KBZPay" || val === "WavePay" || val === "AYA Pay") ? "block" : "none";
+    }
+
+    payMethodEl.addEventListener("change", togglePayDetails);
+    togglePayDetails();
+
+    screenshotDropBox.addEventListener("click", () => screenshotInput.click());
+
+    screenshotInput.addEventListener("change", () => {
+      const file = screenshotInput.files && screenshotInput.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const result = String(reader.result || "");
+        const commaIdx = result.indexOf(",");
+        selectedScreenshot = {
+          base64: commaIdx > -1 ? result.slice(commaIdx + 1) : "",
+          name: file.name,
+          mimeType: file.type || "image/png"
+        };
+        screenshotFileName.textContent = file.name;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function addToCart(id) {
+      const prod = PRODUCTS.find(x => x.id === id);
+      if (!prod || Number(prod.qty) <= 0) {
+        alert("ဤပစ္စည်းမှာ လက်ကျန်ပြတ်နေပါသည် (Out of Stock)။");
+        return;
+      }
+      const item = cart.find(x => x.id === id);
+      const currentCount = item ? item.count : 0;
+      if (currentCount + 1 > Number(prod.qty)) {
+        alert("လက်ကျန်အရေအတွက် (" + prod.qty + " ခု) ထက် ပိုထည့်၍ မရပါ။");
+        return;
+      }
+      if (item) item.count += 1;
+      else cart.push({ id, count: 1 });
+      updateCartBadge();
+    }
+
+    function changeCartQty(id, delta) {
+      const prod = PRODUCTS.find(x => x.id === id);
+      const idx = cart.findIndex(x => x.id === id);
+      if (idx === -1) return;
+      const nextCount = cart[idx].count + delta;
+      if (nextCount <= 0) {
+        cart.splice(idx, 1);
+      } else if (prod && nextCount > Number(prod.qty)) {
+        alert("လက်ကျန် " + prod.qty + " ခုသာ ရှိပါသည်။");
+        return;
+      } else {
+        cart[idx].count = nextCount;
+      }
+      updateCartBadge();
+      renderCartModal();
+    }
+
+    function updateCartBadge() {
+      const total = cart.reduce((s, x) => s + x.count, 0);
+      document.getElementById("headerCartCount").textContent = total;
+      document.getElementById("bottomCartCount").textContent = total;
+    }
+
+    function renderDrawerCategories() {
+      drawerCatList.innerHTML = CATEGORIES.map(cat =>
+        `<button type="button" class="drawer-cat-btn ${cat === activeCategory ? "active" : ""}" data-cat="${cat}">${cat}</button>`
+      ).join("");
+      drawerCatList.querySelectorAll(".drawer-cat-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.cat;
+          activeCatLabel.textContent = "အမျိုးအစား: " + activeCategory;
+          renderDrawerCategories();
+          renderGrid();
+          drawerBackdrop.classList.remove("open");
+          setActiveBottomNav(navHomeBtn);
+        });
+      });
+    }
+
+    function renderGrid() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = PRODUCTS.filter(p => {
+        const matchCat = activeCategory === "အားလုံး" || p.category === activeCategory;
+        const matchText = !q ||
+          p.itemCode.toLowerCase().includes(q) ||
+          p.myName.toLowerCase().includes(q) ||
+          p.enName.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
+
+      if (!filtered.length) {
+        gridEl.innerHTML = `<p style="grid-column:1/-1;text-align:center;padding:28px;color:#6b7280;">ရှာဖွေမှုနှင့် ကိုက်ညီသော ပစ္စည်း မတွေ့ပါ။</p>`;
+        return;
+      }
+
+      gridEl.innerHTML = filtered.map(p => {
+        const outOfStock = Number(p.qty) <= 0;
+        return `
+          <article class="card ${outOfStock ? "out-of-stock" : ""}" data-id="${p.id}">
+            <div class="thumb-wrap">
+              <span class="qty-badge ${outOfStock ? "out" : ""}">${outOfStock ? "Out of Stock" : "ကျန် " + p.qty}</span>
+              <img src="${p.file}" alt="${p.enName}" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <span class="item-code">${p.itemCode} · ${p.category}</span>
+              <div class="title-my">${p.myName}</div>
+              <div class="title-en">${p.enName}</div>
+              <div class="price">${formatMMK(p.priceMMK)}</div>
+              <button type="button" class="add-btn" data-add="${p.id}" ${outOfStock ? "disabled" : ""}>
+                ${outOfStock ? "ပစ္စည်းပြတ် (Out of Stock)" : "+ ဈေးဝယ်ခြင်းထဲ ထည့်မယ်"}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      gridEl.querySelectorAll(".card").forEach(card => {
+        card.addEventListener("click", e => {
+          if (e.target.closest(".add-btn")) return;
+          openProductModal(Number(card.dataset.id));
+        });
+      });
+
+      gridEl.querySelectorAll(".add-btn").forEach(btn => {
+        btn.addEventListener("click", e => {
+          e.stopPropagation();
+          addToCart(Number(btn.dataset.add));
+        });
+      });
+    }
+
+    function openProductModal(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+      const outOfStock = Number(p.qty) <= 0;
+      productModalBody.innerHTML = `
+        <img class="modal-img" src="${p.file}" alt="${p.enName}" />
+        <div class="item-code">${p.itemCode} · ${p.category} · ${outOfStock ? "ပစ္စည်းပြတ် (Out of Stock)" : "လက်ကျန် " + p.qty + " ခု"}</div>
+        <h2 style="font-size:1.05rem;margin-top:2px;">${p.myName}</h2>
+        <div style="color:#6b7280;font-size:0.86rem;">${p.enName}</div>
+        <div class="modal-price">${formatMMK(p.priceMMK)}</div>
+        <button type="button" class="btn btn-primary" style="width:100%;margin-bottom:12px;" id="modalAddBtn" ${outOfStock ? "disabled" : ""}>
+          ${outOfStock ? "ပစ္စည်းပြတ်နေပါသည် (Out of Stock)" : "🛒 ဈေးဝယ်ခြင်းထဲ ထည့်မယ်"}
+        </button>
+
+        <div class="info-block">
+          <strong>ဂျပန်တိုက်ရိုက် အာမခံ / Japan Direct Authenticity</strong>
+          <div>ဂျပန်ဈေးကွက်မှ တိုက်ရိုက် ဝယ်ယူထားသော ပစ္စည်းဖြစ်ပြီး လက်ကျန်အရေအတွက်ကို Google Sheet နှင့် တိုက်ရိုက် ချိတ်ဆက်ထားပါသည်။</div>
+        </div>
+
+        <div class="info-block">
+          <strong>အသုံးပြုပုံနှင့် ဓာတ်မတည့်မှု သတိပြုရန် / Usage &amp; Caution</strong>
+          <div>အသားအရေပေါ် ညင်သာစွာ လိမ်းသုံးပါ။ ယားယံခြင်း၊ နီမြန်းခြင်း ဖြစ်ပေါ်ပါက ဆက်လက်မသုံးဘဲ ရပ်နားပါ။</div>
         </div>
       `;
-      document.getElementById("modalAddBtn").addEventListener("click", () => {
-        addToCart(p.id);
-        productModal.classList.remove("open");
-      });
+      const addBtn = document.getElementById("modalAddBtn");
+      if (!outOfStock && addBtn) {
+        addBtn.addEventListener("click", () => {
+          addToCart(p.id);
+          productModal.classList.remove("open");
+        });
+      }
       productModal.classList.add("open");
     }
 
@@ -1625,7 +2973,7 @@
         return `
           <div class="cart-item">
             <div style="flex:1;">
-              <div style="font-weight:700;">${p.myName}</div>
+              <div style="font-weight:700;">${p.myName} <small>(${p.itemCode})</small></div>
               <div style="font-size:0.74rem;color:#6b7280;">${formatMMK(p.priceMMK)} × ${item.count} = ${formatMMK(sub)}</div>
             </div>
             <div class="qty-ctrl">
@@ -1644,6 +2992,50 @@
       listEl.querySelectorAll("[data-inc]").forEach(b =>
         b.addEventListener("click", () => changeCartQty(Number(b.dataset.inc), 1))
       );
+    }
+
+    function buildReceiptHTML(order, showCancelBtn) {
+      const isCancelled = String(order.status || "").toLowerCase() === "cancelled";
+      const rows = (order.items || []).map(it => `
+        <div class="receipt-row">
+          <span>${it.myName} (${it.itemCode}) × ${it.qty}</span>
+          <span>${formatMMK(it.lineTotalMMK)}</span>
+        </div>
+      `).join("");
+
+      return `
+        <div class="receipt-card">
+          <div class="receipt-row" style="font-weight:800;color:var(--primary);">
+            <span>🧾 RECEIPT / ဘောင်ချာ</span>
+            <span style="color:${isCancelled ? "#b91c1c" : "#15803d"};">${order.status}</span>
+          </div>
+          <div class="receipt-row"><span>Order Code:</span><strong>${order.orderCode}</strong></div>
+          <div class="receipt-row"><span>ရက်စွဲ/အချိန်:</span><span>${order.createdAt || ""}</span></div>
+          <div class="receipt-row"><span>ဝယ်သူ:</span><span>${order.customerName} (${order.phone})</span></div>
+          <div class="receipt-row"><span>ငွေချေနည်း:</span><span>${order.paymentMethod}</span></div>
+          <div class="receipt-row"><span>လိပ်စာ:</span><span>${order.address}</span></div>
+          <hr style="border:none;border-top:1px dashed #d1d5db;margin:6px 0;" />
+          ${rows}
+          <hr style="border:none;border-top:1px dashed #d1d5db;margin:6px 0;" />
+          <div class="receipt-row" style="font-weight:800;font-size:0.9rem;color:var(--primary);">
+            <span>စုစုပေါင်း ကျသင့်ငွေ</span>
+            <span>${formatMMK(order.totalMMK)}</span>
+          </div>
+          ${(showCancelBtn && !isCancelled) ? `
+            <button type="button" class="btn btn-danger" style="width:100%;margin-top:10px;" onclick="cancelOrder('${order.orderCode}')">
+              ❌ Order Cancel လုပ်မည် (Stock ပြန်ပေါင်းမည်)
+            </button>
+          ` : ""}
+        </div>
+      `;
+    }
+
+    function cacheOrderLocal(order) {
+      try {
+        const map = JSON.parse(localStorage.getItem(ORDERS_CACHE_KEY) || "{}");
+        map[order.orderCode.toUpperCase()] = order;
+        localStorage.setItem(ORDERS_CACHE_KEY, JSON.stringify(map));
+      } catch (e) {}
     }
 
     function openCartModal() {
@@ -1728,55 +3120,132 @@
         return;
       }
 
-      const productSummary = cart.map(item => {
+      const itemsPayload = cart.map(item => {
         const p = PRODUCTS.find(x => x.id === item.id);
-        return `${p.enName} (${p.myName}) x${item.count}`;
-      }).join(", ");
-
-      const totalQty = cart.reduce((s, x) => s + x.count, 0);
-      const totalAmount = cart.reduce((s, x) => {
-        const p = PRODUCTS.find(prod => prod.id === x.id);
-        return s + (p.priceMMK * x.count);
-      }, 0);
-
-      const formData = new URLSearchParams();
-      formData.append("name", name);
-      formData.append("phone", phone);
-      formData.append("product", productSummary);
-      formData.append("quantity", String(totalQty));
-      formData.append("total", String(totalAmount));
-      formData.append("paymentMethod", paymentMethod);
-      formData.append("address", address);
-      if (selectedScreenshot.base64) {
-        formData.append("screenshotBase64", selectedScreenshot.base64);
-        formData.append("screenshotName", selectedScreenshot.name);
-        formData.append("screenshotMimeType", selectedScreenshot.mimeType);
-      }
+        return {
+          itemCode: p.itemCode,
+          myName: p.myName,
+          enName: p.enName,
+          qty: item.count,
+          priceMMK: p.priceMMK,
+          lineTotalMMK: p.priceMMK * item.count
+        };
+      });
 
       const submitBtn = document.getElementById("submitOrderBtn");
       submitBtn.disabled = true;
       submitBtn.textContent = "⏳ ပို့နေပါသည်...";
 
       try {
-        await fetch(APPS_SCRIPT_URL, {
+        const res = await fetch(APPS_SCRIPT_URL, {
           method: "POST",
-          mode: "no-cors",
-          body: formData
+          body: JSON.stringify({
+            action: "createOrder",
+            customerName: name,
+            phone: phone,
+            paymentMethod: paymentMethod,
+            address: address,
+            items: itemsPayload,
+            screenshotBase64: selectedScreenshot.base64 || "",
+            screenshotName: selectedScreenshot.name || "",
+            screenshotMimeType: selectedScreenshot.mimeType || ""
+          })
         });
-        showStatus("မှာယူမှုကို Google Sheet သို့ ပို့ပြီးပါပြီ။ Page Chat တွင်လည်း ဆက်သွယ်နိုင်ပါသည်။", false);
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.message || "မှာယူမှု မအောင်မြင်ပါ။");
+
+        const ord = data.order;
+        cacheOrderLocal(ord);
+        itemsPayload.forEach(it => {
+          const prod = PRODUCTS.find(x => x.itemCode === it.itemCode);
+          if (prod) prod.qty = Math.max(0, Number(prod.qty) - Number(it.qty));
+        });
+
         cart = [];
         selectedScreenshot = { base64: "", name: "", mimeType: "" };
         screenshotFileName.textContent = "ပုံ မရွေးရသေးပါ";
         screenshotInput.value = "";
         updateCartBadge();
         renderCartModal();
+        renderGrid();
+
+        showStatus("မှာယူမှု အောင်မြင်ပါပြီ။ Order Code: " + ord.orderCode, false);
+        document.getElementById("checkoutReceiptBox").innerHTML = buildReceiptHTML(ord, true);
+        document.getElementById("lookupOrderInput").value = ord.orderCode;
+        document.getElementById("lookupReceiptResult").innerHTML = buildReceiptHTML(ord, true);
       } catch (err) {
         showStatus("ပို့ရာတွင် အခက်အခဲရှိပါသည်: " + err.message, true);
       } finally {
         submitBtn.disabled = false;
-        submitBtn.textContent = "✅ မှာယူမှု တင်မည် (Sheet သို့ ပို့မည်)";
+        submitBtn.textContent = "✅ မှာယူမှု တင်မည် (Receipt ထုတ်မည်)";
       }
     });
+
+    async function lookupOrderByCode() {
+      const code = (document.getElementById("lookupOrderInput").value || "").trim().toUpperCase();
+      const box = document.getElementById("lookupReceiptResult");
+      if (!code) {
+        box.innerHTML = `<p style="color:#b91c1c;font-size:0.82rem;margin-top:8px;">Order Code ထည့်သွင်းပေးပါ။</p>`;
+        return;
+      }
+      box.innerHTML = `<p style="font-size:0.82rem;margin-top:8px;">ရှာဖွေနေပါသည်...</p>`;
+
+      try {
+        const res = await fetch(APPS_SCRIPT_URL + "?action=lookupOrder&code=" + encodeURIComponent(code));
+        const data = await res.json();
+        if (!data.ok) {
+          box.innerHTML = `<p style="color:#b91c1c;font-size:0.82rem;margin-top:8px;">${data.message}</p>`;
+          return;
+        }
+        cacheOrderLocal(data.order);
+        box.innerHTML = buildReceiptHTML(data.order, true);
+      } catch (err) {
+        box.innerHTML = `<p style="color:#b91c1c;font-size:0.82rem;margin-top:8px;">ရှာဖွေမှု အမှား: ${err.message}</p>`;
+      }
+    }
+
+    async function cancelOrder(orderCode) {
+      if (!confirm("Order (" + orderCode + ") ကို Cancel လုပ်ပြီး လက်ကျန်ပစ္စည်းများ ပြန်ပေါင်းမှာ သေချာပါသလား?")) return;
+      try {
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify({ action: "cancelOrder", orderCode: orderCode })
+        });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.message);
+        alert(data.message);
+        cacheOrderLocal(data.order);
+        await syncProductsFromSheet(false);
+        document.getElementById("lookupReceiptResult").innerHTML = buildReceiptHTML(data.order, false);
+        document.getElementById("checkoutReceiptBox").innerHTML = buildReceiptHTML(data.order, false);
+      } catch (err) {
+        alert("Cancel လုပ်ရာတွင် အခက်အခဲရှိပါသည်: " + err.message);
+      }
+    }
+
+    async function syncProductsFromSheet(showNotice) {
+      try {
+        const res = await fetch(APPS_SCRIPT_URL + "?action=getProducts");
+        const data = await res.json();
+        if (data.ok && Array.isArray(data.products) && data.products.length > 0) {
+          data.products.forEach((sp, idx) => {
+            const localMatch = PRODUCTS.find(x => x.itemCode.toLowerCase() === String(sp.itemCode || "").toLowerCase()) || PRODUCTS[idx];
+            if (localMatch) {
+              localMatch.qty = Number(sp.qty || 0);
+              if (sp.priceMMK) localMatch.priceMMK = Number(sp.priceMMK);
+              if (sp.file) localMatch.file = sp.file;
+            }
+          });
+          renderGrid();
+          if (showNotice) alert("Google Sheet ထဲမှ လက်ကျန် Stock စာရင်း Update ဖြစ်သွားပါပြီ။");
+        }
+      } catch (err) {
+        if (showNotice) alert("Stock ပြန်စစ်ရာတွင် အခက်အခဲရှိပါသည်: " + err.message);
+      }
+    }
+
+    document.getElementById("lookupOrderBtn").addEventListener("click", lookupOrderByCode);
+    document.getElementById("refreshStockBtn").addEventListener("click", () => syncProductsFromSheet(true));
 
     navHomeBtn.addEventListener("click", () => {
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1854,6 +3323,7 @@
     renderGrid();
     updateCartBadge();
     applySavedUserToUI();
+    syncProductsFromSheet(false);
   </script>
 </body>
 </html>
