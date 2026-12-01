@@ -668,12 +668,6 @@
       margin-bottom: 2px;
       font-size: 0.8rem;
     }
-    .info-en {
-      color: var(--muted);
-      font-size: 0.76rem;
-      margin-top: 2px;
-    }
-
     .cart-item {
       display: flex;
       align-items: center;
@@ -754,7 +748,7 @@
   <header>
     <div class="header-brand">
       <button type="button" class="menu-toggle-btn" id="openCatDrawerBtn" aria-label="အမျိုးအစားများ ဖွင့်ရန်">☰</button>
-      <img src="japan_direct_logo2_cutout.png" alt="Japan Direct Logo" class="brand-logo" />
+      <img src="japan_direct_logo2_cutout.png" alt="Japan Direct Logo" class="brand-logo" onerror="this.style.display='none'" />
       <div class="brand-text">
         <h2>Japan direct Beauty &amp; food</h2>
         <p>ဂျပန်တိုက်ရိုက် အလှကုန်နှင့် စားသောက်ကုန်</p>
@@ -795,7 +789,7 @@
           <span>လွယ်ကူစွာ ငွေပေးချေ မှာယူနိုင်မှု</span>
         </div>
         <a href="https://www.facebook.com/japan.direct.beauty.food" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; margin-top: 4px; background: #ffffff; border: 1px solid #ecd4dd; border-radius: 12px; text-decoration: none; color: inherit; box-shadow: 0 1px 3px rgba(0,0,0,0.06);">
-          <img src="japan_direct_logo2_cutout.png" alt="Japan Direct Beauty & Food Logo" style="width: 46px; height: 46px; border-radius: 50%; object-fit: cover; flex-shrink: 0;">
+          <img src="japan_direct_logo2_cutout.png" alt="Japan Direct Beauty & Food Logo" style="width: 46px; height: 46px; border-radius: 50%; object-fit: cover; flex-shrink: 0;" onerror="this.style.display='none'" />
           <div>
             <strong style="display: block; color: #7a1c3b; font-size: 15px;">Japan Direct Beauty &amp; Food Page</strong>
             <span style="font-size: 13px; color: #555;">ဒီ Page မှာလည်း ဝယ်ယူအားပေးနိုင်ပါတယ် — နှိပ်ပြီး ကြည့်ရှုပါ</span>
@@ -1076,7 +1070,7 @@
     function renderSlides() {
       trackEl.innerHTML = SLIDE_IMAGES.map((src, i) => `
         <div class="showcase-slide">
-          <img src="${src}" alt="Highlight ${i + 1}" />
+          <img src="${src}" alt="Highlight ${i + 1}" onerror="this.src='japan_direct_logo2_cutout.png'" />
         </div>
       `).join("");
 
@@ -1276,10 +1270,10 @@
       const filtered = PRODUCTS.filter(p => {
         const matchCat = activeCategory === "အားလုံး" || p.category === activeCategory;
         const matchText = !q ||
-          p.itemCode.toLowerCase().includes(q) ||
-          p.myName.toLowerCase().includes(q) ||
-          p.enName.toLowerCase().includes(q) ||
-          p.category.toLowerCase().includes(q);
+          String(p.itemCode || "").toLowerCase().includes(q) ||
+          String(p.myName || "").toLowerCase().includes(q) ||
+          String(p.enName || "").toLowerCase().includes(q) ||
+          String(p.category || "").toLowerCase().includes(q);
         return matchCat && matchText;
       });
 
@@ -1294,7 +1288,7 @@
           <article class="card ${outOfStock ? "out-of-stock" : ""}" data-id="${p.id}">
             <div class="thumb-wrap">
               <span class="qty-badge ${outOfStock ? "out" : ""}">${outOfStock ? "Out of Stock" : "ကျန် " + p.qty}</span>
-              <img src="${p.file}" alt="${p.enName}" loading="lazy" />
+              <img src="${p.file}" alt="${p.enName}" loading="lazy" onerror="this.src='japan_direct_logo2_cutout.png'" />
             </div>
             <div class="card-body">
               <span class="item-code">${p.itemCode} · ${p.category}</span>
@@ -1329,7 +1323,7 @@
       if (!p) return;
       const outOfStock = Number(p.qty) <= 0;
       productModalBody.innerHTML = `
-        <img class="modal-img" src="${p.file}" alt="${p.enName}" />
+        <img class="modal-img" src="${p.file}" alt="${p.enName}" onerror="this.src='japan_direct_logo2_cutout.png'" />
         <div class="item-code">${p.itemCode} · ${p.category} · ${outOfStock ? "ပစ္စည်းပြတ် (Out of Stock)" : "လက်ကျန် " + p.qty + " ခု"}</div>
         <h2 style="font-size:1.05rem;margin-top:2px;">${p.myName}</h2>
         <div style="color:#6b7280;font-size:0.86rem;">${p.enName}</div>
@@ -1627,13 +1621,13 @@
       try {
         const res = await fetch(APPS_SCRIPT_URL + "?action=getProducts");
         const data = await res.json();
-        if (data.ok && Array.isArray(data.products) && data.products.length > 0) {
+        if (data && data.ok && Array.isArray(data.products) && data.products.length > 0) {
           data.products.forEach((sp, idx) => {
-            const localMatch = PRODUCTS.find(x => x.itemCode.toLowerCase() === String(sp.itemCode || "").toLowerCase()) || PRODUCTS[idx];
+            const localMatch = PRODUCTS.find(x => String(x.itemCode || "").toLowerCase() === String(sp.itemCode || "").toLowerCase()) || PRODUCTS[idx];
             if (localMatch) {
               localMatch.qty = Number(sp.qty || 0);
-              if (sp.priceMMK) localMatch.priceMMK = Number(sp.priceMMK);
-              if (sp.file) localMatch.file = sp.file;
+              if (Number(sp.priceMMK) > 0) localMatch.priceMMK = Number(sp.priceMMK);
+              if (sp.file) localMatch.file = String(sp.file).trim();
             }
           });
           renderGrid();
@@ -1718,11 +1712,9 @@
       renderGrid();
     });
 
-    renderSlides();
-    startAutoSlide();
-    renderGrid();
-    updateCartBadge();
-    applySavedUserToUI();
+    try { renderSlides(); startAutoSlide(); } catch (e) {}
+    try { renderGrid(); } catch (e) {}
+    try { updateCartBadge(); applySavedUserToUI(); } catch (e) {}
     syncProductsFromSheet(false);
   </script>
 </body>
