@@ -275,7 +275,7 @@
       cursor: pointer;
     }
 
-    /* Order Lookup & Cancel Strip */
+    /* Order Lookup Section */
     .order-lookup-bar {
       margin-top: 14px;
       background: var(--surface);
@@ -665,8 +665,8 @@
     .info-block strong {
       display: block;
       color: var(--primary);
-      margin-bottom: 2px;
-      font-size: 0.8rem;
+      margin-bottom: 3px;
+      font-size: 0.82rem;
     }
     .cart-item {
       display: flex;
@@ -715,7 +715,6 @@
     }
     .btn-primary { background: var(--primary); color: #ffffff; }
     .btn-outline { background: var(--primary-light); color: var(--primary); border: 1px solid var(--border); }
-    .btn-danger { background: #b91c1c; color: #ffffff; }
     .action-row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
     .status-msg {
       margin-top: 10px;
@@ -737,6 +736,15 @@
       justify-content: space-between;
       gap: 8px;
       padding: 4px 0;
+    }
+    .receipt-notice {
+      margin-top: 10px;
+      padding: 9px 10px;
+      border-radius: 9px;
+      background: #fdf8fa;
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
     }
   </style>
 </head>
@@ -798,9 +806,9 @@
       </div>
     </section>
 
-    <!-- Order Code Lookup & Cancel Section -->
+    <!-- Order Lookup Section -->
     <section class="order-lookup-bar" id="orderLookupSection">
-      <h3>🧾 ဘောင်ချာ (Order Code) ရှာဖတ်ရန် / Cancel လုပ်ရန်</h3>
+      <h3>🧾 ဘောင်ချာ (Order Code) နှင့် အော်ဒါအခြေအနေ စစ်ဆေးရန်</h3>
       <div class="lookup-row">
         <input type="text" id="lookupOrderInput" class="lookup-input" placeholder="Order Code ထည့်ပါ (ဥပမာ- JD-261202-1234)" />
         <button type="button" class="btn btn-primary" id="lookupOrderBtn">🔍 ဘောင်ချာ ရှာမည်</button>
@@ -1058,6 +1066,309 @@
       { id: 44, itemCode: "item-44", file: "item-30.jpg.jpg", qty: 2, category: "Skincare", myName: "ဗီတာမင် ၂၀ အက်ဆင့်", enName: "Vitacos 20 Serum", priceMMK: 41528 },
       { id: 45, itemCode: "item-45", file: "item-41.jpg.jpg", qty: 2, category: "Skincare", myName: "Je l'aime iP ဆံသားပြုပြင် အဆီ (Hair Oil)", enName: "Je l'aime iP Thalasso Repair Cuticle Bond Oil", priceMMK: 46008 }
     ];
+
+    const CUSTOM_DETAILS = {
+      "item-01": {
+        skinAndArea: "မျက်နှာနှင့် ကိုယ်လုံး နှစ်မျိုးလုံး လိမ်းနိုင်ပြီး အထူးသဖြင့် ခြောက်သွေ့၊ ကြမ်းတမ်း၊ ထိခိုက်လွယ်သော အသားအရည်များနှင့် ပိုသင့်တော်ပါသည်။",
+        usage: "မျက်နှာသစ်ပြီးချိန် (သို့မဟုတ်) ရေချိုးပြီး အသားအရေ စိုစွတ်နေချိန် / အိပ်ရာမဝင်ခင် မျက်နှာနှင့် ခြောက်သွေ့သော ကိုယ်လုံးအစိတ်အပိုင်းများ (လက်၊ ခြေ၊ ဒူး၊ တံတောင်) တွင် ညင်သာစွာ လိမ်းပေးပါ။",
+        ingredients: "CICA (Centella Asiatica Extract), Aloe Vera Leaf Extract, Moisturizing & Soothing Botanical Agents",
+        caution: "Aloe (ရှားစောင်းလက်ပတ်) သို့မဟုတ် CICA နှင့် ဓာတ်မတည့်သူများ၊ ဒဏ်ရာပြတ်ရှရာ ရှိနေသော အရေပြားပေါ်တွင် တိုက်ရိုက်မလိမ်းပါနှင့်။ ယားယံ၊ နီမြန်းပါက ရပ်နားပါ။"
+      },
+      "item-02": {
+        skinAndArea: "မျက်နှာအသားအရေအတွက် ဖြစ်ပြီး ပုံမှန်၊ ခြောက်သွေ့၊ ပေါင်းစပ် နှင့် ထိခိုက်လွယ် အသားအရည်များနှင့် သင့်တော်ပါသည်။",
+        usage: "မျက်နှာသစ်ပြီး Lotion (ရေဓာတ်ရည်) လိမ်းပြီးနောက် မနက်ပိုင်း နှင့် ညအိပ်ရာမဝင်ခင် မျက်နှာနှင့် လည်ပင်းတွင် ညင်သာစွာ လိမ်းပေးပါ။",
+        ingredients: "Soy Milk Ferment Filtrate (ပဲနို့အချဉ်ဖောက် အဆီအနှစ်), Soy Isoflavones, Moisture Lock Emollients",
+        caution: "ပဲ (Soybean) နှင့် ဓာတ်မတည့်သူများ သတိထား အသုံးပြုပါ။ မျက်လုံးထဲ မဝင်စေရန် သတိပြုပြီး ယားယံပါက ဆက်မသုံးပါနှင့်။"
+      },
+      "item-03": {
+        skinAndArea: "မျက်နှာအတွက် All-in-One ဖြစ်ပြီး ရေဓာတ်ခန်းခြောက်သော၊ ခြောက်သွေ့သော နှင့် အချိန်ကုန်သက်သာစွာ ထိန်းသိမ်းလိုသော အသားအရည်များအတွက် သင့်တော်ပါသည်။",
+        usage: "မျက်နှာသစ်ပြီးချိန် (မနက်/ည — အထူးသဖြင့် ရေချိုးပြီးချိန်နှင့် အိပ်ရာမဝင်ခင်) သင့်တော်သော ပမာဏကို ယူ၍ မျက်နှာတစ်ပြင်လုံးနှင့် လည်ပင်းပေါ် ညင်သာစွာ လိမ်းပေးပါ။",
+        ingredients: "Rich Soy Milk Ferment Filtrate, All-in-One Humectants (Lotion + Serum + Milk + Cream + Pack + Base components)",
+        caution: "ပဲ (Soybean) နှင့် ဓာတ်မတည့်သူများ မသုံးသင့်ပါ။ အလွန်အဆီပြန်တတ်သော အသားအရည်ဆိုပါက ညဘက်တွင် ပမာဏနည်းနည်းဖြင့် စမ်းသပ်သုံးပါ။"
+      },
+      "item-04": {
+        skinAndArea: "မျက်နှာအသားအရေအတွက် ဖြစ်ပြီး ရေဓာတ်လိုအပ်သော၊ ခြောက်သွေ့သော နှင့် ပုံမှန်/ပေါင်းစပ် အသားအရည်များနှင့် သင့်တော်ပါသည်။",
+        usage: "မျက်နှာသစ်ပြီးပြီးချင်း မနက်ပိုင်း နှင့် ညအိပ်ရာမဝင်ခင် လက်ဖဝါး (သို့မဟုတ် ဂွမ်း) ပေါ် တင်၍ မျက်နှာနှင့် လည်ပင်းကို ညင်သာစွာ ဖိကပ် လိမ်းပေးပါ။",
+        ingredients: "Soy Milk Ferment Filtrate, Hydrating Humectants, Skin Conditioning Agents",
+        caution: "ပဲ (Soybean) ဓာတ်မတည့်သူများ သတိပြုပါ။ အသားအရေပေါ် အဖုအပိမ့်၊ ယားယံမှု ဖြစ်ပေါ်ပါက ချက်ချင်း ရပ်နားပါ။"
+      },
+      "item-05": {
+        skinAndArea: "မျက်နှာအသားအရေအတွက် ဖြစ်ပြီး အစိုဓာတ်ထိန်းလိုသော ပုံမှန်၊ ခြောက်သွေ့ နှင့် ထိခိုက်လွယ် အသားအရည်များနှင့် သင့်တော်ပါသည်။",
+        usage: "မျက်နှာသစ်ပြီး ရေဓာတ်ရည် လိမ်းပြီးနောက် မနက်ပိုင်း နှင့် ညအိပ်ရာမဝင်ခင် မျက်နှာနှင့် လည်ပင်းကို ညင်သာစွာ ပွတ်လိမ်းပေးပါ။",
+        ingredients: "Soy Milk Ferment Filtrate, Soy Isoflavones, Softening & Moisturizing Emollients",
+        caution: "ပဲ (Soybean) နှင့် ဓာတ်မတည့်သူများ မလိမ်းသင့်ပါ။ မျက်လုံးအနီးတစ်ဝိုက် အရမ်းနီးကပ်စွာ မလိမ်းပါနှင့်။"
+      },
+      "item-06": {
+        skinAndArea: "မျက်နှာအတွက် ဖြစ်ပြီး အစိုဓာတ်အမြန်ပြန်ခန်းတတ်သော ခြောက်သွေ့ အသားအရည် နှင့် ညဘက် အထူးအစိုဓာတ်ပိတ်လိုသူများအတွက် သင့်တော်ပါသည်။",
+        usage: "ညအိပ်ရာမဝင်ခင် (သို့မဟုတ် ရေချိုးပြီး Skin Care နောက်ဆုံးအဆင့်အနေဖြင့်) ပဲစေ့အရွယ်ခန့်ယူ၍ မျက်နှာနှင့် လည်ပင်းကို ညင်သာစွာ လိမ်းပေးပါ။",
+        ingredients: "Soy Milk Ferment Filtrate, Rich Moisture-Locking Cream Base, Skin Barrier Supporters",
+        caution: "ပဲ (Soybean) ဓာတ်မတည့်သူများ သတိပြုပါ။ အဆီဖုထွက်လွယ်သူများ ပါးပါးလျှာလျှာသာ လိမ်းပါ။"
+      },
+      "item-07": {
+        skinAndArea: "မျက်နှာအတွက် အစုံလိုက် ဖြစ်ပြီး ပုံမှန်၊ ခြောက်သွေ့ နှင့် ပေါင်းစပ် အသားအရည်များအတွက် သင့်တော်ပါသည်။",
+        usage: "မနက်ပိုင်း နှင့် ညအိပ်ရာမဝင်ခင် မျက်နှာသစ်ပြီးနောက် Lotion မှ စတင်၍ အစဉ်လိုက် မျက်နှာနှင့် လည်ပင်းပေါ် ညင်သာစွာ လိမ်းပေးပါ။",
+        ingredients: "Soy Milk Ferment Filtrate, Hydrating & Conditioning Skincare Actives",
+        caution: "ပဲ (Soybean) ဓာတ်မတည့်သူများ မသုံးသင့်ပါ။ ယားယံခြင်း၊ ရောင်ရမ်းခြင်း ဖြစ်ပေါ်ပါက ဆက်မလိမ်းပါနှင့်။"
+      },
+      "item-08": {
+        skinAndArea: "မျက်နှာအတွက် Sheet Mask ဖြစ်ပြီး အသားအရေ ညစ်နွမ်းသော၊ အသားရောင်မညီညာသော နှင့် ဗီတာမင်စီ အားဖြည့်လိုသော အသားအရည်များနှင့် သင့်တော်ပါသည်။",
+        usage: "မျက်နှာသစ်ပြီးနောက် (ရေချိုးပြီးချိန် သို့မဟုတ် ညအိပ်ရာမဝင်ခင်) Mask ကို မျက်နှာပေါ် ၁၀-၁၅ မိနစ် ကပ်ထားပြီး ခွာ၍ ကျန်အရည်ကို ညင်သာစွာ ပုတ်လိမ်းပေးပါ။",
+        ingredients: "Vitamin C Derivatives (VC-100), Brightening & Hydrating Essence Complex",
+        caution: "Citrus (သံပရာ/လိမ္မော်/ဗီတာမင်စီ) နှင့် ဓာတ်မတည့်သူများ၊ အရေပြား အလွန်ထိခိုက်လွယ်၍ စပ်တတ်သူများ သတိပြုပါ။ သတ်မှတ်ချိန်ထက် ကြာရှည်မကပ်ထားပါနှင့်။"
+      },
+      "item-09": {
+        skinAndArea: "ကလေးငယ်များ၏ မျက်နှာနှင့် ကိုယ်လုံး နှစ်မျိုးလုံးအတွက် ဖြစ်ပြီး နူးညံ့ထိခိုက်လွယ်သော ကလေးအသားအရည်နှင့် အရွယ်ရောက်သူ ထိခိုက်လွယ်အသားအရည်များအတွက် သင့်တော်ပါသည်။",
+        usage: "နေရောင်ထဲ မထွက်မီ (သို့မဟုတ် ရေကစားချိန်/အပြင်ထွက်ချိန် မတိုင်မီ) မျက်နှာနှင့် ကိုယ်လုံးပေါ် ညီညာစွာ လိမ်းပေးပါ။ ညဘက် အိပ်ရာမဝင်ခင် ဆပ်ပြာ/ရေဖြင့် သေချာစွာ ပြန်ဆေးကြောပေးပါ။",
+        ingredients: "Gentle UV Filters, Baby-Friendly Moisturizing & Skin-Soothing Ingredients",
+        caution: "ကလေးငယ်များတွင် အသုံးပြုမည်ဆိုပါက လက်ကောက်ဝတ်/နားနောက်ဘက်တွင် အနည်းငယ် အရင်စမ်းသပ်ပါ။ အရေပြား ယားယံ/နီမြန်းပါက ချက်ချင်းဆေးကြောပြီး ရပ်နားပါ။"
+      },
+      "item-10": {
+        skinAndArea: "မျက်လုံးတစ်ဝိုက် နူးညံ့သော အရေပြားအတွက် ဖြစ်ပြီး မျက်ကွင်းညိုခြင်း၊ ခြောက်သွေ့ခြင်း ရှိသော အသားအရည်များနှင့် သင့်တော်ပါသည်။",
+        usage: "မနက်ပိုင်း နှင့် ညအိပ်ရာမဝင်ခင် Skincare လိမ်းပြီးနောက် ဆန်စေ့ခန့် ပမာဏကို မျက်လုံးအောက်နှင့် မျက်ခွံတစ်ဝိုက် လက်သူကြွယ်ဖြင့် ညင်သာစွာ ဖိကပ်လိမ်းပေးပါ။",
+        ingredients: "Vitamin Complex, Eye-Area Conditioning & Moisturizing Agents",
+        caution: "မျက်လုံးအတွင်းထဲ တိုက်ရိုက်မဝင်စေရန် သတိပြုပါ။ မျက်လုံးတစ်ဝိုက် ရောင်ရမ်းခြင်း၊ ယားယံခြင်း ဖြစ်ပေါ်ပါက ရပ်နားပါ။"
+      },
+      "item-11": {
+        skinAndArea: "မျက်နှာအတွက် Lotion ဖြစ်ပြီး အစိုဓာတ်လိုအပ်သော ပုံမှန်၊ ခြောက်သွေ့ နှင့် ပေါင်းစပ် အသားအရည်များနှင့် သင့်တော်ပါသည်။",
+        usage: "မျက်နှာသစ်ပြီးချိန် (မနက်ပိုင်း နှင့် ရေချိုးပြီး/ညအိပ်ရာမဝင်ခင်) မျက်နှာနှင့် လည်ပင်းပေါ် ညင်သာစွာ လိမ်း၍ အသားထဲ စိမ့်ဝင်စေပါ။",
+        ingredients: "Botanical Hydrators, Moisture-Retaining Humectants, Sweet Floral Conditioning Extracts",
+        caution: "ရနံ့ (Fragrance) သို့မဟုတ် အပင်အဆီအနှစ်များနှင့် ဓာတ်မတည့်သူများ သတိပြုပါ။ ယားယံပါက ဆက်မသုံးပါနှင့်။"
+      },
+      "item-12": {
+        skinAndArea: "မျက်နှာအတွက် Milky Essence ဖြစ်ပြီး ကြမ်းတမ်းသော၊ ရေဓာတ်ခန်းခြောက်သော နှင့် နူးညံ့ချောမွေ့လိုသော အသားအရည်များအတွက် သင့်တော်ပါသည်။",
+        usage: "Lotion လိမ်းပြီးနောက် မနက်ပိုင်း နှင့် ညအိပ်ရာမဝင်ခင် မျက်နှာနှင့် လည်ပင်းကို ညင်သာစွာ လိမ်းပေးပါ။",
+        ingredients: "Calming Botanical Extracts, Milky Emollients, Skin Smoothing Agents",
+        caution: "အပင်အဆီအနှစ်များနှင့် ဓာတ်မတည့်သူများ သတိပြုပါ။ အရေပြား ယားယံခြင်း၊ နီမြန်းခြင်း ရှိပါက ရပ်နားပါ။"
+      },
+      "item-13": {
+        skinAndArea: "မျက်နှာနှင့် ကိုယ်လုံး (လည်ပင်း၊ လက်၊ ခြေ) နှစ်မျိုးလုံး လိမ်းနိုင်သော UV Stick ဖြစ်ပြီး အပြင်ထွက်ချိန် နေရောင်ကာလိုသော အသားအရည်အားလုံးအတွက် သင့်တော်ပါသည်။",
+        usage: "နေရောင်ထဲ မထွက်မီ မျက်နှာနှင့် ကိုယ်လုံးပေါ် Stick ကို ညင်သာစွာ ပွတ်လိမ်းပေးပါ (၂-၃ နာရီခြားတစ်ခါ ပြန်လိမ်းနိုင်သည်)။ ညအိပ်ရာမဝင်ခင် သေချာစွာ ဆေးကြောပေးပါ။",
+        ingredients: "UV Protection Filters, Verbena Extract, Skin Moisturizing Ingredients",
+        caution: "Verbena သို့မဟုတ် ရနံ့ပါဝင်ပစ္စည်းများနှင့် ဓာတ်မတည့်သူများ သတိပြုပါ။ ဝက်ခြံ/အဆီဖု အလွယ်တကူ ထွက်တတ်သူများ ညဘက် သေချာသန့်စင်ပေးပါ။"
+      },
+      "item-14": {
+        skinAndArea: "မျက်နှာ၊ ဆံသားနှင့် ကိုယ်လုံးတို့တွင် အလွယ်တကူ ဖြန်းသုံးနိုင်သော UV Mist ဖြစ်ပြီး ပုံမှန်၊ ခြောက်သွေ့ နှင့် ပေါင်းစပ် အသားအရည်များနှင့် သင့်တော်ပါသည်။",
+        usage: "အပြင်မထွက်မီ ၁၅-၂၀ cm အကွာမှ မျက်လုံးနှင့် နှုတ်ခမ်းပိတ်ထားပြီး ညီညာစွာ ဖြန်းပေးပါ (မိတ်ကပ်အပေါ်မှလည်း ဖြန်းနိုင်သည်)။ ညအိပ်ရာမဝင်ခင် ဆေးကြောသန့်စင်ပါ။",
+        ingredients: "Super Moisture UV Filters, Hyaluronic / Moisture Mist Agents",
+        caution: "ဖြန်းနေစဉ် မျက်လုံးနှင့် ရှူရှိုက်မိခြင်းကို ရှောင်ရှားပါ။ အသားအရေ ယားယံခြင်း၊ စပ်ခြင်း ဖြစ်ပေါ်ပါက ရပ်နားပါ။"
+      },
+      "item-15": {
+        skinAndArea: "နှုတ်ခမ်းအတွက် Tint ဖြစ်ပြီး နှုတ်ခမ်းသားကို အရောင်တင်ပြီး ကြည်လင်စေလိုသူများအတွက် သင့်တော်ပါသည်။",
+        usage: "နေ့ခင်း/အပြင်သွားချိန် နှုတ်ခမ်းပေါ် ညင်သာစွာ ဆိုးပေးပါ။ ညအိပ်ရာမဝင်ခင် Lip Makeup Remover ဖြင့် သေချာဖျက်ပြီး နှုတ်ခမ်းအစိုဓာတ်ထိန်း Balm လိမ်းအိပ်ပါ။",
+        ingredients: "Glossy Tint Pigments, Lip Conditioning & Hydrating Oils",
+        caution: "နှုတ်ခမ်းသား အလွန်ခြောက်ကွဲ/ကွဲအက်နေချိန် သို့မဟုတ် Tint Pigment နှင့် ဓာတ်မတည့်ပါက မသုံးသင့်ပါ။ နှုတ်ခမ်းရောင်ရမ်း/ယားယံပါက ချက်ချင်းဖျက်ပြီး ရပ်နားပါ။"
+      },
+      "item-16": {
+        skinAndArea: "မျက်နှာအတွက် Cream ဖြစ်ပြီး အသားအရေ ပြန်လည်ပြုပြင်လိုသော၊ ခြောက်သွေ့သော နှင့် ထိခိုက်လွယ်/ညစ်နွမ်း အသားအရည်များအတွက် သင့်တော်ပါသည်။",
+        usage: "မနက်ပိုင်း နှင့် ညအိပ်ရာမဝင်ခင် Skincare အဆင့်အပြီး မျက်နှာနှင့် လည်ပင်းပေါ် ညင်သာစွာ လိမ်းပေးပါ။",
+        ingredients: "PDRN (Polydeoxyribonucleotide), Skin Barrier Repair & Moisturizing Complex",
+        caution: "Marine/PDRN ပါဝင်ပစ္စည်းများနှင့် ဓာတ်မတည့်သူများ သတိပြုပါ။ ယားယံခြင်း၊ နီမြန်းခြင်း ဖြစ်ပေါ်ပါက ဆက်မသုံးပါနှင့်။"
+      },
+      "item-17": {
+        skinAndArea: "မျက်နှာအတွက် Cream Essence ဖြစ်ပြီး အစိုဓာတ်နှင့် အဆီဓာတ် မျှတမှုလိုသော ပုံမှန်၊ ခြောက်သွေ့ နှင့် ပေါင်းစပ် အသားအရည်များနှင့် သင့်တော်ပါသည်။",
+        usage: "မျက်နှာသစ်ပြီး Lotion လိမ်းပြီးနောက် မနက်ပိုင်း နှင့် ညအိပ်ရာမဝင်ခင် မျက်နှာနှင့် လည်ပင်းကို ညင်သာစွာ လိမ်းပေးပါ။",
+        ingredients: "Natural Balancing Humectants, Emollient Essence Ingredients",
+        caution: "အပင်အဆီအနှစ်များနှင့် ဓာတ်မတည့်သူများ သတိပြုပါ။ ယားယံခြင်း၊ အဖုထွက်ခြင်း ဖြစ်ပေါ်ပါက ရပ်နားပါ။"
+      },
+      "item-18": {
+        skinAndArea: "မျက်နှာအတွက် Essence ဖြစ်ပြီး အသားအရေ ကြည်လင်တောက်ပလိုသော၊ အသားရောင်မညီညာသော အသားအရည်များနှင့် သင့်တော်ပါသည်။",
+        usage: "မျက်နှာသစ်ပြီး Lotion လိမ်းပြီးနောက် မနက်ပိုင်း နှင့် ညအိပ်ရာမဝင်ခင် မျက်နှာတစ်ပြင်လုံး ညင်သာစွာ လိမ်းပေးပါ။ နေ့ဘက်တွင် နေရောင်ကာ တွဲသုံးပါ။",
+        ingredients: "Brightening Essence Actives, Hydrating & Skin-Conditioning Agents",
+        caution: "အရေပြား အလွန်ထိခိုက်လွယ်၍ စပ်တတ်သူများ ပမာဏနည်းနည်းဖြင့် အရင်စမ်းသပ်ပါ။ ယားယံ/နီမြန်းပါက ရပ်နားပါ။"
+      },
+      "item-19": {
+        skinAndArea: "မျက်နှာနှင့် လည်ပင်းအတွက် Tone Up UV Essence ဖြစ်ပြီး အသားအရေ အရောင်ညှိပေးရင်း နေရောင်ကာလိုသော အသားအရည်များနှင့် သင့်တော်ပါသည်။",
+        usage: "မနက်ပိုင်း အပြင်မထွက်မီ Skincare ပြီးနောက် မျက်နှာနှင့် လည်ပင်းပေါ် ညီညာစွာ လိမ်းပေးပါ။ ညအိပ်ရာမဝင်ခင် သေချာစွာ ဆေးကြောသန့်စင်ပါ။",
+        ingredients: "UV Protection Filters, Tone-Up Pigments, Moisturizing Essence Ingredients",
+        caution: "UV Filters သို့မဟုတ် Tone-Up ပါဝင်ပစ္စည်းများနှင့် ဓာတ်မတည့်သူများ သတိပြုပါ။ ညဘက် မဆေးကြောဘဲ မအိပ်ပါနှင့်။"
+      },
+      "item-20": {
+        skinAndArea: "နှုတ်ခမ်းသားအတွက် Lip Oil ဖြစ်ပြီး ခြောက်သွေ့၊ ကြမ်းတမ်းသော နှုတ်ခမ်းသားများကို အစိုဓာတ်ဖြည့်ပေးရန် သင့်တော်ပါသည်။",
+        usage: "နေ့ခင်း နှင့် ညအိပ်ရာမဝင်ခင် နှုတ်ခမ်းသား ခြောက်သွေ့တိုင်း ညင်သာစွာ လိမ်းပေးပါ။",
+        ingredients: "Nourishing Plant & Fruit Oils, Lip Moisture-Locking Agents",
+        caution: "နှုတ်ခမ်းသားတွင် ဒဏ်ရာ/ရောင်ရမ်းမှု ရှိနေချိန် သို့မဟုတ် Lip Oil ပါဝင်ပစ္စည်းနှင့် ဓာတ်မတည့်ပါက မသုံးသင့်ပါ။ ယားယံပါက ရပ်နားပါ။"
+      },
+      "item-21": {
+        skinAndArea: "မျက်နှာနှင့် ကိုယ်လုံး (လက်၊ လည်ပင်း) နှစ်မျိုးလုံး လိမ်းနိုင်သော Tone Up UV Milk ဖြစ်ပြီး အသားအရေ ကြည်လင်တောက်ပစေရင်း နေရောင်ကာလိုသူများအတွက် သင့်တော်ပါသည်။",
+        usage: "မနက်ပိုင်း အပြင်မထွက်မီ ဘူးကို လှုပ်ပြီး မျက်နှာနှင့် ကိုယ်လုံးပေါ် ညီညာစွာ လိမ်းပေးပါ။ ညအိပ်ရာမဝင်ခင် သန့်စင်ဆေးကြောပါ။",
+        ingredients: "UV Protection Filters, Tone-Up Conditioning Agents, Moisturizing Milk Base",
+        caution: "ရနံ့ (Fragrance) သို့မဟုတ် UV Filters နှင့် ဓာတ်မတည့်သူများ သတိပြုပါ။ ယားယံ/နီမြန်းပါက ရပ်နားပါ။"
+      },
+      "item-22": {
+        skinAndArea: "မျက်နှာနှင့် ကိုယ်လုံး (လည်ပင်း၊ လက်၊ ခြေ) နှစ်မျိုးလုံး လိမ်းနိုင်သော UV Stick ဖြစ်ပြီး အပြင်ထွက်ချိန် နေရောင်ကာလိုသော အသားအရည်များအတွက် သင့်တော်ပါသည်။",
+        usage: "နေရောင်ထဲ မထွက်မီ မျက်နှာနှင့် ကိုယ်လုံးပေါ် ညီညာစွာ ပွတ်လိမ်းပါ။ ညအိပ်ရာမဝင်ခင် သန့်စင်ဆေးကြောပါ။",
+        ingredients: "UV Protection Filters, Bath-Scent Conditioning Agents, Moisturizing Waxes & Oils",
+        caution: "Soap/Bath ရနံ့ သို့မဟုတ် UV Filters နှင့် ဓာတ်မတည့်သူများ သတိပြုပါ။ ယားယံပါက ရပ်နားပါ။"
+      },
+      "item-23": {
+        skinAndArea: "မျက်နှာနှင့် ကိုယ်လုံး (လည်ပင်း၊ လက်၊ ခြေ) နှစ်မျိုးလုံး လိမ်းနိုင်သော UV Stick ဖြစ်ပြီး Peach ရနံ့ကြိုက်နှစ်သက်သူများနှင့် နေရောင်ကာလိုသူများအတွက် သင့်တော်ပါသည်။",
+        usage: "နေရောင်ထဲ မထွက်မီ မျက်နှာနှင့် ကိုယ်လုံးပေါ် ညီညာစွာ ပွတ်လိမ်းပါ။ ညအိပ်ရာမဝင်ခင် သန့်စင်ဆေးကြောပါ။",
+        ingredients: "UV Protection Filters, Peach Scent Conditioning Agents, Moisturizing Emollients",
+        caution: "Peach သို့မဟုတ် ရနံ့ပါဝင်ပစ္စည်းများနှင့် ဓာတ်မတည့်သူများ သတိပြုပါ။ ယားယံပါက ရပ်နားပါ။"
+      },
+      "item-24": {
+        skinAndArea: "ပါးမို့အတွက် ပါးနီ (Blusher) ဖြစ်ပြီး မျက်နှာမိတ်ကပ်လိမ်းချိန် သဘာဝဆန်ဆန် ပါးရောင်ထည့်လိုသူများအတွက် သင့်တော်ပါသည်။",
+        usage: "မိတ်ကပ်/BB/Powder လိမ်းပြီးနောက် ပါးမို့ပေါ် ညင်သာစွာ ဖိကပ်၍ ဖြန့်လိမ်းပါ။ ညအိပ်ရာမဝင်ခင် Cleansing ဖြင့် စင်ကြယ်စွာ ဖျက်ပါ။",
+        ingredients: "Color Pigments, Softening & Smooth-Blend Powders/Agents",
+        caution: "Color Pigments နှင့် ဓာတ်မတည့်သူများ၊ ပါးအရေပြားတွင် ဒဏ်ရာ/ယားယံမှု ရှိနေသူများ မလိမ်းသင့်ပါ။ ယားယံ/နီမြန်းပါက ရပ်နားပါ။"
+      },
+      "item-25": {
+        skinAndArea: "မျက်ခုံးမွှေးအတွက် Tint Pen ဖြစ်ပြီး မျက်ခုံးပုံဖော်ရလွယ်ကူစေရန်နှင့် Charcoal အရောင်ကြိုက်သူများအတွက် သင့်တော်ပါသည်။",
+        usage: "မျက်နှာသစ်ပြီး အဆီ/အစိုဓာတ် ကင်းစင်ချိန် မျက်ခုံးမွှေးပုံအတိုင်း တစ်ချောင်းချင်း ဆွဲလိမ်းပေးပါ။ ညအိပ်ရာမဝင်ခင် မိတ်ကပ်ဖျက်ဆေးဖြင့် ဖျက်ပါ။",
+        ingredients: "Charcoal Tint Pigments, Water/Smudge-Resistant Film Formers",
+        caution: "မျက်လုံးအတွင်းထဲ မဝင်စေရန် သတိပြုပါ။ မျက်ခုံးတစ်ဝိုက် ယားယံခြင်း၊ ရောင်ရမ်းခြင်း ဖြစ်ပေါ်ပါက ရပ်နားပါ။"
+      },
+      "item-26": {
+        skinAndArea: "မျက်နှာအတွက် Medicated Serum ဖြစ်ပြီး အရေးအကြောင်းများ၊ ခြောက်သွေ့မှုကြောင့် ဖြစ်သော မျဉ်းကြောင်းများကို ဂရုစိုက်လိုသော အသားအရည်များနှင့် သင့်တော်ပါသည်။",
+        usage: "မျက်နှာသစ်ပြီး Lotion လိမ်းပြီးနောက် မနက်ပိုင်း နှင့် ညအိပ်ရာမဝင်ခင် နဖူး၊ မျက်လုံးဘေး၊ ပါးနှင့် လည်ပင်းပေါ် ညင်သာစွာ လိမ်းပေးပါ။",
+        ingredients: "Medicated Anti-Wrinkle Actives, Deep Moisturizing & Firming Serum Ingredients",
+        caution: "အရေပြား ယားယံခြင်း၊ နီမြန်းခြင်း၊ ပူစပ်ခြင်း ဖြစ်ပေါ်ပါက ဆက်မသုံးဘဲ ရပ်နားပါ။"
+      },
+      "item-27": {
+        skinAndArea: "မျက်လုံးအောက်နှင့် မျက်လုံးတစ်ဝိုက်အတွက် Eye Sheet Mask ဖြစ်ပြီး မျက်လုံးတစ်ဝိုက် ခြောက်သွေ့ခြင်း၊ မောပန်းနွမ်းနယ်ခြင်း ရှိသူများအတွက် သင့်တော်ပါသည်။",
+        usage: "မျက်နှာသစ်ပြီး (ရေချိုးပြီးချိန် သို့မဟုတ် ညအိပ်ရာမဝင်ခင်) မျက်လုံးအောက်ဘက်တွင် Sheet ကို ၁၀-၁၅ မိနစ် ကပ်ထားပြီး ကျန် Essence ကို ညင်သာစွာ ဖိကပ်ပေးပါ။",
+        ingredients: "Exosome Conditioning Complex, Hydrating & Revitalizing Eye Essence",
+        caution: "မျက်လုံးအတွင်းထဲ Essence မဝင်စေရန် သတိပြုပါ။ မျက်လုံးတစ်ဝိုက် ရောင်ရမ်း/ယားယံပါက ချက်ချင်းခွာပြီး ရပ်နားပါ။"
+      },
+      "item-28": {
+        skinAndArea: "မျက်နှာအတွက် BB Cream ဖြစ်ပြီး အသားအရေ ညစ်နွမ်းခြင်း၊ ယားယံလွယ်ခြင်း ရှိသော ပုံမှန်/ပေါင်းစပ်/ထိခိုက်လွယ် အသားအရည်များနှင့် သင့်တော်ပါသည်။",
+        usage: "မနက်ပိုင်း Skincare ပြီးနောက် သင့်တော်သော ပမာဏကို မျက်နှာနှင့် လည်ပင်းပေါ် ညီညာစွာ ဖြန့်လိမ်းပါ။ ညအိပ်ရာမဝင်ခင် Cleansing ဖြင့် စင်ကြယ်စွာ ဆေးကြောပါ။",
+        ingredients: "CICA (Centella Asiatica Extract), Coverage Pigments, Skin-Soothing & Moisturizing Agents",
+        caution: "CICA သို့မဟုတ် BB Cream ပါဝင်ပစ္စည်းများနှင့် ဓာတ်မတည့်သူများ သတိပြုပါ။ ညဘက် မဖျက်ဘဲ မအိပ်ပါနှင့်။"
+      },
+      "item-29": {
+        skinAndArea: "မျက်နှာအတွက် BB Cream (Light Ochre) ဖြစ်ပြီး အသားဖြူ/အသားလတ် (Light Ochre tone) ရှိသော ပုံမှန်/ပေါင်းစပ် အသားအရည်များနှင့် သင့်တော်ပါသည်။",
+        usage: "မနက်ပိုင်း Skincare ပြီးနောက် မျက်နှာအလယ်မှ အပြင်ဘက်သို့ ညီညာစွာ ဖြန့်လိမ်းပါ။ ညအိပ်ရာမဝင်ခင် သေချာစွာ ဆေးကြောဖျက်ပေးပါ။",
+        ingredients: "Light Ochre Pigments, Moisturizing & Smoothing BB Cream Base",
+        caution: "အသားအရေ ယားယံခြင်း၊ နီမြန်းခြင်း ဖြစ်ပေါ်ပါက ရပ်နားပါ။ ညဘက် မျက်နှာသန့်စင်ဆေးဖြင့် သေချာဖျက်ပါ။"
+      },
+      "item-30": {
+        skinAndArea: "မျက်နှာအတွက် BB Cream (Ochre) ဖြစ်ပြီး ပုံမှန်/သဘာဝ Ochre အသားအရည် ရှိသူများနှင့် သင့်တော်ပါသည်။",
+        usage: "မနက်ပိုင်း Skincare ပြီးနောက် မျက်နှာနှင့် လည်ပင်းပေါ် ညီညာစွာ လိမ်းပေးပါ။ ညအိပ်ရာမဝင်ခင် သေချာစွာ ဆေးကြောဖျက်ပေးပါ။",
+        ingredients: "Ochre Pigments, Moisturizing & Smoothing BB Cream Base",
+        caution: "အသားအရေ ယားယံခြင်း၊ နီမြန်းခြင်း ဖြစ်ပေါ်ပါက ရပ်နားပါ။ ညဘက် သေချာဖျက်ပြီးမှ အိပ်ပါ။"
+      },
+      "item-31": {
+        skinAndArea: "မျက်နှာအတွက် UV Face Powder (Light) ဖြစ်ပြီး မိတ်ကပ်/BB အပေါ်မှ အဆီပြန်ထိန်းရင်း နေရောင်ကာလိုသူများ (Light shade) အတွက် သင့်တော်ပါသည်။",
+        usage: "မနက်ပိုင်း/နေ့ခင်းပိုင်း Skincare သို့မဟုတ် BB Cream လိမ်းပြီးနောက် Puff ဖြင့် မျက်နှာတစ်ပြင်လုံး ညင်သာစွာ ဖိကပ်ပေးပါ။ ညအိပ်ရာမဝင်ခင် ဆေးကြောသန့်စင်ပါ။",
+        ingredients: "UV Protection Filters, Stem Cell Conditioning Extract, Oil-Absorbing Fine Powders",
+        caution: "Powder မှုန့်များ မျက်လုံးထဲ မဝင်စေရန် သတိပြုပါ။ ယားယံခြင်း၊ ဝက်ခြံထွက်ခြင်း ဖြစ်ပေါ်ပါက ရပ်နားပါ။"
+      },
+      "item-32": {
+        skinAndArea: "မျက်နှာအတွက် Cleansing Wash ဖြစ်ပြီး မိတ်ကပ်နှင့် နေ့စဉ် ဖုန်မှုန့်/အညစ်အကြေးများကို ညဘက်တွင် သန့်စင်လိုသော ပုံမှန်/ပေါင်းစပ် အသားအရည်များနှင့် သင့်တော်ပါသည်။",
+        usage: "ညအိပ်ရာမဝင်ခင် (သို့မဟုတ် ရေချိုးချိန်) လက်နှင့် မျက်နှာကို စိုစွတ်စေပြီး သင့်တော်သော ပမာဏဖြင့် ညင်သာစွာ နှိပ်နယ်ဆေးကြော၍ ရေသန့်ဖြင့် ပြောင်စင်အောင် ဆေးပါ။",
+        ingredients: "Retinol Conditioning Ingredient, Gentle Cleansing Surfactants, Moisturizing Agents",
+        caution: "Retinol ပါဝင်သောကြောင့် ကိုယ်ဝန်ဆောင်/နို့တိုက်မိခင်များ နှင့် အလွန်ထိခိုက်လွယ်/စပ်တတ်သော အသားအရည်ရှိသူများ သတိပြုပါ။ နေ့ဘက်တွင် နေရောင်ကာ မဖြစ်မနေ လိမ်းပါ။"
+      },
+      "item-33": {
+        skinAndArea: "မျက်နှာအတွက် Enzyme Cleansing Gel ဖြစ်ပြီး ချွေးပေါက်အတွင်း အဆီ/အညစ်အကြေးနှင့် မိတ်ကပ်များကို သန့်စင်လိုသော ပုံမှန်၊ အဆီပြန် နှင့် ပေါင်းစပ် အသားအရည်များအတွက် သင့်တော်ပါသည်။",
+        usage: "ညအိပ်ရာမဝင်ခင် (သို့မဟုတ် ရေချိုးချိန်) Gel ကို မျက်နှာပေါ် ညင်သာစွာ နှိပ်နယ်လိမ်းပြီး ရေနွေးနွေး/ရေသန့်ဖြင့် စင်ကြယ်စွာ ဆေးကြောပါ။",
+        ingredients: "Vitamin C Derivatives, Cleansing Enzymes, Hydrating Gel Base",
+        caution: "Citrus/Enzyme နှင့် ဓာတ်မတည့်သူများ သတိပြုပါ။ မျက်လုံးထဲ ဝင်ပါက ရေဖြင့် ချက်ချင်းဆေးကြောပါ။"
+      },
+      "item-34": {
+        skinAndArea: "မျက်နှာအတွက် Long Fit BB Cream (Light Ochre) ဖြစ်ပြီး နေ့စဉ် မိတ်ကပ်ကြာရှည်ခံလိုသော Light Ochre အသားအရည်များနှင့် သင့်တော်ပါသည်။",
+        usage: "မနက်ပိုင်း Skincare ပြီးနောက် မျက်နှာပေါ် ညီညာစွာ ဖြန့်လိမ်းပါ။ ညအိပ်ရာမဝင်ခင် Cleansing ဖြင့် စင်ကြယ်စွာ ဆေးကြောပါ။",
+        ingredients: "Light Ochre Pigments, Long-Wear Film Formers, Moisturizing Ingredients",
+        caution: "အသားအရေ ယားယံခြင်း၊ နီမြန်းခြင်း ဖြစ်ပေါ်ပါက ရပ်နားပါ။ ညဘက် သေချာစွာ ဖျက်ပေးပါ။"
+      },
+      "item-35": {
+        skinAndArea: "မျက်နှာအတွက် Facial Foam ဖြစ်ပြီး ချွေးပေါက်ပိတ်ဆို့ခြင်း၊ အဆီပြန်ခြင်း ရှိသော အဆီပြန် နှင့် ပေါင်းစပ် အသားအရည်များအတွက် ပိုသင့်တော်ပါသည်။",
+        usage: "မနက်ပိုင်း နှင့် ရေချိုးချိန်/ညဘက်တွင် ရေဖြင့် အမြှုပ်ထအောင် ဖျော်ပြီး မျက်နှာတစ်ပြင်လုံး ညင်သာစွာ နှိပ်နယ်ဆေးကြော၍ ရေသန့်ဖြင့် ပြောင်စင်အောင် ဆေးပါ။",
+        ingredients: "Charcoal Powder (မီးသွေး), Cleansing Enzymes, Foam Cleansing & Moisturizing Agents",
+        caution: "အလွန်ခြောက်သွေ့ပြီး ထိခိုက်လွယ်သော အသားအရည်ဆိုပါက တစ်နေ့လျှင် တစ်ကြိမ်သာ သုံးသင့်ပြီး ဆေးပြီးချိန် အစိုဓာတ်ထိန်း ချက်ချင်းလိမ်းပါ။"
+      },
+      "item-36": {
+        skinAndArea: "မျက်နှာအတွက် Facial Foam ဖြစ်ပြီး မျက်နှာသစ်ပြီးချိန် တင်းရင်းခြောက်သွေ့မသွားဘဲ နူးညံ့စိုပြေလိုသော ပုံမှန်၊ ခြောက်သွေ့ နှင့် ပေါင်းစပ် အသားအရည်များနှင့် သင့်တော်ပါသည်။",
+        usage: "မနက်ပိုင်း နှင့် ရေချိုးချိန်/ညဘက်တွင် ရေဖြင့် အမြှုပ်ထအောင် ဖျော်ပြီး ညင်သာစွာ ဆေးကြောကာ ရေသန့်ဖြင့် ပြောင်စင်အောင် ဆေးပါ။",
+        ingredients: "Soy Milk Isoflavone Extract, Gentle Cleansing Agents, Moisturizing Humectants",
+        caution: "ပဲ (Soybean) ဓာတ်မတည့်သူများ သတိပြုပါ။ ယားယံခြင်း ဖြစ်ပေါ်ပါက ရပ်နားပါ။"
+      },
+      "item-37": {
+        skinAndArea: "မျက်နှာအတွက် Serum Essence ဖြစ်ပြီး အသားအရေ စိုပြေချောမွေ့လိုသော ပုံမှန်၊ ခြောက်သွေ့ နှင့် ပေါင်းစပ် အသားအရည်များအတွက် သင့်တော်ပါသည်။",
+        usage: "မျက်နှာသစ်ပြီး Lotion လိမ်းပြီးနောက် မနက်ပိုင်း နှင့် ညအိပ်ရာမဝင်ခင် မျက်နှာနှင့် လည်ပင်းပေါ် ညင်သာစွာ လိမ်းပေးပါ။",
+        ingredients: "Concentrated Skincare Essence Actives, Hydrating & Skin-Conditioning Agents",
+        caution: "အရေပြား ယားယံခြင်း၊ နီမြန်းခြင်း ဖြစ်ပေါ်ပါက ဆက်မသုံးဘဲ ရပ်နားပါ။"
+      },
+      "item-38": {
+        skinAndArea: "မျက်နှာအတွက် Facial Foam ဖြစ်ပြီး ကံ့ကော်/Osmanthus သင်းရနံ့ကို နှစ်သက်သော ပုံမှန်၊ ခြောက်သွေ့ နှင့် ပေါင်းစပ် အသားအရည်များနှင့် သင့်တော်ပါသည်။",
+        usage: "မနက်ပိုင်း နှင့် ရေချိုးချိန်/ညဘက်တွင် ရေဖြင့် အမြှုပ်ထအောင် ဖျော်ပြီး ညင်သာစွာ ဆေးကြောကာ ရေသန့်ဖြင့် ပြောင်စင်အောင် ဆေးပါ။",
+        ingredients: "Osmanthus Fragrance & Extract, Amino-Acid Gentle Cleansers, Moisturizing Agents",
+        caution: "Osmanthus သို့မဟုတ် ပန်းရနံ့များနှင့် ဓာတ်မတည့်သူများ သတိပြုပါ။ ယားယံပါက ရပ်နားပါ။"
+      },
+      "item-39": {
+        skinAndArea: "မျက်နှာအတွက် Makeup Base ဖြစ်ပြီး မိတ်ကပ်မလိမ်းမီ အသားအရေ ခြောက်သွေ့မှု မဖြစ်စေရန် အစိုဓာတ်ဖြည့်လိုသူများအတွက် သင့်တော်ပါသည်။",
+        usage: "မနက်ပိုင်း Skincare ပြီးနောက် Foundation/BB မလိမ်းမီ မျက်နှာတစ်ပြင်လုံး ညီညာစွာ လိမ်းပေးပါ။ ညအိပ်ရာမဝင်ခင် သေချာစွာ ဆေးကြောပါ။",
+        ingredients: "Moisturizing Base Agents, Smooth-Application Conditioning Ingredients",
+        caution: "အရေပြား ယားယံခြင်း၊ နီမြန်းခြင်း ဖြစ်ပေါ်ပါက ရပ်နားပါ။"
+      },
+      "item-40": {
+        skinAndArea: "မျက်နှာအတွက် Cleansing Gel (200g) ဖြစ်ပြီး နေ့စဉ် မိတ်ကပ်နှင့် အညစ်အကြေးများကို ညင်သာစွာ ဖျက်လိုသော ပုံမှန်၊ ခြောက်သွေ့ နှင့် ပေါင်းစပ် အသားအရည်များနှင့် သင့်တော်ပါသည်။",
+        usage: "ညအိပ်ရာမဝင်ခင် (သို့မဟုတ် ရေချိုးချိန်) Gel ကို လက်ထဲယူ၍ မျက်နှာပေါ် ညင်သာစွာ နှိပ်နယ်ပြီး ရေသန့်/ရေနွေးနွေးဖြင့် ပြောင်စင်အောင် ဆေးကြောပါ။",
+        ingredients: "Cleansing Gel Surfactants, Moisturizing & Skin-Soothing Agents",
+        caution: "မျက်လုံးထဲ ဝင်ပါက ရေဖြင့် ချက်ချင်းဆေးကြောပါ။ ယားယံခြင်း ဖြစ်ပေါ်ပါက ရပ်နားပါ။"
+      },
+      "item-41": {
+        skinAndArea: "မျက်နှာအတွက် Milky Lotion ဖြစ်ပြီး အသားအရေ နူးညံ့စိုပြေပြီး ချောမွေ့လိုသော ခြောက်သွေ့ နှင့် ပုံမှန် အသားအရည်များအတွက် သင့်တော်ပါသည်။",
+        usage: "မျက်နှာသစ်ပြီး Lotion လိမ်းပြီးနောက် မနက်ပိုင်း နှင့် ညအိပ်ရာမဝင်ခင် မျက်နှာနှင့် လည်ပင်းပေါ် ညင်သာစွာ လိမ်းပေးပါ။",
+        ingredients: "Lactic Acid Conditioning Agent, Milky Emollients, Deep Moisturizing Complex",
+        caution: "Lactic Acid/AHA နှင့် ဓာတ်မတည့်သူများ သို့မဟုတ် အရေပြား အလွန်စပ်တတ်သူများ ပမာဏနည်းနည်းဖြင့် အရင်စမ်းသပ်ပါ။ နေ့ဘက်တွင် နေရောင်ကာ တွဲသုံးပါ။"
+      },
+      "item-42": {
+        skinAndArea: "မျက်နှာအတွက် Retinol Serum (55ml) ဖြစ်ပြီး အသားအရေ ချောမွေ့ကြည်လင်စေရန်နှင့် ညဘက် အထူးထိန်းသိမ်းလိုသော အသားအရည်များအတွက် သင့်တော်ပါသည်။",
+        usage: "အဓိကအားဖြင့် ညအိပ်ရာမဝင်ခင် Lotion လိမ်းပြီးနောက် ၁-၂ စက်ခန့် မျက်နှာပေါ် ညင်သာစွာ လိမ်းပေးပါ (ပထမဆုံး စသုံးချိန် ၂-၃ ရက်ခြား တစ်ကြိမ်ဖြင့် စတင်ပါ)။",
+        ingredients: "Retinol Conditioning Ingredient, Smoothing & Hydrating Serum Base",
+        caution: "Retinol ပါဝင်သောကြောင့် ကိုယ်ဝန်ဆောင်/နို့တိုက်မိခင်များ နှင့် အရေပြား အလွန်ထိခိုက်လွယ်သူများ မသုံးသင့်ပါ။ နေ့ခင်းဘက် နေရောင်ကာ မဖြစ်မနေ လိမ်းရပါမည်။"
+      },
+      "item-43": {
+        skinAndArea: "ကိုယ်လုံးနှင့် မျက်နှာ နှစ်မျိုးလုံး လိမ်းနိုင်သော Gel ဖြစ်ပြီး နေရောင်ထိပြီးနောက် သို့မဟုတ် ရေဓာတ်ဖြည့်လိုသော ပုံမှန်၊ ခြောက်သွေ့ နှင့် ပေါင်းစပ် အသားအရည်များနှင့် သင့်တော်ပါသည်။",
+        usage: "ရေချိုးပြီးချိန် နှင့် ညအိပ်ရာမဝင်ခင် (သို့မဟုတ် နေ့လယ်ပိုင်း အေးမြစိုပြေလိုချိန်) မျက်နှာနှင့် ကိုယ်လုံးပေါ် ညင်သာစွာ ဖြန့်လိမ်းပေးပါ။",
+        ingredients: "Vitamin Complex, Hydrating & Cooling Gel Humectants",
+        caution: "ယားယံခြင်း၊ နီမြန်းခြင်း ဖြစ်ပေါ်ပါက ဆက်မသုံးဘဲ ရပ်နားပါ။"
+      },
+      "item-44": {
+        skinAndArea: "မျက်နှာအတွက် Vitamin 20 Serum ဖြစ်ပြီး အသားအရေ ကြည်လင်တောက်ပစေရန်နှင့် ဗီတာမင် အားဖြည့်လိုသော ပုံမှန်၊ ပေါင်းစပ် နှင့် ခြောက်သွေ့ အသားအရည်များနှင့် သင့်တော်ပါသည်။",
+        usage: "မျက်နှာသစ်ပြီး Lotion လိမ်းပြီးနောက် မနက်ပိုင်း နှင့် ညအိပ်ရာမဝင်ခင် သင့်တော်သော ပမာဏကို မျက်နှာပေါ် ညင်သာစွာ လိမ်းပေးပါ။ နေ့ဘက်တွင် နေရောင်ကာ တွဲသုံးပါ။",
+        ingredients: "Multi-Vitamin Complex (20-type vitamin blend), Brightening & Hydrating Essence",
+        caution: "ဗီတာမင်အက်ဆင့်များကြောင့် အစပိုင်း အရေပြား အနည်းငယ် စပ်/ယားယံပါက ချက်ချင်းဆေးကြောပြီး ရပ်နားပါ။"
+      },
+      "item-45": {
+        skinAndArea: "ဆံသားအတွက် Hair Oil ဖြစ်ပြီး ဆံသားခြောက်သွေ့ခြင်း၊ ဆံပင်ဖွာခြင်း၊ ပျက်စီးခြင်း ရှိသော ဆံသားအမျိုးအစားအားလုံးအတွက် သင့်တော်ပါသည်။",
+        usage: "ခေါင်းလျှော်ပြီး မျက်နှာသုတ်ပဝါဖြင့် ဆံသားရေစိုမှု သုတ်ပြီးချိန် (သို့မဟုတ် Hair Dryer မသုံးမီ / အိပ်ရာမဝင်ခင်) ဆံသားအလယ်မှ ဆံဖျားအထိ ညင်သာစွာ ပွတ်လိမ်းပေးပါ။",
+        ingredients: "Thalasso-Derived Repair Oils, Cuticle-Smoothing & Moisture-Locking Hair Oils",
+        caution: "ဦးရေပြားတွင် အဆီပြန်လွယ်သူများ ဦးရေပြားပေါ် တိုက်ရိုက်မလိမ်းဘဲ ဆံသားအလယ်နှင့် ဆံဖျားကိုသာ လိမ်းပါ။ မျက်လုံးထဲ မဝင်စေရန် သတိပြုပါ။"
+      }
+    };
+
+    function getProductDetails(p) {
+      if (CUSTOM_DETAILS[p.itemCode]) {
+        return CUSTOM_DETAILS[p.itemCode];
+      }
+      const isSun = p.category === "Sun Care";
+      const isMakeup = p.category === "Makeup";
+      if (isSun) {
+        return {
+          skinAndArea: "မျက်နှာနှင့် နေရောင်ထိတွေ့နိုင်သော ကိုယ်လုံးအစိတ်အပိုင်းများအတွက် ဖြစ်ပြီး နေ့စဉ် နေရောင်ကာလိုသော အသားအရည်များနှင့် သင့်တော်ပါသည်။",
+          usage: "မနက်ပိုင်း အပြင်မထွက်မီ ၁၅-၂၀ မိနစ်ကြိုတင် လိမ်းပေးပါ။ ညအိပ်ရာမဝင်ခင် သန့်စင်ဆေးကြောပါ။",
+          ingredients: "UV Protection Filters, Moisturizing & Skin-Conditioning Agents",
+          caution: "နေရောင်ကာ ပါဝင်ပစ္စည်းများနှင့် ဓာတ်မတည့်သူများ သတိပြုပါ။ ယားယံ/နီမြန်းပါက ရပ်နားပါ။"
+        };
+      }
+      if (isMakeup) {
+        return {
+          skinAndArea: "မျက်နှာ / နှုတ်ခမ်း / မျက်ခုံး သက်ဆိုင်ရာ အစိတ်အပိုင်းအတွက် ဖြစ်ပြီး အလှပြင်လိုသော ပုံမှန်/ပေါင်းစပ် အသားအရည်များနှင့် သင့်တော်ပါသည်။",
+          usage: "နေ့ခင်း/အပြင်သွားချိန် လိုအပ်သလို လိမ်းပေးပြီး ညအိပ်ရာမဝင်ခင် မိတ်ကပ်ဖျက်ဆေးဖြင့် စင်ကြယ်စွာ ဖျက်ပေးပါ။",
+          ingredients: "Color Pigments, Skin-Conditioning & Smooth-Finish Agents",
+          caution: "အရေပြား ယားယံခြင်း၊ နီမြန်းခြင်း ဖြစ်ပေါ်ပါက ရပ်နားပါ။ ညဘက် မဖျက်ဘဲ မအိပ်ပါနှင့်။"
+        };
+      }
+      return {
+        skinAndArea: "မျက်နှာအသားအရေအတွက် ဖြစ်ပြီး အစိုဓာတ်နှင့် အာဟာရဖြည့်တင်းလိုသော ပုံမှန်၊ ခြောက်သွေ့ နှင့် ပေါင်းစပ် အသားအရည်များနှင့် သင့်တော်ပါသည်။",
+        usage: "မျက်နှာသစ်ပြီးချိန် (မနက်ပိုင်း နှင့် ရေချိုးပြီး/ညအိပ်ရာမဝင်ခင်) မျက်နှာနှင့် လည်ပင်းပေါ် ညင်သာစွာ လိမ်းပေးပါ။",
+        ingredients: "Hydrating Humectants, Botanical Extracts & Skin-Conditioning Agents",
+        caution: "ပါဝင်ပစ္စည်းများနှင့် ဓာတ်မတည့်သူများ သတိပြုပါ။ ယားယံခြင်း၊ နီမြန်းခြင်း ဖြစ်ပေါ်ပါက ဆက်မသုံးဘဲ ရပ်နားပါ။"
+      };
+    }
 
     let PRODUCTS = INITIAL_PRODUCTS.map(p => ({ ...p }));
 
@@ -1322,6 +1633,8 @@
       const p = PRODUCTS.find(x => x.id === id);
       if (!p) return;
       const outOfStock = Number(p.qty) <= 0;
+      const det = getProductDetails(p);
+
       productModalBody.innerHTML = `
         <img class="modal-img" src="${p.file}" alt="${p.enName}" onerror="this.src='japan_direct_logo2_cutout.png'" />
         <div class="item-code">${p.itemCode} · ${p.category} · ${outOfStock ? "ပစ္စည်းပြတ် (Out of Stock)" : "လက်ကျန် " + p.qty + " ခု"}</div>
@@ -1333,13 +1646,23 @@
         </button>
 
         <div class="info-block">
-          <strong>ဂျပန်တိုက်ရိုက် အာမခံ / Japan Direct Authenticity</strong>
-          <div>ဂျပန်ဈေးကွက်မှ တိုက်ရိုက် ဝယ်ယူထားသော ပစ္စည်းဖြစ်ပြီး လက်ကျန်အရေအတွက်ကို Google Sheet နှင့် တိုက်ရိုက် ချိတ်ဆက်ထားပါသည်။</div>
+          <strong>✨ ဘယ်လို အသားအရည် / ဘယ်နေရာအတွက် သင့်တော်လဲ</strong>
+          <div>${det.skinAndArea}</div>
         </div>
 
         <div class="info-block">
-          <strong>အသုံးပြုပုံနှင့် ဓာတ်မတည့်မှု သတိပြုရန် / Usage &amp; Caution</strong>
-          <div>အသားအရေပေါ် ညင်သာစွာ လိမ်းသုံးပါ။ ယားယံခြင်း၊ နီမြန်းခြင်း ဖြစ်ပေါ်ပါက ဆက်လက်မသုံးဘဲ ရပ်နားပါ။</div>
+          <strong>🕒 ဘယ်အချိန်၊ ဘယ်လို လိမ်းသင့်လဲ</strong>
+          <div>${det.usage}</div>
+        </div>
+
+        <div class="info-block">
+          <strong>🌿 အဓိက ပါဝင်ပစ္စည်းများ (Key Ingredients)</strong>
+          <div>${det.ingredients}</div>
+        </div>
+
+        <div class="info-block">
+          <strong>⚠️ ဓာတ်မတည့်မှုနှင့် သတိပြုရန် အချက်များ</strong>
+          <div>${det.caution}</div>
         </div>
       `;
       const addBtn = document.getElementById("modalAddBtn");
@@ -1388,7 +1711,7 @@
       );
     }
 
-    function buildReceiptHTML(order, showCancelBtn) {
+    function buildReceiptHTML(order) {
       const isCancelled = String(order.status || "").toLowerCase() === "cancelled";
       const rows = (order.items || []).map(it => `
         <div class="receipt-row">
@@ -1401,7 +1724,7 @@
         <div class="receipt-card">
           <div class="receipt-row" style="font-weight:800;color:var(--primary);">
             <span>🧾 RECEIPT / ဘောင်ချာ</span>
-            <span style="color:${isCancelled ? "#b91c1c" : "#15803d"};">${order.status}</span>
+            <span style="color:${isCancelled ? "#b91c1c" : "#15803d"};">${order.status || "Confirmed"}</span>
           </div>
           <div class="receipt-row"><span>Order Code:</span><strong>${order.orderCode}</strong></div>
           <div class="receipt-row"><span>ရက်စွဲ/အချိန်:</span><span>${order.createdAt || ""}</span></div>
@@ -1415,11 +1738,13 @@
             <span>စုစုပေါင်း ကျသင့်ငွေ</span>
             <span>${formatMMK(order.totalMMK)}</span>
           </div>
-          ${(showCancelBtn && !isCancelled) ? `
-            <button type="button" class="btn btn-danger" style="width:100%;margin-top:10px;" onclick="cancelOrder('${order.orderCode}')">
-              ❌ Order Cancel လုပ်မည် (Stock ပြန်ပေါင်းမည်)
-            </button>
-          ` : ""}
+          <div class="receipt-notice">
+            <div>ℹ️ အော်ဒါ ပြင်ဆင်လိုခြင်း သို့မဟုတ် <strong>Cancel</strong> လုပ်လိုပါက အောက်ပါ ဖုန်းနံပါတ် သို့မဟုတ် Facebook Page သို့ တိုက်ရိုက် ဆက်သွယ်ပေးပါရန်။</div>
+            <div class="action-row" style="margin-top:8px;">
+              <a class="btn btn-primary" style="flex:1;" href="tel:09784965236">📞 09 784 965236</a>
+              <a class="btn btn-outline" style="flex:1;" href="https://www.facebook.com/japan.direct.beauty.food" target="_blank" rel="noopener noreferrer">📘 Facebook Page</a>
+            </div>
+          </div>
         </div>
       `;
     }
@@ -1564,9 +1889,9 @@
         renderGrid();
 
         showStatus("မှာယူမှု အောင်မြင်ပါပြီ။ Order Code: " + ord.orderCode, false);
-        document.getElementById("checkoutReceiptBox").innerHTML = buildReceiptHTML(ord, true);
+        document.getElementById("checkoutReceiptBox").innerHTML = buildReceiptHTML(ord);
         document.getElementById("lookupOrderInput").value = ord.orderCode;
-        document.getElementById("lookupReceiptResult").innerHTML = buildReceiptHTML(ord, true);
+        document.getElementById("lookupReceiptResult").innerHTML = buildReceiptHTML(ord);
       } catch (err) {
         showStatus("ပို့ရာတွင် အခက်အခဲရှိပါသည်: " + err.message, true);
       } finally {
@@ -1592,28 +1917,9 @@
           return;
         }
         cacheOrderLocal(data.order);
-        box.innerHTML = buildReceiptHTML(data.order, true);
+        box.innerHTML = buildReceiptHTML(data.order);
       } catch (err) {
         box.innerHTML = `<p style="color:#b91c1c;font-size:0.82rem;margin-top:8px;">ရှာဖွေမှု အမှား: ${err.message}</p>`;
-      }
-    }
-
-    async function cancelOrder(orderCode) {
-      if (!confirm("Order (" + orderCode + ") ကို Cancel လုပ်ပြီး လက်ကျန်ပစ္စည်းများ ပြန်ပေါင်းမှာ သေချာပါသလား?")) return;
-      try {
-        const res = await fetch(APPS_SCRIPT_URL, {
-          method: "POST",
-          body: JSON.stringify({ action: "cancelOrder", orderCode: orderCode })
-        });
-        const data = await res.json();
-        if (!data.ok) throw new Error(data.message);
-        alert(data.message);
-        cacheOrderLocal(data.order);
-        await syncProductsFromSheet(false);
-        document.getElementById("lookupReceiptResult").innerHTML = buildReceiptHTML(data.order, false);
-        document.getElementById("checkoutReceiptBox").innerHTML = buildReceiptHTML(data.order, false);
-      } catch (err) {
-        alert("Cancel လုပ်ရာတွင် အခက်အခဲရှိပါသည်: " + err.message);
       }
     }
 
@@ -1631,7 +1937,7 @@
             }
           });
           renderGrid();
-          if (showNotice) alert("Google Sheet ထဲမှ လက်ကျန် Stock စာရင်း Update ဖြစ်သွားပါပြီ။");
+          if (showNotice) alert("လက်ကျန် Stock စာရင်း Update ဖြစ်သွားပါပြီ။");
         }
       } catch (err) {
         if (showNotice) alert("Stock ပြန်စစ်ရာတွင် အခက်အခဲရှိပါသည်: " + err.message);
