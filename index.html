@@ -1645,7 +1645,7 @@
       const det = getProductDetails(p);
 
       productModalBody.innerHTML = `
-        <img class="modal-img" src="${p.file}" alt="${p.enName}" onerror="this.src='japan_direct_logo2_cutout.png'" />
+       <img class="modal-img" src="${p.file}" alt="${p.enName}" onerror="this.src='japan_direct_logo2_cutout.png'" onclick="window.open(this.src, '_blank')" title="ပုံကို ကြီးကြည့်ရန် နှိပ်ပါ" />
         <div class="item-code">${p.itemCode} · ${p.category} · ${outOfStock ? "ပစ္စည်းပြတ် (Out of Stock)" : "လက်ကျန် " + p.qty + " ခု"}</div>
         <h2 style="font-size:1.05rem;margin-top:2px;">${p.myName}</h2>
         <div style="color:#6b7280;font-size:0.86rem;">${p.enName}</div>
