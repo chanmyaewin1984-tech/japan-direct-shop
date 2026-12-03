@@ -1610,20 +1610,23 @@ loadMoreBtn.addEventListener("click", () => {
       });
     }
 
-    function renderGrid() {
+  function renderGrid() {
       const q = searchQuery.trim().toLowerCase();
+      const activeCatNorm = String(activeCategory || "").trim().toLowerCase();
       const filtered = PRODUCTS.filter(p => {
-        const matchCat = activeCategory === "အားလုံး" || p.category === activeCategory;
+        const prodCatNorm = String(p.category || "").trim().toLowerCase();
+        const matchCat = activeCategory === "အားလုံး" || prodCatNorm === activeCatNorm;
         const matchText = !q ||
           String(p.itemCode || "").toLowerCase().includes(q) ||
           String(p.myName || "").toLowerCase().includes(q) ||
           String(p.enName || "").toLowerCase().includes(q) ||
-          String(p.category || "").toLowerCase().includes(q);
+          prodCatNorm.includes(q);
         return matchCat && matchText;
       });
 
       if (!filtered.length) {
         gridEl.innerHTML = `<p style="grid-column:1/-1;text-align:center;padding:28px;color:#6b7280;">ရှာဖွေမှုနှင့် ကိုက်ညီသော ပစ္စည်း မတွေ့ပါ။</p>`;
+        if (loadMoreWrap) loadMoreWrap.style.display = "none";
         return;
       }
 
@@ -2048,9 +2051,10 @@ gridEl.innerHTML = itemsToShow.map(p => {
     document.getElementById("closeAppGuideModal").addEventListener("click", () => appGuideModal.classList.remove("open"));
     appGuideModal.addEventListener("click", e => { if (e.target === appGuideModal) appGuideModal.classList.remove("open"); });
 
-    document.getElementById("resetCategoryBtn").addEventListener("click", () => {
+   document.getElementById("resetCategoryBtn").addEventListener("click", () => {
       activeCategory = "အားလုံး";
       searchQuery = "";
+      visibleCount = 15;
       document.getElementById("searchInput").value = "";
       activeCatLabel.textContent = "အမျိုးအစား: အားလုံး";
       renderDrawerCategories();
