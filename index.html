@@ -1340,7 +1340,15 @@
       }
     };
 
-    function getProductDetails(p) {
+   function getProductDetails(p) {
+      if (p.description && String(p.description).trim()) {
+        return {
+          skinAndArea: String(p.description).trim(),
+          usage: "ပစ္စည်းဘူးခွံ/အညွှန်းပါ လမ်းညွှန်ချက်အတိုင်း နေ့စဉ် အသုံးပြုနိုင်ပါသည်။",
+          ingredients: p.enName || "-",
+          caution: "ပါဝင်ပစ္စည်းများနှင့် ဓာတ်မတည့်သူများ သတိပြုပါ။ ယားယံခြင်း၊ နီမြန်းခြင်း ဖြစ်ပေါ်ပါက ဆက်မသုံးဘဲ ရပ်နားပါ။"
+        };
+      }
       if (CUSTOM_DETAILS[p.itemCode]) {
         return CUSTOM_DETAILS[p.itemCode];
       }
@@ -1923,19 +1931,41 @@
       }
     }
 
-    async function syncProductsFromSheet(showNotice) {
+ async function syncProductsFromSheet(showNotice) {
       try {
         const res = await fetch(APPS_SCRIPT_URL + "?action=getProducts");
         const data = await res.json();
         if (data && data.ok && Array.isArray(data.products) && data.products.length > 0) {
+          let maxId = PRODUCTS.reduce((m, x) => Math.max(m, Number(x.id || 0)), 0);
           data.products.forEach((sp, idx) => {
-            const localMatch = PRODUCTS.find(x => String(x.itemCode || "").toLowerCase() === String(sp.itemCode || "").toLowerCase()) || PRODUCTS[idx];
+            const code = String(sp.itemCode || "").trim();
+            const localMatch = PRODUCTS.find(x => String(x.itemCode || "").toLowerCase() === code.toLowerCase()) || PRODUCTS[idx];
             if (localMatch) {
               localMatch.qty = Number(sp.qty || 0);
               if (Number(sp.priceMMK) > 0) localMatch.priceMMK = Number(sp.priceMMK);
               if (sp.file) localMatch.file = String(sp.file).trim();
+              if (sp.myName) localMatch.myName = String(sp.myName).trim();
+              if (sp.enName) localMatch.enName = String(sp.enName).trim();
+              if (sp.category) localMatch.category = String(sp.category).trim();
+              if (sp.description !== undefined) localMatch.description = String(sp.description || "").trim();
+            } else if (code) {
+              maxId += 1;
+              const cat = String(sp.category || "Skincare").trim();
+              if (cat && !CATEGORIES.includes(cat)) CATEGORIES.push(cat);
+              PRODUCTS.push({
+                id: maxId,
+                itemCode: code,
+                file: String(sp.file || "japan_direct_logo2_cutout.png").trim(),
+                qty: Number(sp.qty || 0),
+                category: cat,
+                myName: String(sp.myName || code).trim(),
+                enName: String(sp.enName || "").trim(),
+                priceMMK: Number(sp.priceMMK || 0),
+                description: String(sp.description || "").trim()
+              });
             }
           });
+          renderDrawerCategories();
           renderGrid();
           if (showNotice) alert("လက်ကျန် Stock စာရင်း Update ဖြစ်သွားပါပြီ။");
         }
