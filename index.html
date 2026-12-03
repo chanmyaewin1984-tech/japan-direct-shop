@@ -367,7 +367,7 @@
     }
     .card:hover { transform: translateY(-2px); }
     .card.out-of-stock { opacity: 0.82; }
-  .thumb-wrap {
+    .thumb-wrap {
       position: relative;
       width: 100%;
       height: 200px;
@@ -587,6 +587,7 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
+      overflow-y: auto;
     }
     .drawer-cat-btn {
       width: 100%;
@@ -641,7 +642,7 @@
       font-weight: 700;
       cursor: pointer;
     }
-   .modal-img {
+    .modal-img {
       width: 100%;
       max-height: 420px;
       object-fit: contain;
@@ -827,11 +828,13 @@
     <input class="search-input" id="searchInput" type="search" placeholder="ပစ္စည်းအမည် (မြန်မာ / English) သို့မဟုတ် Item Code (item-01) ရှာရန်..." />
 
     <section class="grid" id="productGrid"></section>
-<div id="loadMoreWrap" style="text-align:center; margin:20px 0;">
-      <button type="button" id="loadMoreBtn" style="padding:10px 24px; border-radius:8px; border:none; background:#7a1c3b; color:#fff; cursor:pointer;">
-        ပိုကြည့်ရန် (Show More)
+
+    <div id="loadMoreWrap" style="text-align:center; margin:20px 0;">
+      <button type="button" id="loadMoreBtn" style="padding:10px 24px; border-radius:8px; border:none; background:#7a1c3b; color:#fff; font-weight:700; cursor:pointer;">
+        ပိုကြည့်ရန်...
       </button>
     </div>
+
     <!-- Footer: Contact & Quick Call -->
     <footer class="site-footer" id="contactFooter">
       <div>
@@ -1346,7 +1349,7 @@
       }
     };
 
-   function getProductDetails(p) {
+    function getProductDetails(p) {
       if (p.description && String(p.description).trim()) {
         return {
           skinAndArea: String(p.description).trim(),
@@ -1358,8 +1361,9 @@
       if (CUSTOM_DETAILS[p.itemCode]) {
         return CUSTOM_DETAILS[p.itemCode];
       }
-      const isSun = p.category === "Sun Care";
-      const isMakeup = p.category === "Makeup";
+      const catLower = String(p.category || "").toLowerCase();
+      const isSun = catLower.includes("sun");
+      const isMakeup = catLower.includes("makeup") || catLower.includes("မိတ်ကပ်");
       if (isSun) {
         return {
           skinAndArea: "မျက်နှာနှင့် နေရောင်ထိတွေ့နိုင်သော ကိုယ်လုံးအစိတ်အပိုင်းများအတွက် ဖြစ်ပြီး နေ့စဉ် နေရောင်ကာလိုသော အသားအရည်များနှင့် သင့်တော်ပါသည်။",
@@ -1445,31 +1449,33 @@
     showcaseWrap.addEventListener("mouseenter", stopAutoSlide);
     showcaseWrap.addEventListener("mouseleave", startAutoSlide);
 
-    const CATEGORIES = ["အားလုံး", "Skincare", "Sun Care", "Makeup"];
+    let CATEGORIES = ["အားလုံး", "Skincare", "Sun Care", "Makeup"];
     let activeCategory = "အားလုံး";
     let searchQuery = "";
     let cart = [];
     let selectedScreenshot = { base64: "", name: "", mimeType: "" };
-let visibleCount = 15;
-const loadMoreBtn = document.getElementById("loadMoreBtn");
-const loadMoreWrap = document.getElementById("loadMoreWrap");
+    let visibleCount = 15;
 
-function updateLoadMoreButton(totalFiltered) {
-  if (!loadMoreBtn || !loadMoreWrap) return;
-  if (visibleCount >= totalFiltered) {
-    loadMoreWrap.style.display = "none";
-  } else {
-    loadMoreWrap.style.display = "block";
-    loadMoreBtn.textContent = `ပိုကြည့်ရန် (${visibleCount} / ${totalFiltered})`;
-  }
-}
+    const loadMoreBtn = document.getElementById("loadMoreBtn");
+    const loadMoreWrap = document.getElementById("loadMoreWrap");
 
-if (loadMoreBtn) {
-loadMoreBtn.addEventListener("click", () => {
-    visibleCount += 15;
-    renderGrid();
-  });
-}
+    function updateLoadMoreButton(totalFiltered) {
+      if (!loadMoreBtn || !loadMoreWrap) return;
+      if (visibleCount >= totalFiltered) {
+        loadMoreWrap.style.display = "none";
+      } else {
+        loadMoreWrap.style.display = "block";
+        loadMoreBtn.textContent = "ပိုကြည့်ရန်...";
+      }
+    }
+
+    if (loadMoreBtn) {
+      loadMoreBtn.addEventListener("click", () => {
+        visibleCount += 15;
+        renderGrid();
+      });
+    }
+
     const gridEl = document.getElementById("productGrid");
     const drawerBackdrop = document.getElementById("drawerBackdrop");
     const drawerCatList = document.getElementById("drawerCatList");
@@ -1593,12 +1599,29 @@ loadMoreBtn.addEventListener("click", () => {
       document.getElementById("bottomCartCount").textContent = total;
     }
 
+    function rebuildCategoriesFromProducts() {
+      const seen = new Set(["အားလုံး"]);
+      const list = ["အားလုံး"];
+      PRODUCTS.forEach(p => {
+        const c = String(p.category || "").trim();
+        if (c && !seen.has(c)) {
+          seen.add(c);
+          list.push(c);
+        }
+      });
+      CATEGORIES = list;
+      if (activeCategory !== "အားလုံး" && !seen.has(activeCategory)) {
+        activeCategory = "အားလုံး";
+        activeCatLabel.textContent = "အမျိုးအစား: အားလုံး";
+      }
+    }
+
     function renderDrawerCategories() {
       drawerCatList.innerHTML = CATEGORIES.map(cat =>
         `<button type="button" class="drawer-cat-btn ${cat === activeCategory ? "active" : ""}" data-cat="${cat}">${cat}</button>`
       ).join("");
       drawerCatList.querySelectorAll(".drawer-cat-btn").forEach(btn => {
-       btn.addEventListener("click", () => {
+        btn.addEventListener("click", () => {
           activeCategory = btn.dataset.cat;
           visibleCount = 15;
           activeCatLabel.textContent = "အမျိုးအစား: " + activeCategory;
@@ -1610,12 +1633,15 @@ loadMoreBtn.addEventListener("click", () => {
       });
     }
 
-  function renderGrid() {
+    function renderGrid() {
       const q = searchQuery.trim().toLowerCase();
       const activeCatNorm = String(activeCategory || "").trim().toLowerCase();
       const filtered = PRODUCTS.filter(p => {
         const prodCatNorm = String(p.category || "").trim().toLowerCase();
-        const matchCat = activeCategory === "အားလုံး" || prodCatNorm === activeCatNorm;
+        const matchCat = activeCategory === "အားလုံး" ||
+          prodCatNorm === activeCatNorm ||
+          prodCatNorm.includes(activeCatNorm) ||
+          activeCatNorm.includes(prodCatNorm);
         const matchText = !q ||
           String(p.itemCode || "").toLowerCase().includes(q) ||
           String(p.myName || "").toLowerCase().includes(q) ||
@@ -1630,29 +1656,30 @@ loadMoreBtn.addEventListener("click", () => {
         return;
       }
 
+      const itemsToShow = filtered.slice(0, visibleCount);
+      gridEl.innerHTML = itemsToShow.map(p => {
+        const outOfStock = Number(p.qty) <= 0;
+        return `
+          <article class="card ${outOfStock ? "out-of-stock" : ""}" data-id="${p.id}">
+            <div class="thumb-wrap">
+              <span class="qty-badge ${outOfStock ? "out" : ""}">${outOfStock ? "Out of Stock" : "ကျန် " + p.qty}</span>
+              <img src="${p.file}" alt="${p.enName}" loading="lazy" style="width:100%; height:100%; object-fit:contain; object-position:center; background:#fff; border-radius:10px;" onerror="this.src='japan_direct_logo2_cutout.png'" />
+            </div>
+            <div class="card-body">
+              <span class="item-code">${p.itemCode} · ${p.category}</span>
+              <div class="title-my">${p.myName}</div>
+              <div class="title-en">${p.enName}</div>
+              <div class="price">${formatMMK(p.priceMMK)}</div>
+              <button type="button" class="add-btn" data-add="${p.id}" ${outOfStock ? "disabled" : ""}>
+                ${outOfStock ? "ပစ္စည်းပြတ် (Out of Stock)" : "+ ဈေးဝယ်ခြင်းထဲ ထည့်မယ်"}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
 
-const itemsToShow = filtered.slice(0, visibleCount);
-gridEl.innerHTML = itemsToShow.map(p => {
-  const outOfStock = Number(p.qty) <= 0;
-  return `
-    <article class="card ${outOfStock ? "out-of-stock" : ""}" data-id="${p.id}">
-      <div class="thumb-wrap">
-        <span class="qty-badge ${outOfStock ? "out" : ""}">${outOfStock ? "Out of Stock" : "ကျန် " + p.qty}</span>
-        <img src="${p.file}" alt="${p.enName}" loading="lazy" style="width:100%; height:100%; object-fit:contain; object-position:center; background:#fff; border-radius:10px;" onerror="this.src='japan_direct_logo2_cutout.png'" />
-      </div>
-      <div class="card-body">
-        <span class="item-code">${p.itemCode} · ${p.category}</span>
-        <div class="title-my">${p.myName}</div>
-        <div class="title-en">${p.enName}</div>
-        <div class="price">${formatMMK(p.priceMMK)}</div>
-        <button type="button" class="add-btn" data-add="${p.id}" ${outOfStock ? "disabled" : ""}>
-          ${outOfStock ? "ပစ္စည်းပြတ် (Out of Stock)" : "+ ဈေးဝယ်ခြင်းထဲ ထည့်မယ်"}
-        </button>
-      </div>
-    </article>
-  `;
-}).join("");
       updateLoadMoreButton(filtered.length);
+
       gridEl.querySelectorAll(".card").forEach(card => {
         card.addEventListener("click", e => {
           if (e.target.closest(".add-btn")) return;
@@ -1675,7 +1702,7 @@ gridEl.innerHTML = itemsToShow.map(p => {
       const det = getProductDetails(p);
 
       productModalBody.innerHTML = `
-       <img class="modal-img" src="${p.file}" alt="${p.enName}" onerror="this.src='japan_direct_logo2_cutout.png'" onclick="window.open(this.src, '_blank')" title="ပုံကို ကြီးကြည့်ရန် နှိပ်ပါ" />
+        <img class="modal-img" src="${p.file}" alt="${p.enName}" onerror="this.src='japan_direct_logo2_cutout.png'" onclick="window.open(this.src, '_blank')" title="ပုံကို ကြီးကြည့်ရန် နှိပ်ပါ" />
         <div class="item-code">${p.itemCode} · ${p.category} · ${outOfStock ? "ပစ္စည်းပြတ် (Out of Stock)" : "လက်ကျန် " + p.qty + " ခု"}</div>
         <h2 style="font-size:1.05rem;margin-top:2px;">${p.myName}</h2>
         <div style="color:#6b7280;font-size:0.86rem;">${p.enName}</div>
@@ -1962,7 +1989,7 @@ gridEl.innerHTML = itemsToShow.map(p => {
       }
     }
 
- async function syncProductsFromSheet(showNotice) {
+    async function syncProductsFromSheet(showNotice) {
       try {
         const res = await fetch(APPS_SCRIPT_URL + "?action=getProducts");
         const data = await res.json();
@@ -1982,7 +2009,6 @@ gridEl.innerHTML = itemsToShow.map(p => {
             } else if (code) {
               maxId += 1;
               const cat = String(sp.category || "Skincare").trim();
-              if (cat && !CATEGORIES.includes(cat)) CATEGORIES.push(cat);
               PRODUCTS.push({
                 id: maxId,
                 itemCode: code,
@@ -1996,6 +2022,7 @@ gridEl.innerHTML = itemsToShow.map(p => {
               });
             }
           });
+          rebuildCategoriesFromProducts();
           renderDrawerCategories();
           renderGrid();
           if (showNotice) alert("လက်ကျန် Stock စာရင်း Update ဖြစ်သွားပါပြီ။");
@@ -2051,7 +2078,7 @@ gridEl.innerHTML = itemsToShow.map(p => {
     document.getElementById("closeAppGuideModal").addEventListener("click", () => appGuideModal.classList.remove("open"));
     appGuideModal.addEventListener("click", e => { if (e.target === appGuideModal) appGuideModal.classList.remove("open"); });
 
-   document.getElementById("resetCategoryBtn").addEventListener("click", () => {
+    document.getElementById("resetCategoryBtn").addEventListener("click", () => {
       activeCategory = "အားလုံး";
       searchQuery = "";
       visibleCount = 15;
@@ -2075,14 +2102,14 @@ gridEl.innerHTML = itemsToShow.map(p => {
       }
     });
 
-  document.getElementById("searchInput").addEventListener("input", e => {
+    document.getElementById("searchInput").addEventListener("input", e => {
       searchQuery = e.target.value;
       visibleCount = 15;
       renderGrid();
     });
 
     try { renderSlides(); startAutoSlide(); } catch (e) {}
-    try { renderGrid(); } catch (e) {}
+    try { rebuildCategoriesFromProducts(); renderDrawerCategories(); renderGrid(); } catch (e) {}
     try { updateCartBadge(); applySavedUserToUI(); } catch (e) {}
     syncProductsFromSheet(false);
   </script>
