@@ -827,7 +827,11 @@
     <input class="search-input" id="searchInput" type="search" placeholder="ပစ္စည်းအမည် (မြန်မာ / English) သို့မဟုတ် Item Code (item-01) ရှာရန်..." />
 
     <section class="grid" id="productGrid"></section>
-
+<div id="loadMoreWrap" style="text-align:center; margin:20px 0;">
+      <button type="button" id="loadMoreBtn" style="padding:10px 24px; border-radius:8px; border:none; background:#7a1c3b; color:#fff; cursor:pointer;">
+        ပိုကြည့်ရန် (Show More)
+      </button>
+    </div>
     <!-- Footer: Contact & Quick Call -->
     <footer class="site-footer" id="contactFooter">
       <div>
@@ -1446,7 +1450,26 @@
     let searchQuery = "";
     let cart = [];
     let selectedScreenshot = { base64: "", name: "", mimeType: "" };
+let visibleCount = 15;
+const loadMoreBtn = document.getElementById("loadMoreBtn");
+const loadMoreWrap = document.getElementById("loadMoreWrap");
 
+function updateLoadMoreButton(totalFiltered) {
+  if (!loadMoreBtn || !loadMoreWrap) return;
+  if (visibleCount >= totalFiltered) {
+    loadMoreWrap.style.display = "none";
+  } else {
+    loadMoreWrap.style.display = "block";
+    loadMoreBtn.textContent = `ပိုကြည့်ရန် (${visibleCount} / ${totalFiltered})`;
+  }
+}
+
+if (loadMoreBtn) {
+  loadMoreBtn.addEventListener("click", () => {
+    visibleCount += 15;
+    renderProducts(); // ကိုယ့် Code ထဲက Product ပြတဲ့ Function နာမည်အတိုင်း ပြောင်းပါ
+  });
+}
     const gridEl = document.getElementById("productGrid");
     const drawerBackdrop = document.getElementById("drawerBackdrop");
     const drawerCatList = document.getElementById("drawerCatList");
@@ -1603,26 +1626,32 @@
         return;
       }
 
-      gridEl.innerHTML = filtered.map(p => {
-        const outOfStock = Number(p.qty) <= 0;
-        return `
-          <article class="card ${outOfStock ? "out-of-stock" : ""}" data-id="${p.id}">
-            <div class="thumb-wrap">
-              <span class="qty-badge ${outOfStock ? "out" : ""}">${outOfStock ? "Out of Stock" : "ကျန် " + p.qty}</span>
-              <img src="${p.file}" alt="${p.enName}" loading="lazy" style="width:100%; height:100%; object-fit:contain; object-position:center; background:#fff; border-radius:10px;" onerror="this.src='japan_direct_logo2_cutout.png'" />
-            </div>
-            <div class="card-body">
-              <span class="item-code">${p.itemCode} · ${p.category}</span>
-              <div class="title-my">${p.myName}</div>
-              <div class="title-en">${p.enName}</div>
-              <div class="price">${formatMMK(p.priceMMK)}</div>
-              <button type="button" class="add-btn" data-add="${p.id}" ${outOfStock ? "disabled" : ""}>
-                ${outOfStock ? "ပစ္စည်းပြတ် (Out of Stock)" : "+ ဈေးဝယ်ခြင်းထဲ ထည့်မယ်"}
-              </button>
-            </div>
-          </article>
-        `;
-      }).join("");
+    let visibleCount = 15;
+
+// Category သို့မဟုတ် Search ပြောင်းတဲ့ Function ထဲမှာ ဒီလိုင်းလေး ထည့်ပါ:
+// visibleCount = 15;
+
+const itemsToShow = filtered.slice(0, visibleCount);
+gridEl.innerHTML = itemsToShow.map(p => {
+  const outOfStock = Number(p.qty) <= 0;
+  return `
+    <article class="card ${outOfStock ? "out-of-stock" : ""}" data-id="${p.id}">
+      <div class="thumb-wrap">
+        <span class="qty-badge ${outOfStock ? "out" : ""}">${outOfStock ? "Out of Stock" : "ကျန် " + p.qty}</span>
+        <img src="${p.file}" alt="${p.enName}" loading="lazy" style="width:100%; height:100%; object-fit:contain; object-position:center; background:#fff; border-radius:10px;" onerror="this.src='japan_direct_logo2_cutout.png'" />
+      </div>
+      <div class="card-body">
+        <span class="item-code">${p.itemCode} · ${p.category}</span>
+        <div class="title-my">${p.myName}</div>
+        <div class="title-en">${p.enName}</div>
+        <div class="price">${formatMMK(p.priceMMK)}</div>
+        <button type="button" class="add-btn" data-add="${p.id}" ${outOfStock ? "disabled" : ""}>
+          ${outOfStock ? "ပစ္စည်းပြတ် (Out of Stock)" : "+ ဈေးဝယ်ခြင်းထဲ ထည့်မယ်"}
+        </button>
+      </div>
+    </article>
+  `;
+}).join("");
 
       gridEl.querySelectorAll(".card").forEach(card => {
         card.addEventListener("click", e => {
