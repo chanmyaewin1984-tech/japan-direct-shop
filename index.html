@@ -1465,9 +1465,9 @@ function updateLoadMoreButton(totalFiltered) {
 }
 
 if (loadMoreBtn) {
-  loadMoreBtn.addEventListener("click", () => {
+loadMoreBtn.addEventListener("click", () => {
     visibleCount += 15;
-    renderProducts(); // ကိုယ့် Code ထဲက Product ပြတဲ့ Function နာမည်အတိုင်း ပြောင်းပါ
+    renderGrid();
   });
 }
     const gridEl = document.getElementById("productGrid");
@@ -1626,10 +1626,6 @@ if (loadMoreBtn) {
         return;
       }
 
-    let visibleCount = 15;
-
-// Category သို့မဟုတ် Search ပြောင်းတဲ့ Function ထဲမှာ ဒီလိုင်းလေး ထည့်ပါ:
-// visibleCount = 15;
 
 const itemsToShow = filtered.slice(0, visibleCount);
 gridEl.innerHTML = itemsToShow.map(p => {
@@ -1652,7 +1648,7 @@ gridEl.innerHTML = itemsToShow.map(p => {
     </article>
   `;
 }).join("");
-
+      updateLoadMoreButton(filtered.length);
       gridEl.querySelectorAll(".card").forEach(card => {
         card.addEventListener("click", e => {
           if (e.target.closest(".add-btn")) return;
@@ -2074,8 +2070,9 @@ gridEl.innerHTML = itemsToShow.map(p => {
       }
     });
 
-    document.getElementById("searchInput").addEventListener("input", e => {
+  document.getElementById("searchInput").addEventListener("input", e => {
       searchQuery = e.target.value;
+      visibleCount = 15;
       renderGrid();
     });
 
