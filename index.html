@@ -1608,7 +1608,7 @@
           <article class="card ${outOfStock ? "out-of-stock" : ""}" data-id="${p.id}">
             <div class="thumb-wrap">
               <span class="qty-badge ${outOfStock ? "out" : ""}">${outOfStock ? "Out of Stock" : "ကျန် " + p.qty}</span>
-              <img src="${p.file}" alt="${p.enName}" loading="lazy" onerror="this.src='japan_direct_logo2_cutout.png'" />
+              <img src="${p.file}" alt="${p.enName}" loading="lazy" style="width:100%; height:150px; object-fit:cover; border-radius:10px;" onerror="this.src='japan_direct_logo2_cutout.png'" />
             </div>
             <div class="card-body">
               <span class="item-code">${p.itemCode} · ${p.category}</span>
