@@ -309,17 +309,35 @@
       margin: 10px 0;
     }
 
-    @media print {
-      body * { visibility: hidden; }
-      #receiptPrintArea, #receiptPrintArea * { visibility: visible; }
-      #receiptPrintArea {
-        position: fixed;
-        left: 0; top: 0;
-        width: 100%;
-        padding: 16px;
-        background: #fff;
+  @media print {
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
       }
-      .no-print { display: none !important; }
+      body > *:not(.layout) {
+        display: none !important;
+      }
+      .layout {
+        display: block !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+      }
+      .layout > section:not(#receiptPrintArea) {
+        display: none !important;
+      }
+      #receiptPrintArea {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        padding: 12px !important;
+        margin: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
     }
   </style>
 </head>
