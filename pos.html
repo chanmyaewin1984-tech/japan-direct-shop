@@ -52,13 +52,34 @@
     }
     .add-prod-form {
       display: grid;
-      grid-template-columns: 1.3fr 1.6fr 1fr 1fr auto;
+      grid-template-columns: 1.5fr 1.6fr 1fr 1fr auto;
       gap: 8px;
       margin-bottom: 10px;
     }
-    @media (max-width: 720px) {
+    @media (max-width: 760px) {
       .add-prod-form { grid-template-columns: 1fr; }
     }
+    .barcode-input-wrap {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
+    .barcode-input-wrap input {
+      flex: 1;
+      min-width: 0;
+    }
+    .mini-cam-btn {
+      border: none;
+      background: #1d4ed8;
+      color: #fff;
+      border-radius: 8px;
+      padding: 9px 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .mini-cam-btn:hover { background: #1e40af; }
     .scan-bar {
       display: flex;
       gap: 8px;
@@ -201,7 +222,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.7);
+      background: rgba(0, 0, 0, 0.72);
       z-index: 999;
       align-items: center;
       justify-content: center;
@@ -217,7 +238,7 @@
     }
     video#camVideo {
       width: 100%;
-      max-height: 280px;
+      max-height: 270px;
       background: #000;
       border-radius: 8px;
       margin: 10px 0;
@@ -240,7 +261,7 @@
   <header class="app-header">
     <div>
       <h1>🏪 ကောင်းပြည့်စုံစတိုး — POS ရောင်းချမှုစနစ်</h1>
-      <small>ကောင်းပြည့်စုံစတိုး • Barcode Scan • ပစ္စည်းရွေး • စာရင်းတွက် • ဘောင်ချာထုတ်</small>
+      <small>ကောင်းပြည့်စုံစတိုး • ဖုန်း/Camera &amp; USB Barcode Scan • စာရင်းတွက် • ဘောင်ချာထုတ်</small>
     </div>
     <div>
       <strong id="todaySalesBadge">စုစုပေါင်း ရောင်းရငွေ: 0 ကျပ်</strong>
@@ -252,20 +273,23 @@
     <section class="panel">
       <h2>📦 ကောင်းပြည့်စုံစတိုး ပစ္စည်းစာရင်း</h2>
 
-      <!-- ပစ္စည်းအသစ်ထည့်ရန် Form (Barcode နံပါတ် ပါဝင်သည်) -->
+      <!-- ပစ္စည်းအသစ်ထည့်ရန် Form (Camera ခလုတ်ဖြင့် ဘားကုဒ် တန်းထည့်နိုင်သည်) -->
       <div class="add-prod-form">
-        <input type="text" id="newProdBarcode" placeholder="Barcode (ဥပမာ 888...)" />
+        <div class="barcode-input-wrap">
+          <input type="text" id="newProdBarcode" placeholder="Barcode နံပါတ်" />
+          <button type="button" class="mini-cam-btn" title="Camera ဖြင့် Barcode ဖတ်ထည့်ရန်" onclick="openCameraForTarget('newProdBarcode')">📷</button>
+        </div>
         <input type="text" id="newProdName" placeholder="ပစ္စည်းအမည်" />
         <input type="number" id="newProdPrice" placeholder="ဈေး (ကျပ်)" min="0" />
         <input type="number" id="newProdQty" placeholder="လက်ကျန်" min="0" value="20" />
         <button type="button" class="btn btn-green" onclick="addProduct()">+ ထည့်မည်</button>
       </div>
 
-      <!-- Barcode ရိုက်ထည့် / USB Scanner / Camera Scan -->
+      <!-- ရောင်းချရန် / Scan ဖတ်ပြီး ဈေးဝယ်ခြင်းထဲ ထည့်ရန် -->
       <div class="scan-bar">
         <input type="text" id="barcodeScanInput" placeholder="Barcode ဖတ်ရန် / ရိုက်ထည့်ပြီး Enter နှိပ်ပါ..." onkeydown="handleBarcodeInputKey(event)" />
         <button type="button" class="btn btn-green" onclick="scanBarcodeValue()">🔍 ထည့်မည်</button>
-        <button type="button" class="btn btn-blue" onclick="openCameraScanner()">📷 Camera Scan</button>
+        <button type="button" class="btn btn-blue" onclick="openCameraForTarget('cart')">📷 Camera Scan</button>
       </div>
 
       <input type="search" id="searchProdInput" placeholder="ပစ္စည်းအမည် သို့မဟုတ် Barcode ဖြင့် ရှာရန်..." style="width:100%;" oninput="renderProducts()" />
@@ -343,10 +367,12 @@
   <!-- Camera Barcode Scanner Modal -->
   <div class="cam-modal" id="camModal">
     <div class="cam-box">
-      <h3 style="color:#1b4332; font-size:1rem;">📷 Camera ဖြင့် ဘားကုဒ်ဖတ်ရန်</h3>
+      <h3 style="color:#1b4332; font-size:1rem;" id="camModalTitle">📷 ဖုန်း / Camera ဖြင့် ဘားကုဒ်ဖတ်ရန်</h3>
       <p style="font-size:0.78rem; color:#6b7280; margin-top:4px;" id="camStatusText">Camera ကို ဖွင့်နေပါသည်...</p>
       <video id="camVideo" playsinline autoplay muted></video>
-      <div style="display:flex; justify-content:flex-end; gap:8px;">
+      <input type="file" id="barcodeImgFile" accept="image/*" capture="environment" style="display:none;" onchange="handleBarcodeImageFile(event)" />
+      <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-blue" onclick="document.getElementById('barcodeImgFile').click()">🖼️ ပုံမှ ဖတ်ရန်</button>
         <button type="button" class="btn btn-red" onclick="closeCameraScanner()">ပိတ်မည်</button>
       </div>
     </div>
@@ -368,7 +394,8 @@
     let salesHistory = JSON.parse(localStorage.getItem(SALES_KEY) || "[]");
     let cart = [];
 
-    // USB Barcode Scanner Keybuffer Support
+    // Scan Target: "cart" | "newProdBarcode" | { editProdId: number }
+    let activeScanTarget = "cart";
     let scanBuffer = "";
     let lastScanTime = 0;
     let camStream = null;
@@ -419,6 +446,13 @@
       event.stopPropagation();
       const prod = products.find(p => p.id === id);
       if (!prod) return;
+      const choice = confirm(
+        prod.name + " အတွက် Barcode နံပါတ်ကို\nOK = ဖုန်း/Camera ဖြင့် ဖတ်ထည့်မည်\nCancel = ကိုယ်တိုင် ရိုက်ထည့်/ပြင်မည်"
+      );
+      if (choice) {
+        openCameraForTarget({ editProdId: id });
+        return;
+      }
       const nextBc = prompt(prod.name + " အတွက် Barcode နံပါတ် ထည့်ပါ:", prod.barcode || "");
       if (nextBc === null) return;
       prod.barcode = nextBc.trim();
@@ -446,16 +480,34 @@
       `).join("") || `<p style="color:#6b7280;">ပစ္စည်း မတွေ့ပါ</p>`;
     }
 
-    function addByBarcodeCode(code) {
-      const clean = String(code || "").trim();
-      if (!clean) return false;
+    function applyScannedBarcode(rawCode) {
+      const clean = String(rawCode || "").trim();
+      if (!clean) return;
+
+      if (activeScanTarget === "newProdBarcode") {
+        document.getElementById("newProdBarcode").value = clean;
+        alert("ပစ္စည်းအသစ် Barcode ထည့်ပြီးပါပြီ: " + clean);
+        return;
+      }
+
+      if (activeScanTarget && typeof activeScanTarget === "object" && activeScanTarget.editProdId) {
+        const prod = products.find(p => p.id === activeScanTarget.editProdId);
+        if (prod) {
+          prod.barcode = clean;
+          saveData();
+          renderProducts();
+          alert(prod.name + " အတွက် Barcode (" + clean + ") သိမ်းဆည်းပြီးပါပြီ။");
+        }
+        return;
+      }
+
       const found = products.find(p => String(p.barcode || "").trim() === clean);
       if (found) {
         addToCart(found.id);
-        return true;
+      } else {
+        alert("Barcode (" + clean + ") နှင့် ကိုက်ညီသော ပစ္စည်း မတွေ့ပါ။ ပစ္စည်းအသစ်ထည့်ရန် Barcode အကွက်ထဲ ထည့်ပေးထားပါသည်: " + clean);
+        document.getElementById("newProdBarcode").value = clean;
       }
-      alert("Barcode (" + clean + ") နှင့် ကိုက်ညီသော ပစ္စည်း မတွေ့ပါ။");
-      return false;
     }
 
     function handleBarcodeInputKey(e) {
@@ -469,12 +521,12 @@
       const input = document.getElementById("barcodeScanInput");
       const code = input.value.trim();
       if (!code) return;
-      addByBarcodeCode(code);
+      activeScanTarget = "cart";
+      applyScannedBarcode(code);
       input.value = "";
       input.focus();
     }
 
-    // Global keyboard listener for USB / Bluetooth Barcode Scanners that send fast characters + Enter
     document.addEventListener("keydown", (e) => {
       const activeTag = document.activeElement ? document.activeElement.tagName : "";
       if (activeTag === "INPUT" || activeTag === "TEXTAREA" || activeTag === "SELECT") return;
@@ -489,7 +541,8 @@
         if (scanBuffer.length >= 3) {
           const codeToFind = scanBuffer;
           scanBuffer = "";
-          addByBarcodeCode(codeToFind);
+          activeScanTarget = "cart";
+          applyScannedBarcode(codeToFind);
         }
         scanBuffer = "";
       } else if (e.key.length === 1) {
@@ -497,21 +550,67 @@
       }
     });
 
-    async function openCameraScanner() {
-      const modal = document.getElementById("camModal");
-      const statusEl = document.getElementById("camStatusText");
-      const videoEl = document.getElementById("camVideo");
-      modal.classList.add("open");
+    function createBarcodeDetector() {
+      if (!("BarcodeDetector" in window)) return null;
+      return new BarcodeDetector({
+        formats: ["ean_13", "ean_8", "code_128", "code_39", "upc_a", "upc_e", "qr_code"]
+      });
+    }
 
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        statusEl.textContent = "ဤ Browser တွင် Camera ဖွင့်၍ မရပါ။";
+    async function handleBarcodeImageFile(e) {
+      const file = e.target.files && e.target.files[0];
+      e.target.value = "";
+      if (!file) return;
+
+      const statusEl = document.getElementById("camStatusText");
+      const detector = createBarcodeDetector();
+      if (!detector) {
+        statusEl.textContent = "ဤ Browser တွင် BarcodeDetector မပါဝင်ပါ (Chrome / Edge ဖြင့် စမ်းသပ်ပါ)။";
         return;
       }
 
-      if (!("BarcodeDetector" in window)) {
-        statusEl.textContent = "ဤ Browser တွင် Camera BarcodeDetector မပါဝင်ပါ (Chrome / Edge ဖြင့် စမ်းသပ်ပါ သို့မဟုတ် USB Scanner သုံးပါ)။";
+      try {
+        const bitmap = await createImageBitmap(file);
+        const barcodes = await detector.detect(bitmap);
+        if (barcodes && barcodes.length > 0 && barcodes[0].rawValue) {
+          const code = String(barcodes[0].rawValue).trim();
+          closeCameraScanner();
+          applyScannedBarcode(code);
+        } else {
+          statusEl.textContent = "ပုံထဲမှ ဘားကုဒ်ကို ရှင်းလင်းစွာ ဖတ်မရပါ — အခြားပုံ သို့မဟုတ် Camera ဖြင့် ထပ်ကြိုးစားပါ။";
+        }
+      } catch (err) {
+        statusEl.textContent = "ပုံမှ ဖတ်ရာတွင် အခက်အခဲရှိပါသည်: " + err.message;
+      }
+    }
+
+    async function openCameraForTarget(target) {
+      activeScanTarget = target;
+      const modal = document.getElementById("camModal");
+      const titleEl = document.getElementById("camModalTitle");
+      const statusEl = document.getElementById("camStatusText");
+      const videoEl = document.getElementById("camVideo");
+
+      if (target === "newProdBarcode") {
+        titleEl.textContent = "📷 ပစ္စည်းအသစ်အတွက် ဘားကုဒ်ဖတ်ရန်";
+      } else if (target && typeof target === "object" && target.editProdId) {
+        titleEl.textContent = "📷 Barcode အသစ် ဖတ်ထည့်ရန်";
       } else {
-        statusEl.textContent = "ဘားကုဒ်ကို Camera ရှေ့တွင် ချိန်ပြပါ...";
+        titleEl.textContent = "📷 ရောင်းချရန် ဘားကုဒ်ဖတ်ရန်";
+      }
+
+      modal.classList.add("open");
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        statusEl.textContent = "Live Camera မရပါ — 'ပုံမှ ဖတ်ရန်' ခလုတ်ဖြင့် ဓာတ်ပုံရွေးပြီး ဖတ်နိုင်ပါသည်။";
+        return;
+      }
+
+      const detector = createBarcodeDetector();
+      if (!detector) {
+        statusEl.textContent = "ဤ Browser တွင် Live BarcodeDetector မပါဝင်ပါ — Chrome/Edge သုံးပါ သို့မဟုတ် 'ပုံမှ ဖတ်ရန်' ကို နှိပ်ပါ။";
+      } else {
+        statusEl.textContent = "ဘားကုဒ်ကို ဖုန်း/Camera ရှေ့တွင် ချိန်ပြပါ...";
       }
 
       try {
@@ -520,11 +619,7 @@
         });
         videoEl.srcObject = camStream;
 
-        if ("BarcodeDetector" in window) {
-          const detector = new BarcodeDetector({
-            formats: ["ean_13", "ean_8", "code_128", "code_39", "upc_a", "upc_e", "qr_code"]
-          });
-
+        if (detector) {
           const detectFrame = async () => {
             if (!modal.classList.contains("open")) return;
             try {
@@ -534,7 +629,7 @@
                   const val = String(barcodes[0].rawValue || "").trim();
                   if (val) {
                     closeCameraScanner();
-                    addByBarcodeCode(val);
+                    applyScannedBarcode(val);
                     return;
                   }
                 }
@@ -545,7 +640,7 @@
           camLoopId = requestAnimationFrame(detectFrame);
         }
       } catch (err) {
-        statusEl.textContent = "Camera ဖွင့်မရပါ: " + err.message;
+        statusEl.textContent = "Camera ဖွင့်မရပါ: " + err.message + " — 'ပုံမှ ဖတ်ရန်' ကိုလည်း သုံးနိုင်ပါသည်။";
       }
     }
 
