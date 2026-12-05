@@ -137,10 +137,10 @@
           <div class="bg-white rounded-2xl p-3 border border-slate-200 shadow-sm space-y-2.5">
             <div class="flex gap-2">
               <div class="relative flex-1">
-                <input id="posSearchInput" type="text" placeholder="ပစ္စည်းအမည် သို့မဟုတ် Barcode / item-01..item-12 ရှာရန်..." class="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                <input id="posSearchInput" type="text" placeholder="ပစ္စည်းအမည် သို့မဟုတ် Barcode / Scanner ဖြင့် ရှာရန်..." class="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
                 <span class="absolute left-3 top-2.5 text-slate-400 text-sm">🔍</span>
               </div>
-              <button type="button" id="inlineScannerBtn" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 text-xs font-bold shrink-0 flex items-center gap-1 transition" title="Fast Camera Scan">
+              <button type="button" id="inlineScannerBtn" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 text-xs font-bold shrink-0 flex items-center gap-1 transition" title="Universal Scan (Camera / Photo / USB)">
                 <span>⚡</span>
                 <span class="hidden sm:inline">Scan</span>
               </button>
@@ -519,7 +519,7 @@
   </div>
 
   <!-- =================================================================== -->
-  <!-- MODAL 1: ADD / EDIT PRODUCT (WITH OPTIONAL PHOTO UPLOAD/URL)        -->
+  <!-- MODAL 1: ADD / EDIT PRODUCT (WITH INLINE CATEGORY & PHOTO)          -->
   <!-- =================================================================== -->
   <div id="productModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-3.5">
     <div class="w-full max-w-md bg-white rounded-3xl p-5 shadow-2xl space-y-3 max-h-[92vh] overflow-y-auto text-xs">
@@ -540,7 +540,7 @@
             <label class="block font-bold text-slate-700 mb-1">Item Code / Barcode</label>
             <input id="prodCodeInput" type="text" required placeholder="item-13 သို့မဟုတ် Barcode" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono font-bold" />
           </div>
-     <div>
+          <div>
             <div class="flex items-center justify-between mb-1">
               <label class="font-bold text-slate-700">အမျိုးအစား (Category)</label>
               <button type="button" id="inlineAddCategoryBtn" class="px-2 py-0.5 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-800 text-[11px] font-extrabold">+ အသစ်</button>
@@ -551,6 +551,7 @@
               <button type="button" id="inlineSaveCategoryBtn" class="px-2.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-extrabold shrink-0">ထည့်</button>
             </div>
           </div>
+        </div>
 
         <div>
           <label class="block font-bold text-slate-700 mb-1">ပစ္စည်းအမည် (Product Name)</label>
@@ -597,18 +598,19 @@
   </div>
 
   <!-- =================================================================== -->
-  <!-- MODAL 2: ULTRA-FAST CAMERA SCANNER + TORCH + TEST BUTTONS           -->
+  <!-- MODAL 2: UNIVERSAL SCANNER (CAMERA + CAMERA SWITCH + IMAGE + USB)   -->
   <!-- =================================================================== -->
   <div id="scannerModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 flex items-center justify-center p-3.5">
     <div class="w-full max-w-md bg-white rounded-3xl overflow-hidden shadow-2xl space-y-3">
-      <div class="px-4 py-3 bg-slate-900 text-white flex items-center justify-between">
-        <div class="flex items-center gap-2">
+      <div class="px-4 py-3 bg-slate-900 text-white flex items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5 min-w-0">
           <span class="text-amber-400">⚡</span>
-          <h3 class="text-sm font-bold">အမြန်နှုန်းမြှင့် ကင်မရာ Scan (60fps)</h3>
+          <h3 class="text-xs sm:text-sm font-bold truncate">Universal Scan (ကင်မရာ / ဓာတ်ပုံ / USB)</h3>
         </div>
-        <div class="flex items-center gap-1.5">
-          <button type="button" id="torchToggleBtn" class="hidden text-xs bg-amber-500/20 border border-amber-400/50 text-amber-300 px-2.5 py-1 rounded-lg font-bold">🔦 မီးဖွင့်</button>
-          <button type="button" id="closeScannerModalBtn" class="text-xs bg-slate-800 hover:bg-slate-700 px-2.5 py-1 rounded-lg">ပိတ်ရန် ✕</button>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" id="switchCameraBtn" class="hidden text-xs bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white px-2 py-1 rounded-lg font-bold" title="ရှေ့/နောက် ကင်မရာပြောင်းရန်">🔄</button>
+          <button type="button" id="torchToggleBtn" class="hidden text-xs bg-amber-500/20 border border-amber-400/50 text-amber-300 px-2 py-1 rounded-lg font-bold">🔦</button>
+          <button type="button" id="closeScannerModalBtn" class="text-xs bg-slate-800 hover:bg-slate-700 px-2.5 py-1 rounded-lg">ပိတ် ✕</button>
         </div>
       </div>
 
@@ -619,20 +621,27 @@
             <div class="scan-beam h-0.5 bg-emerald-400 shadow-[0_0_12px_#34d399]"></div>
           </div>
           <div id="scanStatusLabel" class="absolute bottom-2 left-2 right-2 bg-black/80 text-emerald-300 text-[11px] px-2.5 py-1 rounded-lg text-center font-medium">
-            ကုဒ်ကို ချိန်ထားပါ (ရှိပြီးသားဆို ချင်းထည့်၊ အသစ်ဆို Form ဖွင့်ပေးပါမည်)
+            ကုဒ်ကို ချိန်ထားပါ (ရှိပြီးသားဆို Cart ထဲထည့်၊ အသစ်ဆို Form ဖွင့်ပေးပါမည်)
           </div>
         </div>
 
-        <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 space-y-2 text-xs">
+        <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 space-y-2.5 text-xs">
           <div class="flex gap-2">
-            <input id="scanManualInput" type="text" placeholder="item-01 သို့မဟုတ် ဘားကုတ်ဂဏန်း ရိုက်ထည့်ပါ..." class="flex-1 px-3 py-2 rounded-xl border border-slate-300 bg-white font-mono" />
+            <input id="scanManualInput" type="text" placeholder="Barcode သေနတ်ဖြင့်ပစ်ပါ သို့မဟုတ် ကုဒ်ရိုက်ထည့်ပါ..." class="flex-1 px-3 py-2 rounded-xl border border-slate-300 bg-white font-mono" />
             <button type="button" id="scanManualSubmitBtn" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white font-bold">ထည့်မည်</button>
           </div>
-          <div class="flex flex-wrap items-center gap-1.5">
-            <span class="text-[11px] text-slate-500">စမ်းသပ် Scan:</span>
-            <button type="button" data-scancode="item-01" class="demo-scan-btn px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 font-mono font-bold">item-01</button>
-            <button type="button" data-scancode="item-02" class="demo-scan-btn px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 font-mono font-bold">item-02</button>
-            <button type="button" data-scancode="item-03" class="demo-scan-btn px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 font-mono font-bold">item-03</button>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+            <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 font-bold cursor-pointer border border-indigo-200">
+              <span>🖼️ ဓာတ်ပုံထဲက ဘားကုတ်ဖတ်ရန်</span>
+              <input id="scanImageFileInput" type="file" accept="image/*" class="hidden" />
+            </label>
+
+            <div class="flex flex-wrap items-center gap-1">
+              <span class="text-[11px] text-slate-500">စမ်းသပ်:</span>
+              <button type="button" data-scancode="item-01" class="demo-scan-btn px-2 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 font-mono font-bold">item-01</button>
+              <button type="button" data-scancode="item-02" class="demo-scan-btn px-2 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 font-mono font-bold">item-02</button>
+            </div>
           </div>
         </div>
       </div>
@@ -812,6 +821,9 @@
       let lastScanTime = 0;
       let torchOn = false;
       let isFlushingQueue = false;
+      let videoDevicesList = [];
+      let currentVideoDeviceIdx = 0;
+      let preferredFacingMode = "environment";
 
       function saveState() {
         try {
@@ -1299,6 +1311,27 @@
       }
 
       document.getElementById("posSearchInput").addEventListener("input", renderProductGrid);
+      document.getElementById("posSearchInput").addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          const val = this.value.trim();
+          if (!val) return;
+          const exactProd = findProductByCode(val);
+          if (exactProd) {
+            e.preventDefault();
+            playBeep();
+            addToCartByCode(exactProd.code);
+            this.value = "";
+            renderProductGrid();
+          } else if (/^[0-9A-Za-z\-_]{4,}$/.test(val)) {
+            e.preventDefault();
+            playBeep();
+            this.value = "";
+            renderProductGrid();
+            openProductModal(null, val);
+          }
+        }
+      });
+
       document.getElementById("restoreSamplesQuickBtn").addEventListener("click", restoreSampleProducts);
 
       function restoreSampleProducts() {
@@ -1310,6 +1343,41 @@
         triggerAutoPush("restore-samples", currentMonthStr(), false);
         showToast("နမူနာပစ္စည်း ၁၂ မျိုး ပြန်လည်ထည့်သွင်းပြီး Auto-Push လုပ်ပါပြီ!");
       }
+
+      // ---------------------------------------------------------------------
+      // GLOBAL USB / BLUETOOTH BARCODE SCANNER LISTENER (WORKS ANYWHERE IN POS)
+      // ---------------------------------------------------------------------
+      (function setupHardwareScannerWedge() {
+        let buffer = "";
+        let lastKeyTime = 0;
+
+        document.addEventListener("keydown", function (e) {
+          const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : "";
+          const isTypingField = (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT");
+          if (isTypingField) return;
+          if (!document.getElementById("productModal").classList.contains("hidden")) return;
+          if (!document.getElementById("accessLockModal").classList.contains("hidden")) return;
+
+          const now = Date.now();
+          if (now - lastKeyTime > 80) {
+            buffer = "";
+          }
+          lastKeyTime = now;
+
+          if (e.key === "Enter") {
+            if (buffer.length >= 3) {
+              e.preventDefault();
+              const scanned = buffer.trim();
+              buffer = "";
+              triggerScanHit(scanned);
+            } else {
+              buffer = "";
+            }
+          } else if (e.key && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+            buffer += e.key;
+          }
+        });
+      })();
 
       // ---------------------------------------------------------------------
       // CART, DISCOUNT, CASH RECEIVED & INSTANT CHANGE DUE
@@ -1583,7 +1651,6 @@
         }
         const order = buildOrderSnapshotFromCart();
 
-        // Deduct stock
         order.items.forEach(function (sold) {
           const prod = appState.products.find(function (p) { return p.code === sold.code; });
           if (prod) {
@@ -1675,7 +1742,7 @@
       });
 
       // ---------------------------------------------------------------------
-      // INVENTORY MANAGEMENT & OPTIONAL PHOTO UPLOAD (WITH AUTO-PUSH)
+      // INVENTORY MANAGEMENT, INLINE CATEGORY & OPTIONAL PHOTO UPLOAD
       // ---------------------------------------------------------------------
       function renderInventoryTable() {
         const tbody = document.getElementById("inventoryTbody");
@@ -1758,21 +1825,91 @@
         });
       }
 
+      function addCustomCategoryEverywhere(newCatName, selectInModal) {
+        const cleanCat = String(newCatName || "").trim();
+        if (!cleanCat) return;
+        const alreadyExists = appState.categories.some(function (c) {
+          return c.toLowerCase() === cleanCat.toLowerCase();
+        });
+        if (!alreadyExists) {
+          appState.categories.push(cleanCat);
+          saveState();
+          renderCategoryPills();
+        }
+        const catSel = document.getElementById("prodCategorySelect");
+        if (catSel) {
+          const matchedOpt = Array.from(catSel.options).find(function (o) {
+            return o.value.toLowerCase() === cleanCat.toLowerCase();
+          });
+          if (!matchedOpt) {
+            const opt = document.createElement("option");
+            opt.value = cleanCat;
+            opt.textContent = cleanCat;
+            catSel.appendChild(opt);
+            if (selectInModal) catSel.value = cleanCat;
+          } else if (selectInModal) {
+            catSel.value = matchedOpt.value;
+          }
+        }
+        updatePhotoPreviewBox();
+        showToast("Category အသစ် (" + cleanCat + ") ထည့်ပြီးပါပြီ!");
+      }
+
       document.getElementById("addCategoryBtn").addEventListener("click", function () {
         const val = document.getElementById("newCategoryInput").value.trim();
         if (!val) return;
-        if (appState.categories.indexOf(val) === -1) {
-          appState.categories.push(val);
-          saveState();
-          renderCategoryPills();
-          showToast("အမျိုးအစားအသစ် (" + val + ") ထည့်ပြီးပါပြီ");
-        }
+        addCustomCategoryEverywhere(val, false);
         document.getElementById("newCategoryInput").value = "";
       });
+
+      document.getElementById("inlineAddCategoryBtn").addEventListener("click", function () {
+        const row = document.getElementById("inlineNewCategoryRow");
+        const inp = document.getElementById("inlineNewCategoryInput");
+        row.classList.toggle("hidden");
+        if (!row.classList.contains("hidden")) {
+          inp.value = "";
+          inp.focus();
+        }
+      });
+
+      document.getElementById("inlineSaveCategoryBtn").addEventListener("click", function () {
+        const inp = document.getElementById("inlineNewCategoryInput");
+        const val = inp.value.trim();
+        if (!val) {
+          showToast("အမျိုးအစားအမည် အရင်ရိုက်ထည့်ပါ");
+          inp.focus();
+          return;
+        }
+        addCustomCategoryEverywhere(val, true);
+        inp.value = "";
+        document.getElementById("inlineNewCategoryRow").classList.add("hidden");
+      });
+
+      document.getElementById("inlineNewCategoryInput").addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          document.getElementById("inlineSaveCategoryBtn").click();
+        }
+      });
+
+      function updatePhotoPreviewBox() {
+        const box = document.getElementById("prodPhotoPreviewBox");
+        if (!box) return;
+        if (modalPhotoDataUrl) {
+          box.innerHTML = "<img src='" + modalPhotoDataUrl + "' class='w-full h-full object-cover' />";
+        } else {
+          box.textContent = categoryEmoji(document.getElementById("prodCategorySelect").value);
+        }
+      }
+
+      document.getElementById("prodCategorySelect").addEventListener("change", updatePhotoPreviewBox);
 
       function openProductModal(prodOrNull, prefillBarcode) {
         const catSel = document.getElementById("prodCategorySelect");
         const scanBanner = document.getElementById("scannedNewBarcodeBanner");
+        document.getElementById("inlineNewCategoryRow").classList.add("hidden");
+        document.getElementById("inlineNewCategoryInput").value = "";
+
         catSel.innerHTML = "";
         appState.categories.filter(function (c) { return c !== "All"; }).forEach(function (c) {
           const opt = document.createElement("option");
@@ -1788,6 +1925,12 @@
           document.getElementById("prodEditOriginalCode").value = prodOrNull.code;
           document.getElementById("prodCodeInput").value = prodOrNull.code;
           document.getElementById("prodNameInput").value = prodOrNull.name;
+          if (prodOrNull.category && !Array.from(catSel.options).some(function (o) { return o.value === prodOrNull.category; })) {
+            const extraOpt = document.createElement("option");
+            extraOpt.value = prodOrNull.category;
+            extraOpt.textContent = prodOrNull.category;
+            catSel.appendChild(extraOpt);
+          }
           catSel.value = prodOrNull.category || "Dry Food";
           document.getElementById("prodCostInput").value = String(prodOrNull.cost || 0);
           document.getElementById("prodPriceInput").value = String(prodOrNull.price || 0);
@@ -1822,61 +1965,6 @@
           }, 80);
         }
       }
-
-    function addCustomCategoryEverywhere(newCatName, selectInModal) {
-        const cleanCat = String(newCatName || "").trim();
-        if (!cleanCat) return;
-        if (appState.categories.indexOf(cleanCat) === -1) {
-          appState.categories.push(cleanCat);
-          saveState();
-          renderCategoryPills();
-        }
-        const catSel = document.getElementById("prodCategorySelect");
-        if (catSel) {
-          const existsOpt = Array.from(catSel.options).some(function (o) { return o.value === cleanCat; });
-          if (!existsOpt) {
-            const opt = document.createElement("option");
-            opt.value = cleanCat;
-            opt.textContent = cleanCat;
-            catSel.appendChild(opt);
-          }
-          if (selectInModal) {
-            catSel.value = cleanCat;
-          }
-        }
-        updatePhotoPreviewBox();
-        showToast("Category အသစ် (" + cleanCat + ") ထည့်ပြီးပါပြီ!");
-      }
-
-      document.getElementById("inlineAddCategoryBtn").addEventListener("click", function () {
-        const row = document.getElementById("inlineNewCategoryRow");
-        const inp = document.getElementById("inlineNewCategoryInput");
-        row.classList.toggle("hidden");
-        if (!row.classList.contains("hidden")) {
-          inp.value = "";
-          inp.focus();
-        }
-      });
-
-      document.getElementById("inlineSaveCategoryBtn").addEventListener("click", function () {
-        const inp = document.getElementById("inlineNewCategoryInput");
-        const val = inp.value.trim();
-        if (!val) {
-          showToast("အမျိုးအစားအမည် အရင်ရိုက်ထည့်ပါ");
-          inp.focus();
-          return;
-        }
-        addCustomCategoryEverywhere(val, true);
-        inp.value = "";
-        document.getElementById("inlineNewCategoryRow").classList.add("hidden");
-      });
-
-      document.getElementById("inlineNewCategoryInput").addEventListener("keydown", function (e) {
-        if (e.key === "Enter") {
-          e.preventDefault();
-          document.getElementById("inlineSaveCategoryBtn").click();
-        }
-      });
 
       document.getElementById("prodPhotoFileInput").addEventListener("change", function (e) {
         const file = e.target.files && e.target.files[0];
@@ -1922,6 +2010,10 @@
         const price = Number(document.getElementById("prodPriceInput").value || 0);
         const stock = Number(document.getElementById("prodStockInput").value || 0);
 
+        if (category && !appState.categories.some(function (c) { return c.toLowerCase() === category.toLowerCase(); })) {
+          appState.categories.push(category);
+        }
+
         const payload = { code: code, name: name, category: category, cost: cost, price: price, stock: stock, image: modalPhotoDataUrl };
         if (origCode) {
           const idx = appState.products.findIndex(function (p) { return p.code === origCode; });
@@ -1948,7 +2040,7 @@
       document.getElementById("cancelProductModalBtn").addEventListener("click", function () { document.getElementById("productModal").classList.add("hidden"); });
 
       // ---------------------------------------------------------------------
-      // ULTRA-FAST CAMERA SCANNER (NATIVE BarcodeDetector + iOS ZXing FALLBACK)
+      // UNIVERSAL SCANNER (NATIVE + MULTI-PASS ZXING + IMAGE + CAMERA SWITCH)
       // ---------------------------------------------------------------------
       function initZxingFallbackReader() {
         if (zxingReader || typeof window.ZXing === "undefined") return;
@@ -1959,9 +2051,12 @@
             window.ZXing.BarcodeFormat.EAN_8,
             window.ZXing.BarcodeFormat.CODE_128,
             window.ZXing.BarcodeFormat.CODE_39,
+            window.ZXing.BarcodeFormat.CODE_93,
+            window.ZXing.BarcodeFormat.ITF,
             window.ZXing.BarcodeFormat.UPC_A,
             window.ZXing.BarcodeFormat.UPC_E,
-            window.ZXing.BarcodeFormat.QR_CODE
+            window.ZXing.BarcodeFormat.QR_CODE,
+            window.ZXing.BarcodeFormat.DATA_MATRIX
           ]);
           hints.set(window.ZXing.DecodeHintType.TRY_HARDER, true);
           zxingReader = new window.ZXing.MultiFormatReader();
@@ -1973,26 +2068,109 @@
         }
       }
 
-      function decodeFrameWithZxing(videoEl) {
-        if (!zxingReader || !scanCanvas || !scanCanvasCtx) return "";
-        const vw = videoEl.videoWidth || 0;
-        const vh = videoEl.videoHeight || 0;
-        if (!vw || !vh) return "";
-        const targetW = Math.min(720, vw);
-        const targetH = Math.round((vh / vw) * targetW);
+      function tryDecodeCanvasWithZxing(canvasEl) {
+        if (!zxingReader || !canvasEl) return "";
+        try {
+          const luminanceSource = new window.ZXing.HTMLCanvasElementLuminanceSource(canvasEl);
+          const binaryBitmap = new window.ZXing.BinaryBitmap(new window.ZXing.HybridBinarizer(luminanceSource));
+          const result = zxingReader.decode(binaryBitmap);
+          if (result && result.getText) return String(result.getText()).trim();
+        } catch (e) {}
+        try {
+          const luminanceSource2 = new window.ZXing.HTMLCanvasElementLuminanceSource(canvasEl);
+          const binaryBitmap2 = new window.ZXing.BinaryBitmap(new window.ZXing.GlobalHistogramBinarizer(luminanceSource2));
+          const result2 = zxingReader.decode(binaryBitmap2);
+          if (result2 && result2.getText) return String(result2.getText()).trim();
+        } catch (e2) {}
+        return "";
+      }
+
+      function decodeSourceMultiPass(sourceEl, srcW, srcH) {
+        initZxingFallbackReader();
+        if (!zxingReader || !scanCanvas || !scanCanvasCtx || !srcW || !srcH) return "";
+
+        const targetW = Math.min(840, srcW);
+        const targetH = Math.round((srcH / srcW) * targetW);
         if (scanCanvas.width !== targetW || scanCanvas.height !== targetH) {
           scanCanvas.width = targetW;
           scanCanvas.height = targetH;
         }
-        scanCanvasCtx.drawImage(videoEl, 0, 0, targetW, targetH);
-        try {
-          const luminanceSource = new window.ZXing.HTMLCanvasElementLuminanceSource(scanCanvas);
-          const binaryBitmap = new window.ZXing.BinaryBitmap(new window.ZXing.HybridBinarizer(luminanceSource));
-          const result = zxingReader.decode(binaryBitmap);
-          return result && result.getText ? String(result.getText()).trim() : "";
-        } catch (err) {
-          return "";
+
+        // Pass 1: Full frame
+        scanCanvasCtx.filter = "none";
+        scanCanvasCtx.drawImage(sourceEl, 0, 0, targetW, targetH);
+        let code = tryDecodeCanvasWithZxing(scanCanvas);
+        if (code) return code;
+
+        // Pass 2: Center barcode strip with high contrast (great for small EAN-13 / JAN codes)
+        const cropW = Math.round(srcW * 0.82);
+        const cropH = Math.round(srcH * 0.52);
+        const cropX = Math.round((srcW - cropW) / 2);
+        const cropY = Math.round((srcH - cropH) / 2);
+        scanCanvasCtx.filter = "grayscale(100%) contrast(165%)";
+        scanCanvasCtx.drawImage(sourceEl, cropX, cropY, cropW, cropH, 0, 0, targetW, targetH);
+        scanCanvasCtx.filter = "none";
+        code = tryDecodeCanvasWithZxing(scanCanvas);
+        return code || "";
+      }
+
+      async function startCameraStream(deviceIdOrEmpty) {
+        if (scanRafId) {
+          cancelAnimationFrame(scanRafId);
+          scanRafId = null;
         }
+        if (videoStream) {
+          videoStream.getTracks().forEach(function (t) { t.stop(); });
+          videoStream = null;
+        }
+        torchOn = false;
+
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          document.getElementById("scanStatusLabel").textContent = "ဤ Browser တွင် Live Camera မပံ့ပိုးပါ — ဓာတ်ပုံရွေးဖတ်ခြင်း သို့မဟုတ် USB Scanner သုံးနိုင်ပါသည်။";
+          return;
+        }
+
+        const constraintCandidates = deviceIdOrEmpty
+          ? [{ video: { deviceId: { exact: deviceIdOrEmpty }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false }]
+          : [
+              { video: { facingMode: { ideal: preferredFacingMode }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false },
+              { video: { facingMode: preferredFacingMode }, audio: false },
+              { video: true, audio: false }
+            ];
+
+        for (let i = 0; i < constraintCandidates.length; i++) {
+          try {
+            videoStream = await navigator.mediaDevices.getUserMedia(constraintCandidates[i]);
+            if (videoStream) break;
+          } catch (err) {}
+        }
+
+        if (!videoStream) {
+          document.getElementById("scanStatusLabel").textContent = "ကင်မရာ ဖွင့်မရပါ — အောက်မှ '🖼️ ဓာတ်ပုံထဲက ဘားကုတ်ဖတ်ရန်' သို့မဟုတ် USB Scanner ကို အသုံးပြုပါ။";
+          return;
+        }
+
+        try {
+          const allDevices = await navigator.mediaDevices.enumerateDevices();
+          videoDevicesList = allDevices.filter(function (d) { return d.kind === "videoinput"; });
+          document.getElementById("switchCameraBtn").classList.toggle("hidden", videoDevicesList.length < 2);
+        } catch (e) {}
+
+        const track = videoStream.getVideoTracks()[0];
+        if (track && track.getCapabilities) {
+          const caps = track.getCapabilities();
+          if (caps.focusMode && caps.focusMode.indexOf("continuous") !== -1) {
+            track.applyConstraints({ advanced: [{ focusMode: "continuous" }] }).catch(function () {});
+          }
+          const torchBtn = document.getElementById("torchToggleBtn");
+          torchBtn.classList.toggle("hidden", !caps.torch);
+        }
+
+        const videoEl = document.getElementById("scanVideoEl");
+        videoEl.srcObject = videoStream;
+        await videoEl.play();
+        document.getElementById("scanStatusLabel").textContent = "⚡ Scan အသင့်ဖြစ်ပါပြီ — ရှိပြီးသားဆို Cart ထဲထည့်၊ အသစ်ဆို Form ဖွင့်ပေးပါမည်";
+        runScanLoop();
       }
 
       async function openScannerModal() {
@@ -2001,51 +2179,21 @@
         document.getElementById("scanStatusLabel").textContent = "⚡ ကင်မရာ ဖွင့်နေပါသည်... ကုဒ်ကို ချိန်ထားပါ";
         lastScannedCode = "";
         lastScanTime = 0;
-        torchOn = false;
 
-        if ("BarcodeDetector" in window) {
+        if ("BarcodeDetector" in window && !barcodeDetector) {
           try {
             const formats = await window.BarcodeDetector.getSupportedFormats();
             barcodeDetector = new window.BarcodeDetector({ formats: formats });
           } catch (e) {
             try {
-              barcodeDetector = new window.BarcodeDetector({ formats: ["qr_code", "code_128", "code_39", "ean_13", "ean_8"] });
+              barcodeDetector = new window.BarcodeDetector({ formats: ["qr_code", "code_128", "code_39", "ean_13", "ean_8", "upc_a", "upc_e"] });
             } catch (e2) {
               barcodeDetector = null;
             }
           }
         }
-
-        if (!barcodeDetector) {
-          initZxingFallbackReader();
-        }
-
-        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-          try {
-            videoStream = await navigator.mediaDevices.getUserMedia({
-              video: { facingMode: { ideal: "environment" }, width: { ideal: 1280 }, height: { ideal: 720 } },
-              audio: false
-            });
-            const track = videoStream.getVideoTracks()[0];
-            if (track && track.getCapabilities) {
-              const caps = track.getCapabilities();
-              if (caps.focusMode && caps.focusMode.indexOf("continuous") !== -1) {
-                track.applyConstraints({ advanced: [{ focusMode: "continuous" }] }).catch(function () {});
-              }
-              const torchBtn = document.getElementById("torchToggleBtn");
-              torchBtn.classList.toggle("hidden", !caps.torch);
-            }
-            const videoEl = document.getElementById("scanVideoEl");
-            videoEl.srcObject = videoStream;
-            await videoEl.play();
-            document.getElementById("scanStatusLabel").textContent = (barcodeDetector || zxingReader)
-              ? "⚡ Scan အသင့်ဖြစ်ပါပြီ — ရှိပြီးသားဆို Cart ထဲထည့်၊ အသစ်ဆို Form ဖွင့်ပေးပါမည်"
-              : "ကင်မရာ ပွင့်ပါပြီ — အောက်မှ ကုဒ်ရိုက်ထည့်၍ စမ်းသပ်နိုင်ပါသည်";
-            runScanLoop();
-          } catch (err) {
-            document.getElementById("scanStatusLabel").textContent = "ကင်မရာခွင့်ပြုချက် မရပါ — အောက်မှ item-01..item-03 ကို နှိပ်စမ်းပါ။";
-          }
-        }
+        initZxingFallbackReader();
+        await startCameraStream("");
       }
 
       function runScanLoop() {
@@ -2064,9 +2212,11 @@
                 detectedCode = String(found[0].rawValue).trim();
               }
             } catch (e) {}
-          } else if (zxingReader && videoEl.readyState >= 2 && now - lastZxingCheck > 140) {
+          }
+
+          if (!detectedCode && zxingReader && videoEl.readyState >= 2 && now - lastZxingCheck > 130) {
             lastZxingCheck = now;
-            detectedCode = decodeFrameWithZxing(videoEl);
+            detectedCode = decodeSourceMultiPass(videoEl, videoEl.videoWidth, videoEl.videoHeight);
           }
 
           if (detectedCode && (detectedCode !== lastScannedCode || now - lastScanTime > 1500)) {
@@ -2090,9 +2240,9 @@
         const existingProduct = findProductByCode(clean);
         if (existingProduct) {
           addToCartByCode(existingProduct.code);
-          document.getElementById("scanStatusLabel").textContent = "⚡ ချက်ချင်း Scan ရပါပြီ: " + existingProduct.name;
+          const lbl = document.getElementById("scanStatusLabel");
+          if (lbl) lbl.textContent = "⚡ ချက်ချင်း Scan ရပါပြီ: " + existingProduct.name;
         } else {
-          // စာရင်းထဲ မရှိသေးသော ဘားကုတ်အသစ် ဖြစ်ပါက Scanner ပိတ်ပြီး "+ ပစ္စည်းအသစ် ထည့်သွင်းရန်" Form ကို ဖွင့်ပေးခြင်း
           closeScannerModal();
           openProductModal(null, clean);
           showToast("🆕 ဘားကုတ်အသစ် (" + clean + ") တွေ့ပါသည် — ပစ္စည်းအသစ် ဖြည့်သွင်းပါ!");
@@ -2110,6 +2260,16 @@
         torchOn = false;
       }
 
+      document.getElementById("switchCameraBtn").addEventListener("click", async function () {
+        if (videoDevicesList.length >= 2) {
+          currentVideoDeviceIdx = (currentVideoDeviceIdx + 1) % videoDevicesList.length;
+          await startCameraStream(videoDevicesList[currentVideoDeviceIdx].deviceId);
+        } else {
+          preferredFacingMode = preferredFacingMode === "environment" ? "user" : "environment";
+          await startCameraStream("");
+        }
+      });
+
       document.getElementById("torchToggleBtn").addEventListener("click", async function () {
         if (!videoStream) return;
         const track = videoStream.getVideoTracks()[0];
@@ -2117,8 +2277,39 @@
         torchOn = !torchOn;
         try {
           await track.applyConstraints({ advanced: [{ torch: torchOn }] });
-          document.getElementById("torchToggleBtn").textContent = torchOn ? "🔦 မီးပိတ်" : "🔦 မီးဖွင့်";
+          document.getElementById("torchToggleBtn").textContent = torchOn ? "🔦 ပိတ်" : "🔦";
         } catch (e) {}
+      });
+
+      document.getElementById("scanImageFileInput").addEventListener("change", function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = async function (ev) {
+          const img = new Image();
+          img.onload = async function () {
+            let detected = "";
+            if (barcodeDetector) {
+              try {
+                const found = await barcodeDetector.detect(img);
+                if (found && found.length > 0 && found[0].rawValue) {
+                  detected = String(found[0].rawValue).trim();
+                }
+              } catch (err) {}
+            }
+            if (!detected) {
+              detected = decodeSourceMultiPass(img, img.naturalWidth || img.width, img.naturalHeight || img.height);
+            }
+            e.target.value = "";
+            if (detected) {
+              triggerScanHit(detected);
+            } else {
+              showToast("ဓာတ်ပုံထဲမှ ဘားကုတ် မတွေ့ပါ — ပိုကြည်လင်သော ပုံဖြင့် ထပ်စမ်းကြည့်ပါ");
+            }
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
       });
 
       document.getElementById("openScannerHeaderBtn").addEventListener("click", openScannerModal);
@@ -2126,11 +2317,13 @@
       document.getElementById("closeScannerModalBtn").addEventListener("click", closeScannerModal);
       document.getElementById("scanManualSubmitBtn").addEventListener("click", function () {
         triggerScanHit(document.getElementById("scanManualInput").value);
+        document.getElementById("scanManualInput").value = "";
       });
       document.getElementById("scanManualInput").addEventListener("keydown", function (e) {
         if (e.key === "Enter") {
           e.preventDefault();
           triggerScanHit(this.value);
+          this.value = "";
         }
       });
       document.querySelectorAll(".demo-scan-btn").forEach(function (btn) {
