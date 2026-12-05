@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#7a1c3b" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <title>Japan direct Beauty &amp; food — ဂျပန်တိုက်ရိုက် အလှကုန်နှင့် စားသောက်ကုန်</title>
   <style>
     :root {
@@ -43,7 +46,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
     }
     .header-brand {
@@ -106,12 +109,43 @@
       padding: 5px 9px;
       border-radius: 999px;
     }
+    .btn-refresh {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 9px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-light);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .btn-refresh:hover { background: #f5d8e3; }
+    .btn-refresh:active { transform: scale(0.96); }
+    .btn-refresh .spin-icon { display: inline-block; }
+    .btn-refresh.loading {
+      opacity: 0.7;
+      pointer-events: none;
+    }
+    .btn-refresh.loading .spin-icon {
+      animation: spin360 0.75s linear infinite;
+    }
+    @keyframes spin360 {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
     @media (min-width: 640px) {
       .badge-pill { display: inline-flex; }
       .header-brand h2 { font-size: 1rem; }
       .header-brand p { font-size: 0.74rem; }
       .menu-toggle-btn { width: 38px; height: 38px; }
       .brand-logo { width: 38px; height: 38px; }
+      .btn-refresh { font-size: 0.78rem; padding: 7px 11px; }
     }
     .cart-pill {
       background: var(--primary);
@@ -767,6 +801,10 @@
     </div>
     <div class="header-badges">
       <span class="badge-pill">MMK</span>
+      <button type="button" class="btn-refresh" id="refreshAppBtn" title="ဒီဇိုင်းအသစ်နှင့် ပစ္စည်းစာရင်း ပြန်ဆွဲရန်">
+        <span class="spin-icon">🔄</span>
+        <span>အသစ်ဆွဲ</span>
+      </button>
       <button type="button" class="cart-pill" id="headerCartBtn">
         🛒 ခြင်း: <span id="headerCartCount">0</span>
       </button>
@@ -1015,9 +1053,43 @@
   </div>
 
   <script>
+    // ဒီဇိုင်း/ကုဒ် အသစ်တင်တိုင်း အောက်ပါ APP_VERSION နံပါတ်လေးကို ပြောင်းပေးပါက App သမားများဆီ အလိုအလျောက် Update ဖြစ်ပါမည်
+    const APP_VERSION = "2026-12-06-1";
+    const APP_VERSION_KEY = "japan_direct_app_version_v1";
+
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx5ttSw0_j0HArRxqL5SQ2Rt_gYSASWT5xd1nP9sKgKIqN6-THWoEh_-Q6N3qG_g80j1Q/exec";
     const USER_STORAGE_KEY = "japan_direct_user_profile_v1";
     const ORDERS_CACHE_KEY = "japan_direct_orders_cache_v1";
+
+    async function clearAppCachesAndReload(isManualRefresh) {
+      try {
+        if ("caches" in window) {
+          const cacheKeys = await caches.keys();
+          await Promise.all(cacheKeys.map(k => caches.delete(k)));
+        }
+        if ("serviceWorker" in navigator) {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(regs.map(r => r.update()));
+        }
+      } catch (e) {}
+
+      const nextUrl = new URL(window.location.href);
+      nextUrl.searchParams.set("v", isManualRefresh ? (APP_VERSION + "-" + Date.now()) : APP_VERSION);
+      window.location.replace(nextUrl.toString());
+    }
+
+    (function autoCheckAppVersion() {
+      try {
+        const prevVersion = localStorage.getItem(APP_VERSION_KEY);
+        const currentUrl = new URL(window.location.href);
+        if (prevVersion && prevVersion !== APP_VERSION && !currentUrl.searchParams.get("v")) {
+          localStorage.setItem(APP_VERSION_KEY, APP_VERSION);
+          clearAppCachesAndReload(false);
+          return;
+        }
+        localStorage.setItem(APP_VERSION_KEY, APP_VERSION);
+      } catch (e) {}
+    })();
 
     const SLIDE_IMAGES = [
       "slide1.jpg.jpg",
@@ -1976,7 +2048,7 @@
       box.innerHTML = `<p style="font-size:0.82rem;margin-top:8px;">ရှာဖွေနေပါသည်...</p>`;
 
       try {
-        const res = await fetch(APPS_SCRIPT_URL + "?action=lookupOrder&code=" + encodeURIComponent(code));
+        const res = await fetch(APPS_SCRIPT_URL + "?action=lookupOrder&code=" + encodeURIComponent(code) + "&t=" + Date.now(), { cache: "no-store" });
         const data = await res.json();
         if (!data.ok) {
           box.innerHTML = `<p style="color:#b91c1c;font-size:0.82rem;margin-top:8px;">${data.message}</p>`;
@@ -1991,7 +2063,7 @@
 
     async function syncProductsFromSheet(showNotice) {
       try {
-        const res = await fetch(APPS_SCRIPT_URL + "?action=getProducts");
+        const res = await fetch(APPS_SCRIPT_URL + "?action=getProducts&t=" + Date.now(), { cache: "no-store" });
         const data = await res.json();
         if (data && data.ok && Array.isArray(data.products) && data.products.length > 0) {
           let maxId = PRODUCTS.reduce((m, x) => Math.max(m, Number(x.id || 0)), 0);
@@ -2030,6 +2102,14 @@
       } catch (err) {
         if (showNotice) alert("Stock ပြန်စစ်ရာတွင် အခက်အခဲရှိပါသည်: " + err.message);
       }
+    }
+
+    const refreshAppBtn = document.getElementById("refreshAppBtn");
+    if (refreshAppBtn) {
+      refreshAppBtn.addEventListener("click", () => {
+        refreshAppBtn.classList.add("loading");
+        clearAppCachesAndReload(true);
+      });
     }
 
     document.getElementById("lookupOrderBtn").addEventListener("click", lookupOrderByCode);
