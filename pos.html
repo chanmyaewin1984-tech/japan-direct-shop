@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>မြန်မာခြောက်မျိုးစုံ POS & Inventory စနစ်</title>
+  <title>ကောင်းပြည့်စုံစတိုး POS & Inventory စနစ်</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -48,7 +48,7 @@
       <div class="flex items-center gap-3">
         <div class="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center text-2xl font-extrabold shadow-md">🔐</div>
         <div>
-          <h2 id="lockShopTitle" class="text-lg font-extrabold text-slate-900">မြန်မာခြောက်မျိုးစုံ POS</h2>
+          <h2 id="lockShopTitle" class="text-lg font-extrabold text-slate-900">ကောင်းပြည့်စုံစတိုး POS</h2>
           <p class="text-xs text-slate-500">ခွင့်ပြုထားသော User / Email နှင့် PIN ရိုက်ထည့်၍ ဝင်ရောက်ပါ</p>
         </div>
       </div>
@@ -80,7 +80,7 @@
         <div class="flex items-center gap-2.5 min-w-0">
           <div class="w-10 h-10 rounded-2xl bg-emerald-600 text-white flex items-center justify-center text-lg font-extrabold shadow-sm shrink-0">🛒</div>
           <div class="min-w-0">
-            <h1 id="headerShopTitle" class="text-sm sm:text-lg font-extrabold text-slate-900 truncate">မြန်မာခြောက်မျိုးစုံ POS</h1>
+            <h1 id="headerShopTitle" class="text-sm sm:text-lg font-extrabold text-slate-900 truncate">ကောင်းပြည့်စုံစတိုးPOS</h1>
             <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-500">
               <span id="headerActiveUser" class="font-semibold text-emerald-700">🟢 owner@shop.com</span>
               <span>•</span>
@@ -484,7 +484,7 @@
           <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-2">
             <div class="text-[11px] font-bold text-slate-500">👁️ ဘောင်ချာ နမူနာ (Live Receipt Preview)</div>
             <div class="p-3.5 rounded-2xl bg-slate-50 border border-dashed border-slate-300 text-center space-y-1">
-              <div id="livePreviewShopName" class="text-sm font-extrabold text-slate-900">မြန်မာခြောက်မျိုးစုံ POS</div>
+              <div id="livePreviewShopName" class="text-sm font-extrabold text-slate-900">ကောင်းပြည့်စုံPOS</div>
               <div id="livePreviewAddress" class="text-[11px] text-slate-500">ရန်ကုန် / တိုကျို</div>
               <div class="text-[11px] text-slate-400">--------------------------------</div>
               <div class="flex justify-between text-[11px] px-2">
@@ -678,9 +678,9 @@
       function getDefaultState() {
         return {
           settings: {
-            shopName: "မြန်မာခြောက်မျိုးစုံ POS",
+            shopName: "ကောင်းပြည့်စုံစတိုး POS",
             shopAddress: "ရန်ကုန် / တိုကျို • Japan Direct Beauty & Food",
-            footerMessage: "ကျေးဇူးတင်ပါတယ် • ဝယ်ယူအားပေးမှုကို အထူးကျေးဇူးတင်ရှိပါသည်",
+            footerMessage: "ဝယ်ယူအားပေးမှုအတွက် ကျေးဇူးတင်ပါသည်",
             currency: "ကျပ်",
             exchangeRate: 32,
             sheetUrl: ""
@@ -2200,7 +2200,7 @@
 
       document.getElementById("shopSettingsForm").addEventListener("submit", function (e) {
         e.preventDefault();
-        appState.settings.shopName = document.getElementById("cfgShopName").value.trim() || "မြန်မာခြောက်မျိုးစုံ POS";
+        appState.settings.shopName = document.getElementById("cfgShopName").value.trim() || "ကောင်းပြည့်စုံစတိုး POS";
         appState.settings.shopAddress = document.getElementById("cfgShopAddress").value.trim();
         appState.settings.footerMessage = document.getElementById("cfgFooterMsg").value.trim() || "ကျေးဇူးတင်ပါတယ်";
         appState.settings.currency = document.getElementById("cfgCurrency").value.trim() || "ကျပ်";
