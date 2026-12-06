@@ -106,9 +106,9 @@
 
       <!-- PRIMARY NAVIGATION TABS -->
       <nav class="grid grid-cols-5 gap-1 mt-3 bg-slate-100 p-1 rounded-2xl text-[11px] sm:text-xs font-bold">
-        <button type="button" data-tab="pos" class="nav-tab py-2 px-1.5 rounded-xl bg-white text-emerald-700 shadow-sm transition">🛍️ အရောင်း: (Split)</button>
+        <button type="button" data-tab="pos" class="nav-tab py-2 px-1.5 rounded-xl bg-white text-emerald-700 shadow-sm transition">🛍️ အရောင်း (Split)</button>
         <button type="button" data-tab="inventory" class="nav-tab py-2 px-1.5 rounded-xl text-slate-600 hover:text-slate-900 transition">📦 စတော့</button>
-        <button type="button" data-tab="returns" class="nav-tab py-2 px-1.5 rounded-xl text-slate-600 hover:text-slate-900 transition">🔄 ပြန်လဲ/အမ်း:</button>
+        <button type="button" data-tab="returns" class="nav-tab py-2 px-1.5 rounded-xl text-slate-600 hover:text-slate-900 transition">🔄 ပြန်လဲ/အမ်း</button>
         <button type="button" data-tab="summary" class="nav-tab py-2 px-1.5 rounded-xl text-slate-600 hover:text-slate-900 transition">📊 လချုပ် & Sheet</button>
         <button type="button" data-tab="settings" class="nav-tab py-2 px-1.5 rounded-xl text-slate-600 hover:text-slate-900 transition">⚙️ ဆက်တင်</button>
       </nav>
@@ -917,6 +917,16 @@
         };
       }
 
+      function buildAllMonthsSummaries() {
+        const monthsMap = {};
+        monthsMap[currentMonthStr()] = true;
+        appState.orders.forEach(function (o) { if (o.month) monthsMap[o.month] = true; });
+        appState.returnLogs.forEach(function (r) { if (r.month) monthsMap[r.month] = true; });
+        return Object.keys(monthsMap).sort().reverse().map(function (m) {
+          return buildMonthSummaryPayload(m);
+        });
+      }
+
       function buildFullSyncPayload(reasonLabel, monthKey) {
         const m = monthKey || currentMonthStr();
         const sumRow = buildMonthSummaryPayload(m);
@@ -950,7 +960,7 @@
           products: appState.products,
           sales: appState.orders,
           returns: formattedReturns,
-          summaries: [sumRow]
+          summaries: buildAllMonthsSummaries()
         };
       }
 
@@ -2096,13 +2106,11 @@
           scanCanvas.height = targetH;
         }
 
-        // Pass 1: Full frame
         scanCanvasCtx.filter = "none";
         scanCanvasCtx.drawImage(sourceEl, 0, 0, targetW, targetH);
         let code = tryDecodeCanvasWithZxing(scanCanvas);
         if (code) return code;
 
-        // Pass 2: Center barcode strip with high contrast (great for small EAN-13 / JAN codes)
         const cropW = Math.round(srcW * 0.82);
         const cropH = Math.round(srcH * 0.52);
         const cropX = Math.round((srcW - cropW) / 2);
@@ -2686,10 +2694,57 @@
           const data = await res.json();
           if (Array.isArray(data.products) && data.products.length > 0) {
             appState.products = data.products;
+            data.products.forEach(function (p) {
+              if (p.category && !appState.categories.some(function (c) { return c.toLowerCase() === String(p.category).toLowerCase(); })) {
+                appState.categories.push(String(p.category));
+              }
+            });
+          }
+          if (Array.isArray(data.sales) && data.sales.length > 0) {
+            appState.orders = data.sales.map(function (s) {
+              const dt = String(s["Date/Time"] || s.date || nowDateTimeStr());
+              const m = dt.length >= 7 ? dt.slice(0, 7) : currentMonthStr();
+              const summaryTxt = String(s["Items Summary"] || s.itemsSummary || "");
+              const parsedItems = Array.isArray(s.items) && s.items.length
+                ? s.items
+                : [{ code: "sheet-item", name: summaryTxt || "Sheet Sale", cost: 0, price: Number(s["Total Amount"] || s.total || 0), qty: 1 }];
+              return {
+                id: String(s["Voucher ID"] || s.id || ("ORD-" + Date.now())),
+                date: dt,
+                month: m,
+                items: parsedItems,
+                subtotal: Number(s["Subtotal"] || s.subtotal || s["Total Amount"] || 0),
+                discount: Number(s["Discount"] || s.discount || 0),
+                total: Number(s["Total Amount"] || s.total || 0),
+                cashReceived: Number(s["Cash Received"] || s.cashReceived || s["Total Amount"] || 0),
+                changeDue: Number(s["Change Due"] || s.changeDue || 0),
+                status: String(s["Status"] || s.status || "Completed")
+              };
+            });
+          }
+          if (Array.isArray(data.returns) && data.returns.length > 0) {
+            appState.returnLogs = data.returns.map(function (r) {
+              const dt = String(r["Date/Time"] || r.date || nowDateTimeStr());
+              const m = dt.length >= 7 ? dt.slice(0, 7) : currentMonthStr();
+              const typeStr = String(r["Type / Reason"] || r.type || "");
+              const isEx = typeStr.toLowerCase().indexOf("exchange") !== -1;
+              return {
+                id: String(r["Return ID"] || r.id || ("RET-" + Date.now())),
+                orderId: String(r["Original Voucher"] || r.orderId || ""),
+                date: dt,
+                month: m,
+                mode: isEx ? "exchange" : "refund",
+                reason: typeStr,
+                returnedItems: [{ code: "sheet-ret", name: String(r["Returned Item"] || "Returned Item"), cost: 0, price: Math.abs(Number(r["Refund / Diff Amount"] || 0)), qty: 1 }],
+                exchangeItem: isEx && r["Exchange Item"] && r["Exchange Item"] !== "-" ? { code: "sheet-ex", name: String(r["Exchange Item"]), cost: 0, price: 0, qty: 1 } : null,
+                settlementDiff: Number(r["Refund / Diff Amount"] || r.amount || 0),
+                status: String(r["Status"] || r.status || "Completed")
+              };
+            });
           }
           saveState();
           renderAll();
-          setSyncBanner("✅ Google Sheet မှ ပစ္စည်း (" + appState.products.length + ") မျိုး ဆွဲယူပြီးပါပြီ!");
+          setSyncBanner("✅ Google Sheet မှ ပစ္စည်း (" + appState.products.length + ") မျိုးနှင့် ဘောင်ချာ (" + appState.orders.length + ") ခု ဆွဲယူပြီးပါပြီ!");
           showToast("Google Sheet မှ ဒေတာဆွဲယူမှု အောင်မြင်ပါသည်");
         } catch (err) {
           setSyncBanner("⚠️ Google Sheet ချိတ်ဆက်မှု မအောင်မြင်ပါ — Web App URL နှင့် 'Anyone' Access ကို စစ်ဆေးပါ။");
